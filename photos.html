@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="Generator" content="EditPlus®">
+  <meta name="Author" content="">
+  <meta name="Keywords" content="">
+  <meta name="Description" content="">
+  <style>
+*{ margin:0; padding:0; box-sizing:border-box; }
+body{
+  background-color:#000000;
+  color:#f4c85a;
+  background-image:url("tupian/1.jpg");
+  background-size:cover;
+  background-position:center top;
+  background-attachment:fixed;
+  background-repeat:no-repeat;
+  font-family:"黑体","Microsoft YaHei",sans-serif;
+}
+
+/* 顶部导航栏（最开始那一栏） */
+.daohang{
+  background-color:#14100a;
+  height:75px;
+  line-height:75px;
+  border-bottom:3px solid;
+  border-image:linear-gradient(135deg,#5a3d0e,#c99a3a,#fff6d8,#f4c85a,#8a6516,#c99a3a,#fff6d8) 1;
+}
+.box{ width:92%; max-width:1100px; margin:0 auto; }
+.logo{ float:left; height:75px; line-height:75px; }
+.logo img{ height:120px; vertical-align:middle; border:none; }
+.nav-a{ float:right; line-height:75px; }
+.nav-a a{
+  color:#f4c85a; text-decoration:none; font-size:17px; font-weight:bold;
+  letter-spacing:2px; margin-left:26px; text-shadow:0 0 6px rgba(244,200,90,0.4);
+}
+.nav-a a:hover{
+  color:#ffffff; text-decoration:none;
+  text-shadow:0 0 8px #f4c85a, 0 0 18px #c99a3a, 0 0 32px #8a6516;
+}
+.nav-a a.active{ color:#fff6d8; }
+
+.wrap{ width:96%; max-width:1100px; margin:30px auto 60px; }
+.sec-title{ text-align:center; color:#f4c85a; font-size:34px; text-shadow:0 0 8px #c99a3a; margin:24px 0 18px; }
+
+/* 上方横排赛季名字（点击跳转显示对应年份的照片） */
+.tabs{
+  text-align:center;
+  margin:10px 0 28px;
+}
+.tabs a{
+  display:inline-block;
+  padding:11px 20px; margin:6px 6px;
+  color:#f4c85a; text-decoration:none; font-size:17px; font-weight:bold; letter-spacing:1px;
+  border:2px solid rgba(201,154,58,0.5); background:rgba(20,15,5,0.8);
+}
+.tabs a:hover{ background:rgba(201,154,58,0.18); color:#fff; border-color:#f4c85a; }
+
+/* 照片先隐藏；点哪个赛季名字，就显示哪一组 */
+.photo-block{ display:none; }
+.photo-block:target{ display:block; margin-bottom:30px; }
+
+.group-title{ color:#f4c85a; font-size:22px; font-weight:bold; letter-spacing:2px; text-shadow:0 0 8px #c99a3a; }
+.group-sub{ margin-top:6px; color:rgba(238,232,214,0.75); font-size:14px; letter-spacing:1px; }
+
+/* 每个年份一组，组内许多张照片一格一格排 */
+.group-photos{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:40px;
+  margin-top:40px;
+}
+figure{
+  background:rgba(18,13,4,0.88);
+  border:2px solid #c99a3a;
+  box-shadow:0 0 12px rgba(201,154,58,0.5);
+  padding:10px;
+}
+figure img{ width:100%; aspect-ratio:1272/1920; height:400px; object-fit:cover; display:block; border:2px solid rgba(201,154,58,0.6); }
+figcaption{ margin-top:8px; color:#eee8d6; font-size:13px; letter-spacing:1px; }
+
+.hint{
+  max-width:1100px; margin:0 auto 24px; padding:14px 20px;
+  text-align:center; color:rgba(244,200,90,0.55); font-size:15px; letter-spacing:1px;
+  border:2px dashed rgba(201,154,58,0.5);
+}
+</style>
+</head>
+<body>
+
+  <!-- 顶部导航栏（最开始那一栏） -->
+  <div class="daohang">
+    <div class="box">
+     <div class="logo"><img src="tupian/pel.jpg" width="125" height="140" border="2" alt="PEL logo"></div>
+      <div class="nav-a">
+        <a href="intro.html" target="mainFrame">首页</a>
+		 <a href="index.html">赛事介绍</a>
+        <a href="players.html" target="mainFrame">在役选手</a>
+        <a href="knowledge.html" target="mainFrame">赛事知识</a>
+        <a href="photos.html" target="mainFrame" >比赛照片</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <h2 class="sec-title">比赛照片</h2>
+
+    <!-- 上方横排赛季名字：点击跳转到对应年份的照片 -->
+    <nav class="tabs">
+      <a href="#y21spring">2021 赛季相册</a>
+      <a href="#y21summer">2022 赛季相册</a>
+      <a href="#y21autumn">2023 赛季相册</a>
+      <a href="#y24season">2024 赛季相册</a>
+      <a href="#y24world">2025 赛季相册</a>
+      <a href="#y25autumn">2026赛季相册</a>
+      <a href="#y26world">2026 世界赛</a>
+      <a href="#y26cup">2026 刺激杯突围赛</a>
+      <a href="#y26australia">2026 澳门邀请赛</a>
+      <a href="#y26pmc">2026 PMC 巅峰挑战赛</a>
+    </nav>
+    <section class="photo-block" id="y21spring">
+      <p class="group-title">2021 赛季相册</p>
+      <div class="group-photos">
+        <figure><img src="tupian/2021.jpg" alt="2021 春季赛照片 1"><figcaption>2021 s1 · 照片 1</figcaption></figure>
+        <figure><img src="tupian/2021.2.jpg" alt="2021 春季赛照片 2"><figcaption>2021 s2 · 照片 2</figcaption></figure>
+        <figure><img src="tupian/2021.4.jpg" alt="2021 春季赛照片 3"><figcaption>2021 s3 · 照片 3</figcaption></figure>
+		 <figure><img src="tupian/2021.5.jpg" alt="2021 春季赛照片 3"><figcaption>2021 s4 · 照片 3</figcaption></figure>
+		  <figure><img src="tupian/2021.3.jpg" alt="2021 春季赛照片 3"><figcaption>2021 超级杯 · 照片 3</figcaption></figure>
+      </div>
+    </section>
+
+ 
+    <section class="photo-block" id="y21summer">
+      <p class="group-title">2022 赛季相册</p>
+      <div class="group-photos">
+        <figure><img src="tupian/2022.jpg" alt="2021 夏季赛照片 1"><figcaption> 照片 1</figcaption></figure>
+        <figure><img src="tupian/2022.1.jpg" alt="2021 夏季赛照片 2"><figcaption> 照片 2</figcaption></figure>
+		   <figure><img src="tupian/2022.3.jpg" alt="2021 夏季赛照片 4"><figcaption> 照片 3</figcaption></figure>
+		      <figure><img src="tupian/2022.4.jpg" alt="2021 夏季赛照片 5"><figcaption>照片 4</figcaption></figure>
+			     <figure><img src="tupian/2022.5.jpg" alt="2021 夏季赛照片 6"><figcaption>照片 5</figcaption></figure>
+				    <figure><img src="tupian/2022.6.jpg" alt="2021 夏季赛照片 7"><figcaption> 照片 6</figcaption></figure>
+					   <figure><img src="tupian/2022.7.jpg" alt="2021 夏季赛照片 8"><figcaption>照片 7</figcaption></figure>
+					      <figure><img src="tupian/2022.8.jpg" alt="2021 夏季赛照片 9"><figcaption>照片 8</figcaption></figure>
+						     <figure><img src="tupian/2022.9.jpg" alt="2021 夏季赛照片 10"><figcaption> 照片 9</figcaption></figure>
+							    <figure><img src="tupian/2022.10.jpg" alt="2021 夏季赛照片 11"><figcaption> 照片 10</figcaption></figure>
+      </div>
+    </section>
+
+
+    <section class="photo-block" id="y21autumn">
+      <p class="group-title">2023 赛季相册</p>
+
+      <div class="group-photos">
+        <figure><img src="tupian/2023.jpg" alt="2021 秋季赛照片 1"><figcaption 照片 1</figcaption></figure>
+        <figure><img src="tupian/2023.2.jpg" alt="2021 秋季赛照片 2"><figcaption> 照片 2</figcaption></figure>
+        <figure><img src="tupian/2023.3.jpg" alt="2021 秋季赛照片 3"><figcaption> 照片 3</figcaption></figure>
+		<figure><img src="tupian/2023.4.jpg" alt="2021 秋季赛照片 4"><figcaption> 照片 4</figcaption></figure>
+		<figure><img src="tupian/2023.5.jpg" alt="2021 秋季赛照片 3"><figcaption> 照片 5</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="photo-block" id="y24season">
+      <p class="group-title">2024 赛季专属相册</p>
+  
+      <div class="group-photos">
+        <figure><img src="tupian/2024.jpg" alt="2024 赛季相册照片 1"><figcaption>2024 赛季相册 · 照片 1</figcaption></figure>
+        <figure><img src="tupian/2024.2.jpg" alt="2024 赛季相册照片 2"><figcaption>2024 赛季相册 · 照片 2</figcaption></figure>
+        <figure><img src="tupian/2024.3.jpg" alt="2024 赛季相册照片 3"><figcaption>2024 赛季相册 · 照片 3</figcaption></figure>
+		 <figure><img src="tupian/2024.4.jpg" alt="2024 赛季相册照片 3"><figcaption>2024 赛季相册 · 照片 4</figcaption></figure>
+		  <figure><img src="tupian/2024.5.jpg" alt="2024 赛季相册照片 3"><figcaption>2024 赛季相册 · 照片 5</figcaption></figure>
+		   <figure><img src="tupian/2024.6.jpg" alt="2024 赛季相册照片 3"><figcaption>2024 赛季相册 · 照片 6</figcaption></figure>
+      </div>
+    </section>
+
+   
+    <section class="photo-block" id="y24world">
+      <p class="group-title">2025 赛季相册</p>
+      <div class="group-photos">
+        <figure><img src="tupian/2025.jpg" alt="2024 全球总决赛照片 1"><figcaption>照片 1</figcaption></figure>
+        <figure><img src="tupian/2025.2.jpg" alt="2024 全球总决赛照片 2"><figcaption> 照片 2</figcaption></figure>
+        <figure><img src="tupian/2025.3.jpg" alt="2024 全球总决赛照片 3"><figcaption> 照片 3</figcaption></figure>
+		<figure><img src="tupian/2025.4.jpg" alt="2024 全球总决赛照片 3"><figcaption> 照片 4</figcaption></figure>
+		<figure><img src="tupian/2025.6.jpg" alt="2024 全球总决赛照片 3"><figcaption> 照片 5</figcaption></figure>
+      </div>
+    </section>
+
+   
+    <section class="photo-block" id="y25autumn">
+      <p class="group-title">2026 赛季相册</p>
+      <div class="group-photos">
+        <figure><img src="tupian/2026.jpg" alt="2025 秋季赛总决赛照片 1"><figcaption> 照片 1</figcaption></figure>
+        <figure><img src="tupian/2026.2.jpg" alt="2025 秋季赛总决赛照片 2"><figcaption>照片 2</figcaption></figure>
+        <figure><img src="tupian/2026.3.jpg" alt="2025 秋季赛总决赛照片 3"><figcaption>照片 3</figcaption></figure>
+		 <figure><img src="tupian/2026.4.jpg" alt="2025 秋季赛总决赛照片 3"><figcaption> 照片 4</figcaption></figure>
+      </div>
+    </section>
+
+  
+    <section class="photo-block" id="y26world">
+      <p class="group-title">2026 世界赛</p>
+      <div class="group-photos">
+        <figure><img src="tupian/2026.5.jpg" alt="2026 世界赛照片 1"><figcaption>2026 世界赛 · 照片 1</figcaption></figure>
+      </div>
+    </section>
+
+    
+    <section class="photo-block" id="y26cup">
+      <p class="group-title">2026 和平精英刺激杯突围赛</p>
+
+      <div class="group-photos">
+        <figure><img src="tupian/2026.6.jpg" alt="2026 刺激杯突围赛照片 1"><figcaption>2026 刺激杯突围赛 · 照片 1</figcaption></figure>
+       
+      </div>
+    </section>
+
+    <!-- 2026 和平精英澳门邀请赛（PMMI） -->
+    <section class="photo-block" id="y26australia">
+      <p class="group-title">2026 和平精英澳门邀请赛（PMMI）</p>
+      <p class="group-sub">主题「与世界一决高下」· 6.29–7.5 中国澳门 · 与世界赛同组</p>
+      <div class="group-photos">
+        <figure><img src="tupian/2026.7.jpg" alt="2026 澳门邀请赛照片 1"><figcaption>2026 澳门邀请赛 · 照片 1</figcaption></figure>
+  
+      </div>
+    </section>
+
+    <!-- 2026 PMC 巅峰挑战赛总决赛 -->
+    <section class="photo-block" id="y26pmc">
+      <p class="group-title">2026 PMC 巅峰挑战赛总决赛</p>
+    
+      <div class="group-photos">
+        <figure><img src="tupian/2026.8.jpg" alt="2026 PMC 巅峰挑战赛照片 1"><figcaption>2026 PMC 巅峰挑战赛 · 照片 1</figcaption></figure>
+        
+      </div>
+    </section>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="Generator" content="EditPlus®">
+  <meta name="Author" content="麻攻">
+  <meta name="Keywords" content="满格电99 兰猫c影99">
+  <meta name="Description" content="内容仅供交流学习，不吵架love and peace">
+  <title>pel记录</title>
+   <style>
+/* 通配选择器：清除默认内外边距，基础布局必备 */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+/* 页面整体设置：黑金底色、金色文字 */
+body{
+  background-color:#000000;
+  color:#f4c85a;
+  background-image:url("tupian/1.jpg");
+  background-size:cover;
+  background-position:center top;
+  background-attachment:fixed;
+  background-repeat:no-repeat;
+}
+
+/* 金属流光边框渐变（亮金 → 高光白金 → 暗金 → 亮金） */
+/* 卡片/盒子用双层背景：内容底 padding-box + 金属渐变 border-box */
+/* 图片用 border-image 金属渐变 */
+
+/* 流光动画：金属渐变横向流动 */
+@keyframes metalFlow{
+  from{ background-position:0 0, 0% 0; }
+  to  { background-position:0 0, 250% 0; }
+}
+
+/* 导航区域盒子 */
+.daohang{
+  background-color:#14100a;
+  height:75px;
+  line-height:75px;
+  border-bottom:3px solid;
+  border-image:linear-gradient(135deg,#5a3d0e,#c99a3a,#fff6d8,#f4c85a,#8a6516,#c99a3a,#fff6d8) 1;
+}
+
+/* 内容容器：控制页面主体宽度，实现居中留白 */
+.box{
+  width:92%;
+  max-width:1100px;
+  margin:0 auto;
+}
+
+/* 左侧 logo 盒子 */
+.logo{
+  float:left;
+  height:75px;
+  line-height:75px;
+}
+.logo img{
+  height:120px;
+  vertical-align:middle;
+  border:none;
+}
+
+/* 导航链接容器：放右侧菜单 */
+.nav-a{
+  float:right;
+}
+.nav-a a{
+  color:#f4c85a;
+  text-decoration:none;
+  font-size:18px;
+  font-family:"Arial","Microsoft YaHei",sans-serif;
+  letter-spacing:3px;
+  margin-left:35px;
+  text-shadow:0 0 6px rgba(244,200,90,0.4);
+}
+.nav-a a:hover{
+  color:#ffffff;
+  text-decoration:none;
+  text-shadow:
+    0 0 8px  #f4c85a,
+    0 0 18px #c99a3a,
+    0 0 32px #8a6516;
+}
+
+/* 封面区域 */
+.banner{
+  width:72%;
+  max-width:1400px;
+  margin:70px auto 0;
+}
+/* 封面图：金属渐变边框 + 不对称斜切 */
+.banner img{
+  width:100%;
+  height:680px;
+  object-fit:cover;
+  border:8px solid;
+  border-image:linear-gradient(135deg,#5a3d0e,#c99a3a,#fff6d8,#f4c85a,#8a6516,#c99a3a,#fff6d8) 1;
+  box-shadow:0 0 20px rgba(201,154,58,0.7);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 22px) 0,
+    100% 22px,
+    100% 100%,
+    22px 100%,
+    0 calc(100% - 22px)
+  );
+}
+
+/* 图文简介区域 */
+.about{
+  width:92%;
+  max-width:1100px;
+  margin:30px auto 0;
+  overflow:hidden;
+}
+.about h2{
+  display:block;
+  width:100%;
+  text-align:center;
+  float:none;
+  color:#f4c85a;
+  font-size:40px;
+  text-shadow:0 0 8px #c99a3a;
+  margin-top:0;
+  margin-bottom:20px;
+}
+/* 简介卡片：金属流光渐变边框 + 不对称斜切 */
+.about-box{
+  overflow:hidden;
+  border:3px solid transparent;
+  background:
+    linear-gradient(rgba(18,13,4,0.88),rgba(18,13,4,0.88)) padding-box,
+    linear-gradient(135deg,#5a3d0e,#c99a3a,#fff6d8,#f4c85a,#8a6516,#c99a3a,#fff6d8,#5a3d0e) border-box;
+  background-size:100% 100%, 250% 100%;
+  animation:metalFlow 5s linear infinite;
+  box-shadow:0 0 16px rgba(201,154,58,0.7);
+  padding:24px;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 18px) 0,
+    100% 18px,
+    100% 100%,
+    18px 100%,
+    0 calc(100% - 18px)
+  );
+}
+
+/* 左图 */
+.pic-left{
+  float:left;
+  width:38%;
+}
+.pic-left img{
+  width:100%;
+  border:3px solid;
+  border-image:linear-gradient(135deg,#5a3d0e,#c99a3a,#fff6d8,#f4c85a,#8a6516,#c99a3a,#fff6d8) 1;
+  box-shadow:0 0 16px rgba(201,154,58,0.7);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% 100%,
+    14px 100%,
+    0 calc(100% - 14px)
+  );
+}
+
+/* 右文字 */
+.text-right{
+  float:right;
+  width:58%;
+  color:#eee8d6;
+  text-shadow:0 0 5px rgba(244,200,90,0.35);
+}
+.text-right p{
+  font-size:20px;
+  line-height:1.8;
+}
+
+.highlights{
+  width:96%;
+  max-width:1300px;
+  margin:40px auto 60px;
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:26px;
+}
+/* 卡片：金属流光渐变边框 + 不对称斜切 */
+.highlights .card{
+  border:3px solid transparent;
+  background:
+    linear-gradient(rgba(18,13,4,0.92),rgba(18,13,4,0.92)) padding-box,
+    linear-gradient(135deg,#5a3d0e,#c99a3a,#fff6d8,#f4c85a,#8a6516,#c99a3a,#fff6d8,#5a3d0e) border-box;
+  background-size:100% 100%, 250% 100%;
+  animation:metalFlow 5s linear infinite;
+  box-shadow:0 0 12px rgba(201,154,58,0.7);
+  padding:30px 22px;
+  min-height:200px;
+  text-align:center;
+  color:#f4c85a;
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 16px) 0,
+    100% 16px,
+    100% 100%,
+    16px 100%,
+    0 calc(100% - 16px)
+  );
+}
+.highlights .card h3{
+  color:#f4c85a;
+  font-size:26px;
+  margin-bottom:16px;
+  text-shadow:0 0 10px #c99a3a;
+}
+.highlights .card p{
+  font-size:18px;
+  line-height:1.7;
+  color:#eee8d6;
+}
+</style>
+ </head>
+ <body>
+
+  <!-- 导航栏区域 -->
+  <div class="daohang">
+    <div class="box">
+      <div class="logo"><img src="tupian/pel.jpg" width="125" height="140" border="2" alt="PEL logo"></div>
+      <div class="nav-a">
+        <a>首页</a>
+        <a href="intro.html">赛事介绍</a>
+		<a href="player.html">在役选手</a>
+        <a href="knowledge.html">赛事知识</a>
+        <a href="photos.html">比赛照片</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 大封面区域 -->
+  <div class="banner">
+    <img src="tupian/rongguang.jpg" width="1080" height="616" border="0" alt="赛事荣光">
+  </div>
+
+</body>
+</html>

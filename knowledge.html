@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="Generator" content="EditPlus®">
+  <meta name="Author" content="">
+  <meta name="Keywords" content="">
+  <meta name="Description" content="">
+  <title>赛事知识</title>
+  <style>
+*{ margin:0; padding:0; box-sizing:border-box; }
+body{
+  background-color:#000000;
+  color:#f4c85a;
+  background-image:url("tupian/1.jpg");
+  background-size:cover;
+  background-position:center top;
+  background-attachment:fixed;
+  background-repeat:no-repeat;
+}
+@keyframes metalFlow{
+  from{ background-position:0 0, 0% 0; }
+  to  { background-position:0 0, 250% 0; }
+}
+/* 导航 */
+.daohang{
+  background-color:#14100a; height:75px; line-height:75px;
+  border-bottom:3px solid;
+  border-image:linear-gradient(135deg,#5a3d0e,#c99a3a,#fff6d8,#f4c85a,#8a6516,#c99a3a,#fff6d8) 1;
+}
+.box{ width:92%; max-width:1100px; margin:0 auto; }
+.logo{ float:left; height:75px; line-height:75px; }
+.logo img{ height:120px; vertical-align:middle; border:none; }
+.nav-a{ float:right; }
+.nav-a a{
+  color:#f4c85a; text-decoration:none; font-size:18px;
+  font-family:"Arial","Microsoft YaHei",sans-serif; letter-spacing:3px;
+  margin-left:35px; text-shadow:0 0 6px rgba(244,200,90,0.4);
+}
+.nav-a a:hover{ color:#fff; text-decoration:none; text-shadow:0 0 8px #f4c85a,0 0 18px #c99a3a,0 0 32px #8a6516; }
+.nav-a a.active{ color:#fff; text-shadow:0 0 10px #f4c85a; }
+
+.wrap{ width:96%; max-width:1300px; margin:30px auto 60px; }
+.sec-title{ text-align:center; color:#f4c85a; font-size:34px; text-shadow:0 0 8px #c99a3a; margin:24px 0 18px; }
+
+/* 主体表单表格 */
+table.layout{ width:100%; border-collapse:separate; border-spacing:0; }
+td.side{
+  width:230px; vertical-align:top; padding:18px 14px;
+  border:2px solid rgba(201,154,58,0.5); border-right:none;
+  background:rgba(20,15,5,0.8);
+}
+td.main{
+  vertical-align:top; padding:24px 26px;
+  border:3px solid transparent;
+  background:
+    linear-gradient(rgba(18,13,4,0.88),rgba(18,13,4,0.88)) padding-box,
+    linear-gradient(135deg,#5a3d0e,#c99a3a,#fff6d8,#f4c85a,#8a6516,#c99a3a,#fff6d8,#5a3d0e) border-box;
+  background-size:100% 100%, 250% 100%;
+  animation:metalFlow 5s linear infinite;
+  box-shadow:0 0 16px rgba(201,154,58,0.7);
+  clip-path: polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));
+}
+/* 左侧目录 */
+.side-title{ color:#fff6d8; font-size:17px; font-weight:bold; margin:14px 0 8px; letter-spacing:1px; }
+.side-title:first-child{ margin-top:0; }
+a.side-link{
+  display:block; padding:9px 12px; margin-bottom:6px; text-decoration:none;
+  color:#f4c85a; font-size:16px; border:1px solid rgba(201,154,58,0.4);
+}
+a.side-link:hover{ background:rgba(201,154,58,0.18); color:#fff; border-color:#f4c85a; }
+
+/* 右侧知识块 */
+.kb-block{ margin-bottom:30px; }
+.kb-block:last-child{ margin-bottom:0; }
+.kb-block h3{ font-size:24px; color:#f4c85a; margin-bottom:14px; text-shadow:0 0 10px #c99a3a; }
+table.kb{ width:100%; border-collapse:collapse; }
+table.kb th, table.kb td{
+  border:1px solid rgba(201,154,58,0.55); padding:12px 16px;
+  font-size:17px; text-align:left; vertical-align:top;
+}
+table.kb th{ color:#f4c85a; background:rgba(46,32,10,0.6); letter-spacing:1px; }
+td.kb-name{ color:#fff6d8; font-weight:bold; white-space:nowrap; }
+td.kb-desc{ color:#eee8d6; line-height:1.8; }
+</style>
+</head>
+<body>
+
+  <div class="daohang">
+    <div class="box">
+      <div class="logo"><img src="tupian/pel.jpg" width="125" height="140" border="2" alt="PEL logo"></div>
+      <div class="nav-a">
+        <a href="index.html">首页</a>
+		<a href="intro.html">在役选手</a>
+        <a href="players.html">在役选手</a>
+        <a href="knoeledge.html">赛事知识</a>
+        <a href="photos.html" >比赛照片</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <h2 class="sec-title">赛事规则与战术知识</h2>
+    <table class="layout">
+      <tr>
+        <td class="side">
+      <div class="side-title">比赛规则</div>
+      <a class="side-link" href="#elim">淘汰分</a>
+      <a class="side-link" href="#rank">排名分</a>
+      <a class="side-link" href="#point">赛点制</a>
+      <a class="side-link" href="#tie">同分判定</a>
+      <div class="side-title">赛程阶段</div>
+      <a class="side-link" href="#regular">常规赛</a>
+      <a class="side-link" href="#playoff">季后赛</a>
+      <a class="side-link" href="#final">总决赛</a>
+      <div class="side-title">交战距离</div>
+      <a class="side-link" href="#close">近战</a>
+      <a class="side-link" href="#mid">中距离</a>
+      <a class="side-link" href="#far">远战</a>
+      <div class="side-title">战术术语</div>
+      <a class="side-link" href="#roll">Roll 点</a>
+      <a class="side-link" href="#move">运营进圈</a>
+      <a class="side-link" href="#dry">干拉</a>
+      <a class="side-link" href="#cover">架枪</a>
+      <a class="side-link" href="#line">拉枪线</a>
+      <a class="side-link" href="#smoke">封烟</a>
+      <a class="side-link" href="#weak">弱侧</a>
+      <a class="side-link" href="#blind">盲扎</a>
+      <a class="side-link" href="#farm">收割</a>
+      <div class="side-title">选手位置</div>
+      <a class="side-link" href="#igl">指挥位</a>
+      <a class="side-link" href="#assault">突击位</a>
+      <a class="side-link" href="#support">架枪位</a>
+      <a class="side-link" href="#flex">自由位</a>
+        </td>
+        <td class="main">
+      <section class="kb-block">
+        <h3>比赛规则</h3>
+        <table class="kb">
+          <tr><th style="width:160px;">术语 / 位置</th><th>解释</th></tr>
+        <tr id="elim">
+          <td class="kb-name">淘汰分</td>
+          <td class="kb-desc">每个最终击杀记 1 分。</td>
+        </tr>
+        <tr id="rank">
+          <td class="kb-name">排名分</td>
+          <td class="kb-desc">第 1 名 10 分，第 2 名 6 分，第 3 名 5 分，第 4 名 4 分，第 5 名 3 分，第 6 名 2 分，第 7—8 名各 1 分。</td>
+        </tr>
+        <tr id="point">
+          <td class="kb-name">赛点制</td>
+          <td class="kb-desc">达到赛点分后，在后续任意一局“吃鸡”即可夺冠。</td>
+        </tr>
+        <tr id="tie">
+          <td class="kb-name">同分判定</td>
+          <td class="kb-desc">依次比较吃鸡数、总淘汰数、单局最高积分、单局最高淘汰数等条件。</td>
+        </tr>
+        </table>
+      </section>
+      <section class="kb-block">
+        <h3>赛程阶段</h3>
+        <table class="kb">
+          <tr><th style="width:160px;">术语 / 位置</th><th>解释</th></tr>
+        <tr id="regular">
+          <td class="kb-name">常规赛</td>
+          <td class="kb-desc">共 7 周，每周 1 天突围赛、3 天周决赛；第 1—2 周为积分制，第 3—7 周使用赛点制。常规赛总积分前 6 名直接晋级总决赛，第 7—22 名进入季后赛。</td>
+        </tr>
+        <tr id="playoff">
+          <td class="kb-name">季后赛</td>
+          <td class="kb-desc">16 支队伍参加，积分前 10 名晋级总决赛。</td>
+        </tr>
+        <tr id="final">
+          <td class="kb-name">总决赛</td>
+          <td class="kb-desc">16 支队伍进行 3 天比赛，决出赛季总冠军。</td>
+        </tr>
+        </table>
+      </section>
+      <section class="kb-block">
+        <h3>交战距离</h3>
+        <table class="kb">
+          <tr><th style="width:160px;">术语 / 位置</th><th>解释</th></tr>
+        <tr id="close">
+          <td class="kb-name">近战</td>
+          <td class="kb-desc">近距离贴脸交火，多由突击位主导，依赖冲锋枪、步枪腰射与投掷物，讲究反应速度和掩体利用。</td>
+        </tr>
+        <tr id="mid">
+          <td class="kb-name">中距离</td>
+          <td class="kb-desc">数十米内的步枪点射与连打，需要团队互相架枪配合，控制身位与开火时机。</td>
+        </tr>
+        <tr id="far">
+          <td class="kb-name">远战</td>
+          <td class="kb-desc">百米以上的远点压制，多用狙击枪或精确射手步枪，负责消耗、压制和信息观察。</td>
+        </tr>
+        </table>
+      </section>
+      <section class="kb-block">
+        <h3>战术术语</h3>
+        <table class="kb">
+          <tr><th style="width:160px;">术语 / 位置</th><th>解释</th></tr>
+        <tr id="roll">
+          <td class="kb-name">Roll 点</td>
+          <td class="kb-desc">两队或多队落在同一个资源点，前期直接争夺资源、载具和淘汰分。</td>
+        </tr>
+        <tr id="move">
+          <td class="kb-name">运营进圈</td>
+          <td class="kb-desc">根据航线、安全区、载具、油量和周围枪线，选择进圈路线、卡点位置和进圈时机。</td>
+        </tr>
+        <tr id="dry">
+          <td class="kb-name">干拉</td>
+          <td class="kb-desc">没有烟雾、掩体或队友火力掩护时，直接从空旷位置移动，风险很高。</td>
+        </tr>
+        <tr id="cover">
+          <td class="kb-name">架枪</td>
+          <td class="kb-desc">用火力限制对手露头、转移或救援，为队友推进和撤退争取时间。</td>
+        </tr>
+        <tr id="line">
+          <td class="kb-name">拉枪线</td>
+          <td class="kb-desc">移动到敌人的侧面或背面，形成多角度交叉火力。</td>
+        </tr>
+        <tr id="smoke">
+          <td class="kb-name">封烟</td>
+          <td class="kb-desc">用烟雾弹挡住对手视野，用于过点、救人、转移或攻楼。</td>
+        </tr>
+        <tr id="weak">
+          <td class="kb-name">弱侧</td>
+          <td class="kb-desc">当前安全区中敌人较少、枪线压力较小的一侧。</td>
+        </tr>
+        <tr id="blind">
+          <td class="kb-name">盲扎</td>
+          <td class="kb-desc">信息不足时直接进入安全区中心或未知点位，高风险但可能避开外圈混战。</td>
+        </tr>
+        <tr id="farm">
+          <td class="kb-name">收割</td>
+          <td class="kb-desc">等其他队伍交战后期状态变差时介入，获取淘汰分和物资。</td>
+        </tr>
+        </table>
+      </section>
+      <section class="kb-block">
+        <h3>选手位置</h3>
+        <table class="kb">
+          <tr><th style="width:160px;">术语 / 位置</th><th>解释</th></tr>
+        <tr id="igl">
+          <td class="kb-name">指挥位</td>
+          <td class="kb-desc">负责路线、节奏、进圈时机和团队决策。</td>
+        </tr>
+        <tr id="assault">
+          <td class="kb-name">突击位</td>
+          <td class="kb-desc">负责近点突破、攻楼和正面交火。</td>
+        </tr>
+        <tr id="support">
+          <td class="kb-name">架枪位</td>
+          <td class="kb-desc">负责远程压制、观察信息和掩护队友。</td>
+        </tr>
+        <tr id="flex">
+          <td class="kb-name">自由位</td>
+          <td class="kb-desc">根据战局灵活补位、绕后、探点或承接其他任务。</td>
+        </tr>
+        </table>
+      </section>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+</body>
+</html>
+

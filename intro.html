@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+ <meta charset="UTF-8">
+  <meta name="Generator" content="EditPlus®">
+  <meta name="Author" content="">
+  <meta name="Keywords" content="">
+  <meta name="Description" content="">
+ <title>赛事介绍 · 俱乐部与选手</title>
+  <style>
+*{ margin:0; padding:0; box-sizing:border-box; }
+body{
+  background-color:#000000;
+  color:#f4c85a;
+  background-image:url("tupian/1.jpg");
+  background-size:cover;
+  background-position:center top;
+  background-attachment:fixed;
+  background-repeat:no-repeat;
+}
+@keyframes metalFlow{
+  from{ background-position:0 0, 0% 0; }
+  to  { background-position:0 0, 250% 0; }
+}
+/* 导航 */
+.daohang{
+  background-color:#14100a;
+  height:75px; line-height:75px;
+  border-bottom:3px solid;
+  border-image:linear-gradient(135deg,#5a3d0e,#c99a3a,#fff6d8,#f4c85a,#8a6516,#c99a3a,#fff6d8) 1;
+}
+.box{ width:92%; max-width:1100px; margin:0 auto; }
+.logo{ float:left; height:75px; line-height:75px; }
+.logo img{ height:120px; vertical-align:middle; border:none; }
+.nav-a{ float:right; }
+.nav-a a{
+  color:#f4c85a; text-decoration:none; font-size:18px;
+  font-family:"Arial","Microsoft YaHei",sans-serif; letter-spacing:3px;
+  margin-left:35px; text-shadow:0 0 6px rgba(244,200,90,0.4);
+}
+.nav-a a:hover{
+  color:#fff; text-decoration:none;
+  text-shadow:0 0 8px #f4c85a, 0 0 18px #c99a3a, 0 0 32px #8a6516;
+}
+.nav-a a.active{ color:#fff; text-shadow:0 0 10px #f4c85a; }
+
+/* 主体容器 */
+.wrap{ width:96%; max-width:1300px; margin:30px auto 60px; }
+.sec-title{
+  text-align:center; color:#f4c85a; font-size:34px;
+  text-shadow:0 0 8px #c99a3a; margin:24px 0 18px;
+}
+
+/* 第一个框：联赛简介 */
+.intro-box{
+  border:3px solid transparent;
+  background:
+    linear-gradient(rgba(18,13,4,0.88),rgba(18,13,4,0.88)) padding-box,
+    linear-gradient(135deg,#5a3d0e,#c99a3a,#fff6d8,#f4c85a,#8a6516,#c99a3a,#fff6d8,#5a3d0e) border-box;
+  background-size:100% 100%, 250% 100%;
+  animation:metalFlow 5s linear infinite;
+  box-shadow:0 0 16px rgba(201,154,58,0.7);
+  padding:26px 28px;
+  clip-path: polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));
+}
+.intro-box p{ font-size:19px; line-height:1.9; color:#eee8d6; }
+
+/* 第二个框：俱乐部面板（左右分栏） */
+.club-panel{
+  margin-top:30px;
+  border:3px solid transparent;
+  background:
+    linear-gradient(rgba(18,13,4,0.88),rgba(18,13,4,0.88)) padding-box,
+    linear-gradient(135deg,#5a3d0e,#c99a3a,#fff6d8,#f4c85a,#8a6516,#c99a3a,#fff6d8,#5a3d0e) border-box;
+  background-size:100% 100%, 250% 100%;
+  animation:metalFlow 5s linear infinite;
+  box-shadow:0 0 16px rgba(201,154,58,0.7);
+  overflow:hidden;
+  clip-path: polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));
+}
+/* 左侧俱乐部列表 */
+.club-list{
+  float:left; width:280px; height:100%;
+  max-height:620px; overflow-y:auto;
+  padding:18px 14px;
+  border-right:2px solid rgba(201,154,58,0.5);
+}
+.team-item{
+  display:flex; align-items:center; gap:12px;
+  padding:12px 14px; margin-bottom:10px;
+  border:2px solid rgba(201,154,58,0.5);
+  background:rgba(20,15,5,0.8);
+  cursor:pointer; color:#f4c85a;
+  font-size:18px; font-weight:bold; letter-spacing:1px;
+  transition:all .15s;
+}
+.team-item:hover{ border-color:#f4c85a; color:#fff; }
+.team-item.active{
+  background:#c99a3a; color:#000; border-color:#fff6d8;
+}
+.tlogo{
+  width:44px; height:44px; flex:none;
+  border:1px solid rgba(201,154,58,0.6); border-radius:6px;
+  background:#0a0803; object-fit:cover;
+}
+/* 右侧详情 */
+.club-detail{ float:right; width:calc(100% - 280px); padding:26px 28px; }
+.club-detail h3{
+  font-size:28px; color:#f4c85a; margin-bottom:12px;
+  text-shadow:0 0 10px #c99a3a;
+}
+.cintro{ font-size:18px; line-height:1.8; color:#eee8d6; margin-bottom:20px; }
+table.players{ width:100%; border-collapse:collapse; }
+table.players th, table.players td{
+  border:1px solid rgba(201,154,58,0.55);
+  padding:11px 14px; font-size:17px; text-align:left;
+  color:#eee8d6;
+}
+table.players th{ color:#f4c85a; background:rgba(46,32,10,0.6); letter-spacing:1px; }
+table.players td b{ color:#fff6d8; }
+</style>
+</head>
+<body>
+
+  <div class="daohang">
+    <div class="box">
+      <div class="logo"><img src="tupian/pel.jpg" width="125" height="140" border="2" alt="PEL logo"></div>
+      <div class="nav-a">
+        <a href="index.html">首页</a>
+        <a href="intro.html">赛事介绍</a>
+		<a href="players.html">在役选手</a>
+        <a href="knowledge.html">赛事知识</a>
+        <a href="photos.html">比赛照片</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- 第一个框：PEL 联赛简介 -->
+    <h2 class="sec-title">PEL 联赛简介</h2>
+    <div class="intro-box">
+      <p>PEL（和平精英职业联赛）是国内顶级的和平精英官方职业赛事，汇聚全国顶尖俱乐部与选手同台竞技。赛事分为常规赛、季后赛、总决赛三个阶段，采用淘汰分与排名分结合的积分规则，围绕 Roll 点交火、运营进圈、架枪拉枪线等战术展开对决。下方列出 22 家参赛俱乐部及其在册选手，点击左侧俱乐部名称，右侧即可查看对应俱乐部简介与选手阵容。</p>
+    </div>
+
+    <!-- 第二个框：左侧俱乐部列表 + 右侧详情 -->
+    <h2 class="sec-title">俱乐部与在役选手</h2>
+    <div class="club-panel">
+      <div class="club-list" id="clubList"></div>
+      <div class="club-detail" id="clubDetail"></div>
+    </div>
+
+  </div>
+
+<script>
+var teams = {
+ "4am": {
+  "city": "深圳",
+  "full": "深圳4am战队",
+  "intro": "深圳4am战队，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。",
+  "players": [
+   {
+    "name": "小锁",
+    "id": "4AM·littleS",
+    "home": "内蒙古呼和浩特市",
+    "role": "突击位"
+   },
+   {
+    "name": "神森森",
+    "id": "4AM·SSS",
+    "home": "湖南省邵阳市",
+    "role": "指挥位"
+   },
+   {
+    "name": "任",
+    "id": "4AM·Ren",
+    "home": "湖北省武汉市",
+    "role": "突击位"
+   },
+   {
+    "name": "野桃",
+    "id": "4AM·xxTao",
+    "home": "广西南宁市",
+    "role": "自由位"
+   },
+   {
+    "name": "mingskr",
+    "id": "4AM·mingskr",
+    "home": "北京市",
+    "role": "架枪位"
+   }
+  ]
+ },
+ "act": {
+  "city": "广东",
+  "full": "广东act电竞俱乐部",
+  "intro": "广东act电竞俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。",
+  "players": [
+   {
+    "name": "殇璃",
+    "id": "ACT·Sad",
+    "home": "中国香港",
+    "role": "突击位"
+   },
+   {
+    "name": "星尘",
+    "id": "ACT·Xingc",
+    "home": "浙江省丽水市",
+    "role": "指挥位"
+   },
+   {
+    "name": "心意",
+    "id": "ACT·XINYI",
+    "home": "四川省巴中市",
+    "role": "突击位"
+   },
+   {
+    "name": "DGZ",
+    "id": "ACT·DGZ",
+    "home": "辽宁省大连市",
+    "role": "架枪位"
+   },
+   {
+    "name": "叶柒",
+    "id": "ACT·leaf",
+    "home": "黑龙江省齐齐哈尔市",
+    "role": "架枪位"
+   }
+  ]
+ },
+ "ag": {
+  "city": "成都",
+  "full": "成都ag和平精英",
+  "intro": "成都ag和平精英，PEL 和平精英职业联赛参赛俱乐部，现有 9 名在册选手，阵容与位置以官方公示为准。",
+  "players": [
+   {
+    "name": "子枫",
+    "id": "AG·Maple",
+    "home": "四川省绵竹市",
+    "role": "突击位"
+   },
+   {
+    "name": "WuGod",
+    "id": "AG·WuGod",
+    "home": "四川省德阳市",
+    "role": "架枪位"
+   },
+   {
+    "name": "仙崽",
+    "id": "AG·XZZ",
+    "home": "山西省临汾市",
+    "role": "架枪位"
+   },
+   {
+    "name": "晚吟",
+    "id": "AG·wy",
+    "home": "吉林省长春市",
+    "role": "突击位"
+   },
+   {
+    "name": "司马光",
+    "id": "AG·AGuang",
+    "home": "河北省廊坊市",
+    "role": "突击位"
+   },
+   {
+    "name": "空袭",
+    "id": "AG·kxi",
+    "home": "贵州省六盘水市",
+    "role": "突击位"
+   },
+   {
+    "name": "三七",
+    "id": "AG·sq",
+    "home": "广西贺州市",
+    "role": "突击位"
+   },
+   {
+    "name": "领域",
+    "id": "AG·Lyu",
+    "home": "广东省信宜市",
+    "role": "指挥位"
+   },
+   {
+    "name": "花花",
+    "id": "AG·FlowerH",
+    "home": "重庆市",
+    "role": "自由位"
+   }
+  ]
+ },
+ "crab": {
+  "city": "",
+  "full": "crab电子竞技俱乐部",
+  "intro": "crab电子竞技俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。",
+  "players": [
+   {
+    "name": "princess",
+    "id": "Crab·princess",
+    "home": "辽宁省辽阳市",
+    "role": "突击位"
+   },
+   {
+    "name": "676",
+    "id": "Crab·676",
+    "home": "江西省九江市",
+    "role": "突击位"
+   },
+   {
+    "name": "北斋",
+    "id": "Crab·BBZ",
+    "home": "湖南省邵阳市",
+    "role": "自由位"
+   },
+   {
+    "name": "98k",
+    "id": "Crab·Kchuan",
+    "home": "河南省永城市",
+    "role": "指挥位"
+   },
+   {
+    "name": "神辞",
+    "id": "Crab·SC",
+    "home": "河南省信阳市",
+    "role": "突击位"
+   }
+  ]
+ },
+ "etk": {
+  "city": "",
+  "full": "etk电竞俱乐部",
+  "intro": "etk电竞俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。",
+  "players": [
+   {
+    "name": "李星云",
+    "id": "ETK·lixinyun",
+    "home": "四川省眉山市",
+    "role": "突击位"
+   },
+   {
+    "name": "与扬",
+    "id": "ETK·Yang1",
+    "home": "山东省日照市",
+    "role": "自由位"
+   },
+   {
+    "name": "小C",
+    "id": "ETK·C",
+    "home": "湖南省邵阳市",
+    "role": "突击位"
+   },
+   {
+    "name": "Justin",
+    "id": "ETK·Justin",
+    "home": "湖北省松滋市",
+    "role": "架枪位"
+   },
+   {
+    "name": "心欣",
+    "id": "ETK·FeiYaF",
+    "home": "安徽省亳州市",
+    "role": "指挥位"
+   }
+  ]
+ },
+ "hhg": {
+  "city": "青岛",
+  "full": "青岛好汉电子竞技俱乐部",
+  "intro": "青岛好汉电子竞技俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。",
+  "players": [
+   {
+    "name": "诚c",
+    "id": "HHG·cc",
+    "home": "浙江省嘉兴市",
+    "role": "突击位"
+   },
+   {
+    "name": "狼影",
+    "id": "HHG·shadow",
+    "home": "陕西省安康市",
+    "role": "突击位"
+   },
+   {
+    "name": "格子",
+    "id": "HHG·Gz",
+    "home": "山东省聊城市",
+    "role": "自由位"
+   },
+   {
+    "name": "微笑",
+    "id": "HHG·Smile",
+    "home": "湖北省咸宁市",
+    "role": "指挥位"
+   },
+   {
+    "name": "小雾",
+    "id": "HHG·XW",
+    "home": "河北省张家口市",
+    "role": "突击位"
+   }
+  ]
+ },
+ "jdg": {
+  "city": "北京",
+  "full": "北京jdg和平精英分部",
+  "intro": "北京jdg和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。",
+  "players": [
+   {
+    "name": "导师",
+    "id": "JDG·Daoshi",
+    "home": "山东省潍坊市",
+    "role": "突击位"
+   },
+   {
+    "name": "Paraboy",
+    "id": "JDG·Paraboy",
+    "home": "辽宁省鞍山市",
+    "role": "架枪位"
+   },
+   {
+    "name": "梦杨",
+    "id": "JDG·DreamY",
+    "home": "湖南省岳阳市",
+    "role": "自由位"
+   },
+   {
+    "name": "江肖忍",
+    "id": "JDG·Jiang",
+    "home": "黑龙江省鸡西市",
+    "role": "突击位"
+   },
+   {
+    "name": "龙崽",
+    "id": "JDG·Loongz",
+    "home": "广东省阳春市",
+    "role": "指挥位"
+   }
+  ]
+ },
+ "kone": {
+  "city": "无锡",
+  "full": "无锡kone电子竞技俱乐部",
+  "intro": "无锡kone电子竞技俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 7 名在册选手，阵容与位置以官方公示为准。",
+  "players": [
+   {
+    "name": "passion",
+    "id": "KONE·passion",
+    "home": "山东省济南市",
+    "role": "突击位"
+   },
+   {
+    "name": "luck",
+    "id": "KONE·luck",
+    "home": "辽宁省大连市",
+    "role": "突击位"
+   },
+   {
+    "name": "哲z",
+    "id": "KONE·zhez",
+    "home": "湖北省襄阳市",
+    "role": "突击位"
+   },
+   {
+    "name": "苏楠",
+    "id": "KONE·SuNan",
+    "home": "河北省石家庄市",
+    "role": "指挥位"
+   },
+   {
+    "name": "小志Xz1",
+    "id": "KONE·Xz1",
+    "home": "广东省肇庆市",
+    "role": "架枪位"
+   },
+   {
+    "name": "Xin6",
+    "id": "KONE·Xin6",
+    "home": "福建省福州市",
+    "role": "突击位"
+   },
+   {
+    "name": "欣阳",
+    "id": "KONE·Xyang",
+    "home": "重庆市",
+    "role": "突击位"
+   }
+  ]
+ },
+ "ksg": {
+  "city": "杭州",
+  "full": "杭州ksg和平精英分部",
+  "intro": "杭州ksg和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 6 名在册选手，阵容与位置以官方公示为准。",
+  "players": [
+   {
+    "name": "天宇",
+    "id": "KSG·TianYu",
+    "home": "山东省曲阜市",
+    "role": "突击位"
+   },
+   {
+    "name": "吒宝",
+    "id": "KSG·ZBoy",
+    "home": "山东省临沂市",
+    "role": "自由位"
+   },
+   {
+    "name": "北鸢",
+    "id": "KSG·BeiYuan",
+    "home": "河南省驻马店市",
+    "role": "突击位"
+   },
+   {
+    "name": "踢馆",
+    "id": "KSG·TiGuan",
+    "home": "贵州省遵义市",
+    "role": "自由位"
+   },
+   {
+    "name": "枪神",
+    "id": "KSG·crackshot",
+    "home": "广东省湛江市",
+    "role": "突击位"
+   },
+   {
+    "name": "沫竹",
+    "id": "KSG·Bamboo",
+    "home": "重庆市",
+    "role": "指挥位"
+   }
+  ]
+ },
+ "lgd": {
+  "city": "杭州",
+  "full": "杭州lgd和平精英",
+  "intro": "杭州lgd和平精英，PEL 和平精英职业联赛参赛俱乐部，现有 8 名在册选手，阵容与位置以官方公示为准。",
+  "players": [
+   {
+    "name": "天",
+    "id": "LGD·Tian",
+    "home": "浙江省台州市",
+    "role": "突击位"
+   },
+   {
+    "name": "仔仔",
+    "id": "LGD·zz",
+    "home": "四川省达州市",
+    "role": "指挥位"
+   },
+   {
+    "name": "龙碧霞",
+    "id": "LGD·RuruTia",
+    "home": "江苏省南通市",
+    "role": "自由位"
+   },
+   {
+    "name": "花傲天",
+    "id": "LGD·Flora",
+    "home": "湖北省十堰市",
+    "role": "突击位"
+   },
+   {
+    "name": "为歌",
+    "id": "LGD·WeiGe",
+    "home": "河南省信阳市",
+    "role": "突击位"
+   },
+   {
+    "name": "猫猫",
+    "id": "LGD·MvM",
+    "home": "贵州黔东南",
+    "role": "指挥位"
+   },
+   {
+    "name": "阿福",
+    "id": "LGD·Afu",
+    "home": "广西百色市",
+    "role": "架枪位"
+   },
+   {
+    "name": "凌杀",
+    "id": "LGD·LingS",
+    "home": "广东省茂名市",
+    "role": "自由位"
+   }
+  ]
+ },
+ "ltg": {
+  "city": "南京",
+  "full": "南京ltg和平精英分部",
+  "intro": "南京ltg和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。",
+  "players": [
+   {
+    "name": "凌儿",
+    "id": "LTG·Ling2",
+    "home": "山东省淄博市",
+    "role": "突击位"
+   },
+   {
+    "name": "Remember",
+    "id": "LTG·Remember",
+    "home": "湖南省常德市",
+    "role": "自由位"
+   },
+   {
+    "name": "魏无羡",
+    "id": "LTG·Wwx",
+    "home": "湖北省黄冈市",
+    "role": "自由位"
+   },
+   {
+    "name": "安颜",
+    "id": "LTG·Anyan",
+    "home": "福建省泉州市",
+    "role": "自由位"
+   },
+   {
+    "name": "磊仔",
+    "id": "LTG·Rock",
+    "home": "福建省福州市",
+    "role": "指挥位"
+   }
+  ]
+ },
+ "nv": {
+  "city": "福州",
+  "full": "福州NOVA和平精英",
+  "intro": "福州NOVA和平精英，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。",
+  "players": [
+   {
+    "name": "77H",
+    "id": "NV·77H",
+    "home": "四川省什邡市",
+    "role": "自由位"
+   },
+   {
+    "name": "盒酱",
+    "id": "NV·Sauce",
+    "home": "湖南省株洲市",
+    "role": "指挥位"
+   },
+   {
+    "name": "Ruoxu",
+    "id": "NV·Ruoxu",
+    "home": "河北省石家庄市",
+    "role": "架枪位"
+   },
+   {
+    "name": "Ydd",
+    "id": "NV·Ydd",
+    "home": "广西玉林市",
+    "role": "架枪位"
+   },
+   {
+    "name": "夏",
+    "id": "NV·Summer",
+    "home": "广东省潮汕地区",
+    "role": "突击位"
+   }
+  ]
+ },
+ "rsg": {
+  "city": "浙江",
+  "full": "浙江rsg和平精英分部",
+  "intro": "浙江rsg和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 6 名在册选手，阵容与位置以官方公示为准。",
+  "players": [
+   {
+    "name": "染尘",
+    "id": "RSG·RanChen",
+    "home": "江苏省盐城市",
+    "role": "突击位"
+   },
+   {
+    "name": "无痕",
+    "id": "RSG·Trace",
+    "home": "江苏省连云港市",
+    "role": "自由位"
+   },
+   {
+    "name": "闪电",
+    "id": "RSG·Lightning",
+    "home": "湖南省长沙市",
+    "role": "指挥位"
+   },
+   {
+    "name": "Order",
+    "id": "RSG·Order",
+    "home": "湖南省涟源市",
+    "role": "自由位"
+   },
+   {
+    "name": "瑞rr",
+    "id": "RSG·Rrrr",
+    "home": "湖南省衡阳市",
+    "role": "突击位"
+   },
+   {
+    "name": "挽风",
+    "id": "RSG·WanF",
+    "home": "河南省平顶山市",
+    "role": "突击位"
+   }
+  ]
+ },
+ "rw": {
+  "city": "上海",
+  "full": "rw-和平精英",
+  "intro": "rw-和平精英，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。",
+  "players": [
+   {
+    "name": "梓熙",
+    "id": "RW·zx1",
+    "home": "四川省绵阳市",
+    "role": "突击位"
+   },
+   {
+    "name": "黑马",
+    "id": "RW·J1nx",
+    "home": "山东省济宁市",
+    "role": "突击位"
+   },
+   {
+    "name": "混沌",
+    "id": "RW·HD",
+    "home": "黑龙江省大庆市",
+    "role": "突击位"
+   },
+   {
+    "name": "旧爱",
+    "id": "RW·Oldlove",
+    "home": "广东省广州市",
+    "role": "指挥位"
+   },
+   {
+    "name": "玖宝",
+    "id": "RW·Jiubao",
+    "home": "广东省江门市",
+    "role": "突击位"
+   }
+  ]
+ },
+ "ste": {
+  "city": "深圳",
+  "full": "深圳ste电子竞技俱乐部",
+  "intro": "深圳ste电子竞技俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 6 名在册选手，阵容与位置以官方公示为准。",
+  "players": [
+   {
+    "name": "芷田",
+    "id": "STE·zhitian",
+    "home": "浙江省台州市",
+    "role": "自由位"
+   },
+   {
+    "name": "枫栩",
+    "id": "STE·Fengxu",
+    "home": "中国香港",
+    "role": "突击位"
+   },
+   {
+    "name": "半兮",
+    "id": "STE·BANXI",
+    "home": "四川省成都市",
+    "role": "突击位"
+   },
+   {
+    "name": "86",
+    "id": "STE·SBaliu",
+    "home": "江西省南昌市",
+    "role": "突击位"
+   },
+   {
+    "name": "自然灿",
+    "id": "STE·Acan",
+    "home": "湖南省衡阳市",
+    "role": "指挥位"
+   },
+   {
+    "name": "野猫",
+    "id": "STE·wildcat",
+    "home": "湖北省荆州市",
+    "role": "架枪位"
+   }
+  ]
+ },
+ "tjb": {
+  "city": "宜春",
+  "full": "宜春童家堡电子竞技俱乐部",
+  "intro": "宜春童家堡电子竞技俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。",
+  "players": [
+   {
+    "name": "锦鲤",
+    "id": "TJB·Koi",
+    "home": "浙江省温州市",
+    "role": "突击位"
+   },
+   {
+    "name": "白小纯",
+    "id": "TJB·Long",
+    "home": "浙江省东阳市",
+    "role": "突击位"
+   },
+   {
+    "name": "星y",
+    "id": "TJB·xy",
+    "home": "江西省上饶市",
+    "role": "突击位"
+   },
+   {
+    "name": "OnlyS",
+    "id": "TJB·OnlyS",
+    "home": "江西省景德镇市",
+    "role": "指挥位"
+   },
+   {
+    "name": "利威尔",
+    "id": "TJB·LWE",
+    "home": "广西玉林市",
+    "role": "突击位"
+   }
+  ]
+ },
+ "tc": {
+  "city": "广州",
+  "full": "广州tc电竞和平精英分部",
+  "intro": "广州tc电竞和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。",
+  "players": [
+   {
+    "name": "wyy",
+    "id": "TC·wyy",
+    "home": "云南省景洪市",
+    "role": "自由位"
+   },
+   {
+    "name": "幕阳",
+    "id": "TC·幕阳",
+    "home": "山西省临汾市",
+    "role": "自由位"
+   },
+   {
+    "name": "ZXiaoWen",
+    "id": "TC·ZXiaoWen",
+    "home": "山东省临沂市",
+    "role": "突击位"
+   },
+   {
+    "name": "Alan",
+    "id": "TC·Alan",
+    "home": "黑龙江省绥化市",
+    "role": "自由位"
+   },
+   {
+    "name": "Tian",
+    "id": "TC·Tianskr",
+    "home": "广东省佛山市",
+    "role": "指挥位"
+   }
+  ]
+ },
+ "tec": {
+  "city": "湖南",
+  "full": "湖南tec和平精英分部",
+  "intro": "湖南tec和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 6 名在册选手，阵容与位置以官方公示为准。",
+  "players": [
+   {
+    "name": "King",
+    "id": "TEC·King",
+    "home": "中国台湾",
+    "role": "指挥位"
+   },
+   {
+    "name": "咚咚",
+    "id": "TEC·dong",
+    "home": "四川省广安市",
+    "role": "突击位"
+   },
+   {
+    "name": "易枫",
+    "id": "TEC·YiFeng",
+    "home": "四川省崇州市",
+    "role": "突击位"
+   },
+   {
+    "name": "qc",
+    "id": "TEC·QC",
+    "home": "江苏省宜兴市",
+    "role": "自由位"
+   },
+   {
+    "name": "路飞",
+    "id": "TEC·Luffy",
+    "home": "湖南省长沙市",
+    "role": "突击位"
+   },
+   {
+    "name": "33Svan",
+    "id": "TEC·33Svan",
+    "home": "广东省广州市",
+    "role": "架枪位"
+   }
+  ]
+ },
+ "tt": {
+  "city": "广州",
+  "full": "广州tt和平精英分部",
+  "intro": "广州tt和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 7 名在册选手，阵容与位置以官方公示为准。",
+  "players": [
+   {
+    "name": "Jimmy",
+    "id": "TT·Jimmy",
+    "home": "中国台湾",
+    "role": "指挥位"
+   },
+   {
+    "name": "阿杰",
+    "id": "TT·AJay",
+    "home": "四川省绵阳市",
+    "role": "指挥位"
+   },
+   {
+    "name": "北陌",
+    "id": "TT·BeiMo",
+    "home": "山东省烟台市",
+    "role": "自由位"
+   },
+   {
+    "name": "派大兴",
+    "id": "TT·Xing",
+    "home": "山东省滕州市",
+    "role": "架枪位"
+   },
+   {
+    "name": "清醒",
+    "id": "TT·awake",
+    "home": "河南省周口市",
+    "role": "突击位"
+   },
+   {
+    "name": "秋水",
+    "id": "TT·water",
+    "home": "河北省邯郸市",
+    "role": "突击位"
+   },
+   {
+    "name": "思婷",
+    "id": "TT·SiTing",
+    "home": "海南省文昌市",
+    "role": "突击位"
+   }
+  ]
+ },
+ "tianba": {
+  "city": "苏州",
+  "full": "天霸电子竞技俱乐部",
+  "intro": "天霸电子竞技俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。",
+  "players": [
+   {
+    "name": "麋鹿",
+    "id": "Tianba·MiLu",
+    "home": "山东省菏泽市",
+    "role": "突击位"
+   },
+   {
+    "name": "青稚",
+    "id": "Tianba·Qzz",
+    "home": "山东省济宁市",
+    "role": "自由位"
+   },
+   {
+    "name": "浅唱",
+    "id": "Tianba·shallow",
+    "home": "江苏省无锡市",
+    "role": "突击位"
+   },
+   {
+    "name": "Aching",
+    "id": "Tianba·Aching",
+    "home": "海南省海口市",
+    "role": "突击位"
+   },
+   {
+    "name": "雕稳健",
+    "id": "Tianba·Eagle",
+    "home": "安徽省亳州市",
+    "role": "指挥位"
+   }
+  ]
+ },
+ "vs": {
+  "city": "江苏",
+  "full": "江苏vs电竞俱乐部",
+  "intro": "江苏vs电竞俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。",
+  "players": [
+   {
+    "name": "昊昊",
+    "id": "VS·haohao",
+    "home": "陕西省西安市",
+    "role": "突击位"
+   },
+   {
+    "name": "LoongSkr",
+    "id": "VS·LoongSkr",
+    "home": "马来西亚",
+    "role": "指挥位"
+   },
+   {
+    "name": "阿清",
+    "id": "VS·lean",
+    "home": "江西省吉安市",
+    "role": "自由位"
+   },
+   {
+    "name": "星酱",
+    "id": "VS·Luv",
+    "home": "湖北省麻城市",
+    "role": "突击位"
+   },
+   {
+    "name": "木艮",
+    "id": "VS·Mugen",
+    "home": "重庆市",
+    "role": "架枪位"
+   }
+  ]
+ },
+ "wbg": {
+  "city": "北京",
+  "full": "北京wbg和平精英分部",
+  "intro": "北京wbg和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。",
+  "players": [
+   {
+    "name": "SuKi",
+    "id": "WBG·SuKi",
+    "home": "山东省菏泽市",
+    "role": "突击位"
+   },
+   {
+    "name": "欣楠",
+    "id": "WBG·XinN",
+    "home": "河北省雄安新区",
+    "role": "突击位"
+   },
+   {
+    "name": "BAY",
+    "id": "WBG·BAY",
+    "home": "河北省石家庄市",
+    "role": "突击位"
+   },
+   {
+    "name": "Suk",
+    "id": "WBG·Suk",
+    "home": "贵州省铜仁市",
+    "role": "指挥位"
+   },
+   {
+    "name": "珊志",
+    "id": "WBG·33z",
+    "home": "福建省福清市",
+    "role": "自由位"
+   }
+  ]
+ }
+}
+
+function renderList(){
+  var box = document.getElementById('clubList');
+  box.innerHTML = '';
+  for(var id in teams){
+    if(!teams.hasOwnProperty(id)) continue;
+    (function(id){
+      var d = document.createElement('div');
+      d.className = 'team-item';
+      d.id = 'li-' + id;
+      d.onclick = function(){ selectTeam(id); };
+      d.innerHTML = '<img class="tlogo" src="tupian/logo_' + id + '.jpg" alt=""><span>' + id + '</span>';
+      box.appendChild(d);
+    })(id);
+  }
+}
+
+function selectTeam(id){
+  var t = teams[id];
+  var items = document.querySelectorAll('.team-item');
+  for(var i=0;i<items.length;i++){ items[i].className = 'team-item'; }
+  var cur = document.getElementById('li-' + id);
+  if(cur){ cur.className = 'team-item active'; }
+
+  var rows = '';
+  for(var j=0;j<t.players.length;j++){
+    var p = t.players[j];
+    rows += '<tr><td><b>' + p.name + '</b></td><td>' + p.id + '</td><td>' + p.role + '</td><td>' + p.home + '</td></tr>';
+  }
+
+  document.getElementById('clubDetail').innerHTML =
+    '<h3>' + t.full + '</h3>' +
+    '<p class="cintro">' + t.intro + '</p>' +
+    '<table class="players">' +
+      '<thead><tr><th>中文名</th><th>参赛 ID</th><th>位置</th><th>籍贯</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody>' +
+    '</table>';
+}
+
+renderList();
+var firstId = '';
+for(var k in teams){ if(teams.hasOwnProperty(k)){ firstId = k; break; } }
+selectTeam(firstId);
+</script>
+
+</body>
+</html>

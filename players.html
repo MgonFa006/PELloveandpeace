@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="Generator" content="EditPlus®">
+  <meta name="Author" content="">
+  <meta name="Keywords" content="">
+  <meta name="Description" content="">
+ <!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="Generator" content="EditPlus®">
+  <meta name="Author" content="">
+  <meta name="Keywords" content="">
+  <meta name="Description" content="">
+  <title>选手档案与社媒账号</title>
+  <style>
+*{ margin:0; padding:0; box-sizing:border-box; }
+body{
+  background-color:#000000;
+  color:#f4c85a;
+  background-image:url("tupian/1.jpg");
+  background-size:cover;
+  background-position:center top;
+  background-attachment:fixed;
+  background-repeat:no-repeat;
+}
+@keyframes metalFlow{
+  from{ background-position:0 0, 0% 0; }
+  to  { background-position:0 0, 250% 0; }
+}
+/* 导航 */
+.daohang{
+  background-color:#14100a; height:75px; line-height:75px;
+  border-bottom:3px solid;
+  border-image:linear-gradient(135deg,#5a3d0e,#c99a3a,#fff6d8,#f4c85a,#8a6516,#c99a3a,#fff6d8) 1;
+}
+.box{ width:92%; max-width:1100px; margin:0 auto; }
+.logo{ float:left; height:75px; line-height:75px; }
+.logo img{ height:120px; vertical-align:middle; border:none; }
+.nav-a{ float:right; }
+.nav-a a{
+  color:#f4c85a; text-decoration:none; font-size:18px;
+  font-family:"Arial","Microsoft YaHei",sans-serif; letter-spacing:3px;
+  margin-left:35px; text-shadow:0 0 6px rgba(244,200,90,0.4);
+}
+.nav-a a:hover{ color:#fff; text-decoration:none; text-shadow:0 0 8px #f4c85a,0 0 18px #c99a3a,0 0 32px #8a6516; }
+.nav-a a.active{ color:#fff; text-shadow:0 0 10px #f4c85a; }
+
+.wrap{ width:96%; max-width:1300px; margin:30px auto 60px; }
+.sec-title{ text-align:center; color:#f4c85a; font-size:34px; text-shadow:0 0 8px #c99a3a; margin:24px 0 18px; }
+
+/* 俱乐部面板 */
+.club-panel{
+  margin-top:10px; border:3px solid transparent;
+  background:
+    linear-gradient(rgba(18,13,4,0.88),rgba(18,13,4,0.88)) padding-box,
+    linear-gradient(135deg,#5a3d0e,#c99a3a,#fff6d8,#f4c85a,#8a6516,#c99a3a,#fff6d8,#5a3d0e) border-box;
+  background-size:100% 100%, 250% 100%;
+  animation:metalFlow 5s linear infinite;
+  box-shadow:0 0 16px rgba(201,154,58,0.7);
+  overflow:hidden;
+  clip-path: polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));
+}
+.club-list{
+  float:left; width:280px; max-height:620px; overflow-y:auto;
+  padding:18px 14px; border-right:2px solid rgba(201,154,58,0.5);
+}
+.team-item{
+  display:flex; align-items:center; gap:12px; padding:12px 14px; margin-bottom:10px;
+  border:2px solid rgba(201,154,58,0.5); background:rgba(20,15,5,0.8);
+  cursor:pointer; color:#f4c85a; font-size:18px; font-weight:bold; letter-spacing:1px;
+}
+.team-item:hover{ border-color:#f4c85a; color:#fff; }
+.team-item.active{ background:#c99a3a; color:#000; border-color:#fff6d8; }
+.tlogo{ width:44px; height:44px; flex:none; border:1px solid rgba(201,154,58,0.6); border-radius:6px; background:#0a0803; object-fit:cover; }
+
+.club-detail{ float:right; width:calc(100% - 280px); padding:26px 28px; }
+.club-detail h3{ font-size:28px; color:#f4c85a; margin-bottom:12px; text-shadow:0 0 10px #c99a3a; }
+.cintro{ font-size:17px; line-height:1.8; color:#eee8d6; margin-bottom:20px; }
+
+/* 选手卡片 */
+.p-list{ display:block; }
+.p-card{
+  border:2px solid rgba(201,154,58,0.55); background:rgba(20,15,5,0.7);
+  border-radius:10px; margin-bottom:14px; overflow:hidden;
+}
+.p-name{
+  display:flex; align-items:center; gap:14px; padding:14px 18px; cursor:pointer;
+  color:#fff6d8; font-size:20px; font-weight:bold;
+}
+.p-name:hover{ background:rgba(201,154,58,0.15); }
+.pid{ color:#f4c85a; font-size:16px; font-weight:normal; }
+.prole{ color:#eee8d6; font-size:15px; font-weight:normal; margin-left:auto; }
+.arrow{ color:#c99a3a; font-size:14px; font-weight:normal; margin-left:10px; }
+.p-acc{ padding:0 18px 16px 18px; }
+.acc{
+  display:inline-block; margin-right:14px; padding:8px 18px; text-decoration:none;
+  border:2px solid #c99a3a; border-radius:8px; color:#f4c85a; font-size:16px; letter-spacing:1px;
+}
+.acc:hover{ background:#c99a3a; color:#000; }
+.acc.weibo{ border-color:#e8b34b; }
+.acc.douyin{ border-color:#7fd9a8; color:#bfe9cf; }
+.acc.xhs{ border-color:#f0a0a0; color:#f6c6c6; }
+.acc.douyin:hover{ background:#7fd9a8; color:#000; }
+.acc.xhs:hover{ background:#f0a0a0; color:#000; }
+</style>
+</head>
+<body>
+
+  <div class="daohang">
+    <div class="box">
+      <div class="logo"><img src="tupian/pel.jpg" width="125" height="140" border="2" alt="PEL logo"></div>
+      <div class="nav-a">
+        <a href="index.html">首页</a>
+        <a href="intro.html">赛事介绍</a>
+		<a href="players.html">在役选手</a>
+        <a href="knowledge.html">赛事知识</a>
+        <a href="photos.html">比赛照片</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <h2 class="sec-title">选手档案与社媒账号</h2>
+    <div class="club-panel">
+      <div class="club-list" id="clubList"></div>
+      <div class="club-detail" id="clubDetail"></div>
+    </div>
+  </div>
+
+<script>
+var teams = {
+ "4am": {
+  "players": [
+   {
+    "name": "小锁",
+    "id": "4AM·littleS",
+    "home": "内蒙古呼和浩特市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=4AM%C2%B7littleS%20%E5%B0%8F%E9%94%81%20PEL",
+    "douyin": "https://www.douyin.com/search/4AM%C2%B7littleS%20%E5%B0%8F%E9%94%81%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=4AM%C2%B7littleS%20%E5%B0%8F%E9%94%81%20PEL"
+   },
+   {
+    "name": "神森森",
+    "id": "4AM·SSS",
+    "home": "湖南省邵阳市",
+    "role": "指挥位",
+    "weibo": "https://s.weibo.com/weibo?q=4AM%C2%B7SSS%20%E7%A5%9E%E6%A3%AE%E6%A3%AE%20PEL",
+    "douyin": "https://www.douyin.com/search/4AM%C2%B7SSS%20%E7%A5%9E%E6%A3%AE%E6%A3%AE%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=4AM%C2%B7SSS%20%E7%A5%9E%E6%A3%AE%E6%A3%AE%20PEL"
+   },
+   {
+    "name": "任",
+    "id": "4AM·Ren",
+    "home": "湖北省武汉市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=4AM%C2%B7Ren%20%E4%BB%BB%20PEL",
+    "douyin": "https://www.douyin.com/search/4AM%C2%B7Ren%20%E4%BB%BB%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=4AM%C2%B7Ren%20%E4%BB%BB%20PEL"
+   },
+   {
+    "name": "野桃",
+    "id": "4AM·xxTao",
+    "home": "广西南宁市",
+    "role": "自由位",
+    "weibo": "https://s.weibo.com/weibo?q=4AM%C2%B7xxTao%20%E9%87%8E%E6%A1%83%20PEL",
+    "douyin": "https://www.douyin.com/search/4AM%C2%B7xxTao%20%E9%87%8E%E6%A1%83%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=4AM%C2%B7xxTao%20%E9%87%8E%E6%A1%83%20PEL"
+   },
+   {
+    "name": "mingskr",
+    "id": "4AM·mingskr",
+    "home": "北京市",
+    "role": "架枪位",
+    "weibo": "https://s.weibo.com/weibo?q=4AM%C2%B7mingskr%20mingskr%20PEL",
+    "douyin": "https://www.douyin.com/search/4AM%C2%B7mingskr%20mingskr%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=4AM%C2%B7mingskr%20mingskr%20PEL"
+   }
+  ],
+  "full": "深圳4am战队",
+  "intro": "深圳4am战队，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。"
+ },
+ "act": {
+  "players": [
+   {
+    "name": "殇璃",
+    "id": "ACT·Sad",
+    "home": "中国香港",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=ACT%C2%B7Sad%20%E6%AE%87%E7%92%83%20PEL",
+    "douyin": "https://www.douyin.com/search/ACT%C2%B7Sad%20%E6%AE%87%E7%92%83%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=ACT%C2%B7Sad%20%E6%AE%87%E7%92%83%20PEL"
+   },
+   {
+    "name": "星尘",
+    "id": "ACT·Xingc",
+    "home": "浙江省丽水市",
+    "role": "指挥位",
+    "weibo": "https://s.weibo.com/weibo?q=ACT%C2%B7Xingc%20%E6%98%9F%E5%B0%98%20PEL",
+    "douyin": "https://www.douyin.com/search/ACT%C2%B7Xingc%20%E6%98%9F%E5%B0%98%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=ACT%C2%B7Xingc%20%E6%98%9F%E5%B0%98%20PEL"
+   },
+   {
+    "name": "心意",
+    "id": "ACT·XINYI",
+    "home": "四川省巴中市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=ACT%C2%B7XINYI%20%E5%BF%83%E6%84%8F%20PEL",
+    "douyin": "https://www.douyin.com/search/ACT%C2%B7XINYI%20%E5%BF%83%E6%84%8F%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=ACT%C2%B7XINYI%20%E5%BF%83%E6%84%8F%20PEL"
+   },
+   {
+    "name": "DGZ",
+    "id": "ACT·DGZ",
+    "home": "辽宁省大连市",
+    "role": "架枪位",
+    "weibo": "https://s.weibo.com/weibo?q=ACT%C2%B7DGZ%20DGZ%20PEL",
+    "douyin": "https://www.douyin.com/search/ACT%C2%B7DGZ%20DGZ%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=ACT%C2%B7DGZ%20DGZ%20PEL"
+   },
+   {
+    "name": "叶柒",
+    "id": "ACT·leaf",
+    "home": "黑龙江省齐齐哈尔市",
+    "role": "架枪位",
+    "weibo": "https://s.weibo.com/weibo?q=ACT%C2%B7leaf%20%E5%8F%B6%E6%9F%92%20PEL",
+    "douyin": "https://www.douyin.com/search/ACT%C2%B7leaf%20%E5%8F%B6%E6%9F%92%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=ACT%C2%B7leaf%20%E5%8F%B6%E6%9F%92%20PEL"
+   }
+  ],
+  "full": "广东act电竞俱乐部",
+  "intro": "广东act电竞俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。"
+ },
+ "ag": {
+  "players": [
+   {
+    "name": "子枫",
+    "id": "AG·Maple",
+    "home": "四川省绵竹市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=AG%C2%B7Maple%20%E5%AD%90%E6%9E%AB%20PEL",
+    "douyin": "https://www.douyin.com/search/AG%C2%B7Maple%20%E5%AD%90%E6%9E%AB%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=AG%C2%B7Maple%20%E5%AD%90%E6%9E%AB%20PEL"
+   },
+   {
+    "name": "WuGod",
+    "id": "AG·WuGod",
+    "home": "四川省德阳市",
+    "role": "架枪位",
+    "weibo": "https://s.weibo.com/weibo?q=AG%C2%B7WuGod%20WuGod%20PEL",
+    "douyin": "https://www.douyin.com/search/AG%C2%B7WuGod%20WuGod%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=AG%C2%B7WuGod%20WuGod%20PEL"
+   },
+   {
+    "name": "仙崽",
+    "id": "AG·XZZ",
+    "home": "山西省临汾市",
+    "role": "架枪位",
+    "weibo": "https://s.weibo.com/weibo?q=AG%C2%B7XZZ%20%E4%BB%99%E5%B4%BD%20PEL",
+    "douyin": "https://www.douyin.com/search/AG%C2%B7XZZ%20%E4%BB%99%E5%B4%BD%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=AG%C2%B7XZZ%20%E4%BB%99%E5%B4%BD%20PEL"
+   },
+   {
+    "name": "晚吟",
+    "id": "AG·wy",
+    "home": "吉林省长春市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=AG%C2%B7wy%20%E6%99%9A%E5%90%9F%20PEL",
+    "douyin": "https://www.douyin.com/search/AG%C2%B7wy%20%E6%99%9A%E5%90%9F%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=AG%C2%B7wy%20%E6%99%9A%E5%90%9F%20PEL"
+   },
+   {
+    "name": "司马光",
+    "id": "AG·AGuang",
+    "home": "河北省廊坊市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=AG%C2%B7AGuang%20%E5%8F%B8%E9%A9%AC%E5%85%89%20PEL",
+    "douyin": "https://www.douyin.com/search/AG%C2%B7AGuang%20%E5%8F%B8%E9%A9%AC%E5%85%89%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=AG%C2%B7AGuang%20%E5%8F%B8%E9%A9%AC%E5%85%89%20PEL"
+   },
+   {
+    "name": "空袭",
+    "id": "AG·kxi",
+    "home": "贵州省六盘水市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=AG%C2%B7kxi%20%E7%A9%BA%E8%A2%AD%20PEL",
+    "douyin": "https://www.douyin.com/search/AG%C2%B7kxi%20%E7%A9%BA%E8%A2%AD%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=AG%C2%B7kxi%20%E7%A9%BA%E8%A2%AD%20PEL"
+   },
+   {
+    "name": "三七",
+    "id": "AG·sq",
+    "home": "广西贺州市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=AG%C2%B7sq%20%E4%B8%89%E4%B8%83%20PEL",
+    "douyin": "https://www.douyin.com/search/AG%C2%B7sq%20%E4%B8%89%E4%B8%83%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=AG%C2%B7sq%20%E4%B8%89%E4%B8%83%20PEL"
+   },
+   {
+    "name": "领域",
+    "id": "AG·Lyu",
+    "home": "广东省信宜市",
+    "role": "指挥位",
+    "weibo": "https://s.weibo.com/weibo?q=AG%C2%B7Lyu%20%E9%A2%86%E5%9F%9F%20PEL",
+    "douyin": "https://www.douyin.com/search/AG%C2%B7Lyu%20%E9%A2%86%E5%9F%9F%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=AG%C2%B7Lyu%20%E9%A2%86%E5%9F%9F%20PEL"
+   },
+   {
+    "name": "花花",
+    "id": "AG·FlowerH",
+    "home": "重庆市",
+    "role": "自由位",
+    "weibo": "https://s.weibo.com/weibo?q=AG%C2%B7FlowerH%20%E8%8A%B1%E8%8A%B1%20PEL",
+    "douyin": "https://www.douyin.com/search/AG%C2%B7FlowerH%20%E8%8A%B1%E8%8A%B1%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=AG%C2%B7FlowerH%20%E8%8A%B1%E8%8A%B1%20PEL"
+   }
+  ],
+  "full": "成都ag和平精英",
+  "intro": "成都ag和平精英，PEL 和平精英职业联赛参赛俱乐部，现有 9 名在册选手，阵容与位置以官方公示为准。"
+ },
+ "crab": {
+  "players": [
+   {
+    "name": "princess",
+    "id": "Crab·princess",
+    "home": "辽宁省辽阳市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=Crab%C2%B7princess%20princess%20PEL",
+    "douyin": "https://www.douyin.com/search/Crab%C2%B7princess%20princess%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=Crab%C2%B7princess%20princess%20PEL"
+   },
+   {
+    "name": "676",
+    "id": "Crab·676",
+    "home": "江西省九江市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=Crab%C2%B7676%20676%20PEL",
+    "douyin": "https://www.douyin.com/search/Crab%C2%B7676%20676%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=Crab%C2%B7676%20676%20PEL"
+   },
+   {
+    "name": "北斋",
+    "id": "Crab·BBZ",
+    "home": "湖南省邵阳市",
+    "role": "自由位",
+    "weibo": "https://s.weibo.com/weibo?q=Crab%C2%B7BBZ%20%E5%8C%97%E6%96%8B%20PEL",
+    "douyin": "https://www.douyin.com/search/Crab%C2%B7BBZ%20%E5%8C%97%E6%96%8B%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=Crab%C2%B7BBZ%20%E5%8C%97%E6%96%8B%20PEL"
+   },
+   {
+    "name": "98k",
+    "id": "Crab·Kchuan",
+    "home": "河南省永城市",
+    "role": "指挥位",
+    "weibo": "https://s.weibo.com/weibo?q=Crab%C2%B7Kchuan%2098k%20PEL",
+    "douyin": "https://www.douyin.com/search/Crab%C2%B7Kchuan%2098k%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=Crab%C2%B7Kchuan%2098k%20PEL"
+   },
+   {
+    "name": "神辞",
+    "id": "Crab·SC",
+    "home": "河南省信阳市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=Crab%C2%B7SC%20%E7%A5%9E%E8%BE%9E%20PEL",
+    "douyin": "https://www.douyin.com/search/Crab%C2%B7SC%20%E7%A5%9E%E8%BE%9E%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=Crab%C2%B7SC%20%E7%A5%9E%E8%BE%9E%20PEL"
+   }
+  ],
+  "full": "crab电子竞技俱乐部",
+  "intro": "crab电子竞技俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。"
+ },
+ "etk": {
+  "players": [
+   {
+    "name": "李星云",
+    "id": "ETK·lixinyun",
+    "home": "四川省眉山市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=ETK%C2%B7lixinyun%20%E6%9D%8E%E6%98%9F%E4%BA%91%20PEL",
+    "douyin": "https://www.douyin.com/search/ETK%C2%B7lixinyun%20%E6%9D%8E%E6%98%9F%E4%BA%91%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=ETK%C2%B7lixinyun%20%E6%9D%8E%E6%98%9F%E4%BA%91%20PEL"
+   },
+   {
+    "name": "与扬",
+    "id": "ETK·Yang1",
+    "home": "山东省日照市",
+    "role": "自由位",
+    "weibo": "https://s.weibo.com/weibo?q=ETK%C2%B7Yang1%20%E4%B8%8E%E6%89%AC%20PEL",
+    "douyin": "https://www.douyin.com/search/ETK%C2%B7Yang1%20%E4%B8%8E%E6%89%AC%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=ETK%C2%B7Yang1%20%E4%B8%8E%E6%89%AC%20PEL"
+   },
+   {
+    "name": "小C",
+    "id": "ETK·C",
+    "home": "湖南省邵阳市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=ETK%C2%B7C%20%E5%B0%8FC%20PEL",
+    "douyin": "https://www.douyin.com/search/ETK%C2%B7C%20%E5%B0%8FC%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=ETK%C2%B7C%20%E5%B0%8FC%20PEL"
+   },
+   {
+    "name": "Justin",
+    "id": "ETK·Justin",
+    "home": "湖北省松滋市",
+    "role": "架枪位",
+    "weibo": "https://s.weibo.com/weibo?q=ETK%C2%B7Justin%20Justin%20PEL",
+    "douyin": "https://www.douyin.com/search/ETK%C2%B7Justin%20Justin%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=ETK%C2%B7Justin%20Justin%20PEL"
+   },
+   {
+    "name": "心欣",
+    "id": "ETK·FeiYaF",
+    "home": "安徽省亳州市",
+    "role": "指挥位",
+    "weibo": "https://s.weibo.com/weibo?q=ETK%C2%B7FeiYaF%20%E5%BF%83%E6%AC%A3%20PEL",
+    "douyin": "https://www.douyin.com/search/ETK%C2%B7FeiYaF%20%E5%BF%83%E6%AC%A3%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=ETK%C2%B7FeiYaF%20%E5%BF%83%E6%AC%A3%20PEL"
+   }
+  ],
+  "full": "etk电竞俱乐部",
+  "intro": "etk电竞俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。"
+ },
+ "hhg": {
+  "players": [
+   {
+    "name": "诚c",
+    "id": "HHG·cc",
+    "home": "浙江省嘉兴市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=HHG%C2%B7cc%20%E8%AF%9Ac%20PEL",
+    "douyin": "https://www.douyin.com/search/HHG%C2%B7cc%20%E8%AF%9Ac%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=HHG%C2%B7cc%20%E8%AF%9Ac%20PEL"
+   },
+   {
+    "name": "狼影",
+    "id": "HHG·shadow",
+    "home": "陕西省安康市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=HHG%C2%B7shadow%20%E7%8B%BC%E5%BD%B1%20PEL",
+    "douyin": "https://www.douyin.com/search/HHG%C2%B7shadow%20%E7%8B%BC%E5%BD%B1%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=HHG%C2%B7shadow%20%E7%8B%BC%E5%BD%B1%20PEL"
+   },
+   {
+    "name": "格子",
+    "id": "HHG·Gz",
+    "home": "山东省聊城市",
+    "role": "自由位",
+    "weibo": "https://s.weibo.com/weibo?q=HHG%C2%B7Gz%20%E6%A0%BC%E5%AD%90%20PEL",
+    "douyin": "https://www.douyin.com/search/HHG%C2%B7Gz%20%E6%A0%BC%E5%AD%90%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=HHG%C2%B7Gz%20%E6%A0%BC%E5%AD%90%20PEL"
+   },
+   {
+    "name": "微笑",
+    "id": "HHG·Smile",
+    "home": "湖北省咸宁市",
+    "role": "指挥位",
+    "weibo": "https://s.weibo.com/weibo?q=HHG%C2%B7Smile%20%E5%BE%AE%E7%AC%91%20PEL",
+    "douyin": "https://www.douyin.com/search/HHG%C2%B7Smile%20%E5%BE%AE%E7%AC%91%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=HHG%C2%B7Smile%20%E5%BE%AE%E7%AC%91%20PEL"
+   },
+   {
+    "name": "小雾",
+    "id": "HHG·XW",
+    "home": "河北省张家口市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=HHG%C2%B7XW%20%E5%B0%8F%E9%9B%BE%20PEL",
+    "douyin": "https://www.douyin.com/search/HHG%C2%B7XW%20%E5%B0%8F%E9%9B%BE%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=HHG%C2%B7XW%20%E5%B0%8F%E9%9B%BE%20PEL"
+   }
+  ],
+  "full": "青岛好汉电子竞技俱乐部",
+  "intro": "青岛好汉电子竞技俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。"
+ },
+ "jdg": {
+  "players": [
+   {
+    "name": "导师",
+    "id": "JDG·Daoshi",
+    "home": "山东省潍坊市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=JDG%C2%B7Daoshi%20%E5%AF%BC%E5%B8%88%20PEL",
+    "douyin": "https://www.douyin.com/search/JDG%C2%B7Daoshi%20%E5%AF%BC%E5%B8%88%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=JDG%C2%B7Daoshi%20%E5%AF%BC%E5%B8%88%20PEL"
+   },
+   {
+    "name": "Paraboy",
+    "id": "JDG·Paraboy",
+    "home": "辽宁省鞍山市",
+    "role": "架枪位",
+    "weibo": "https://s.weibo.com/weibo?q=JDG%C2%B7Paraboy%20Paraboy%20PEL",
+    "douyin": "https://www.douyin.com/search/JDG%C2%B7Paraboy%20Paraboy%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=JDG%C2%B7Paraboy%20Paraboy%20PEL"
+   },
+   {
+    "name": "梦杨",
+    "id": "JDG·DreamY",
+    "home": "湖南省岳阳市",
+    "role": "自由位",
+    "weibo": "https://s.weibo.com/weibo?q=JDG%C2%B7DreamY%20%E6%A2%A6%E6%9D%A8%20PEL",
+    "douyin": "https://www.douyin.com/search/JDG%C2%B7DreamY%20%E6%A2%A6%E6%9D%A8%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=JDG%C2%B7DreamY%20%E6%A2%A6%E6%9D%A8%20PEL"
+   },
+   {
+    "name": "江肖忍",
+    "id": "JDG·Jiang",
+    "home": "黑龙江省鸡西市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=JDG%C2%B7Jiang%20%E6%B1%9F%E8%82%96%E5%BF%8D%20PEL",
+    "douyin": "https://www.douyin.com/search/JDG%C2%B7Jiang%20%E6%B1%9F%E8%82%96%E5%BF%8D%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=JDG%C2%B7Jiang%20%E6%B1%9F%E8%82%96%E5%BF%8D%20PEL"
+   },
+   {
+    "name": "龙崽",
+    "id": "JDG·Loongz",
+    "home": "广东省阳春市",
+    "role": "指挥位",
+    "weibo": "https://s.weibo.com/weibo?q=JDG%C2%B7Loongz%20%E9%BE%99%E5%B4%BD%20PEL",
+    "douyin": "https://www.douyin.com/search/JDG%C2%B7Loongz%20%E9%BE%99%E5%B4%BD%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=JDG%C2%B7Loongz%20%E9%BE%99%E5%B4%BD%20PEL"
+   }
+  ],
+  "full": "北京jdg和平精英分部",
+  "intro": "北京jdg和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。"
+ },
+ "kone": {
+  "players": [
+   {
+    "name": "passion",
+    "id": "KONE·passion",
+    "home": "山东省济南市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=KONE%C2%B7passion%20passion%20PEL",
+    "douyin": "https://www.douyin.com/search/KONE%C2%B7passion%20passion%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=KONE%C2%B7passion%20passion%20PEL"
+   },
+   {
+    "name": "luck",
+    "id": "KONE·luck",
+    "home": "辽宁省大连市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=KONE%C2%B7luck%20luck%20PEL",
+    "douyin": "https://www.douyin.com/search/KONE%C2%B7luck%20luck%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=KONE%C2%B7luck%20luck%20PEL"
+   },
+   {
+    "name": "哲z",
+    "id": "KONE·zhez",
+    "home": "湖北省襄阳市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=KONE%C2%B7zhez%20%E5%93%B2z%20PEL",
+    "douyin": "https://www.douyin.com/search/KONE%C2%B7zhez%20%E5%93%B2z%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=KONE%C2%B7zhez%20%E5%93%B2z%20PEL"
+   },
+   {
+    "name": "苏楠",
+    "id": "KONE·SuNan",
+    "home": "河北省石家庄市",
+    "role": "指挥位",
+    "weibo": "https://s.weibo.com/weibo?q=KONE%C2%B7SuNan%20%E8%8B%8F%E6%A5%A0%20PEL",
+    "douyin": "https://www.douyin.com/search/KONE%C2%B7SuNan%20%E8%8B%8F%E6%A5%A0%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=KONE%C2%B7SuNan%20%E8%8B%8F%E6%A5%A0%20PEL"
+   },
+   {
+    "name": "小志Xz1",
+    "id": "KONE·Xz1",
+    "home": "广东省肇庆市",
+    "role": "架枪位",
+    "weibo": "https://s.weibo.com/weibo?q=KONE%C2%B7Xz1%20%E5%B0%8F%E5%BF%97Xz1%20PEL",
+    "douyin": "https://www.douyin.com/search/KONE%C2%B7Xz1%20%E5%B0%8F%E5%BF%97Xz1%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=KONE%C2%B7Xz1%20%E5%B0%8F%E5%BF%97Xz1%20PEL"
+   },
+   {
+    "name": "Xin6",
+    "id": "KONE·Xin6",
+    "home": "福建省福州市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=KONE%C2%B7Xin6%20Xin6%20PEL",
+    "douyin": "https://www.douyin.com/search/KONE%C2%B7Xin6%20Xin6%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=KONE%C2%B7Xin6%20Xin6%20PEL"
+   },
+   {
+    "name": "欣阳",
+    "id": "KONE·Xyang",
+    "home": "重庆市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=KONE%C2%B7Xyang%20%E6%AC%A3%E9%98%B3%20PEL",
+    "douyin": "https://www.douyin.com/search/KONE%C2%B7Xyang%20%E6%AC%A3%E9%98%B3%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=KONE%C2%B7Xyang%20%E6%AC%A3%E9%98%B3%20PEL"
+   }
+  ],
+  "full": "无锡kone电子竞技俱乐部",
+  "intro": "无锡kone电子竞技俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 7 名在册选手，阵容与位置以官方公示为准。"
+ },
+ "ksg": {
+  "players": [
+   {
+    "name": "天宇",
+    "id": "KSG·TianYu",
+    "home": "山东省曲阜市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=KSG%C2%B7TianYu%20%E5%A4%A9%E5%AE%87%20PEL",
+    "douyin": "https://www.douyin.com/search/KSG%C2%B7TianYu%20%E5%A4%A9%E5%AE%87%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=KSG%C2%B7TianYu%20%E5%A4%A9%E5%AE%87%20PEL"
+   },
+   {
+    "name": "吒宝",
+    "id": "KSG·ZBoy",
+    "home": "山东省临沂市",
+    "role": "自由位",
+    "weibo": "https://s.weibo.com/weibo?q=KSG%C2%B7ZBoy%20%E5%90%92%E5%AE%9D%20PEL",
+    "douyin": "https://www.douyin.com/search/KSG%C2%B7ZBoy%20%E5%90%92%E5%AE%9D%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=KSG%C2%B7ZBoy%20%E5%90%92%E5%AE%9D%20PEL"
+   },
+   {
+    "name": "北鸢",
+    "id": "KSG·BeiYuan",
+    "home": "河南省驻马店市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=KSG%C2%B7BeiYuan%20%E5%8C%97%E9%B8%A2%20PEL",
+    "douyin": "https://www.douyin.com/search/KSG%C2%B7BeiYuan%20%E5%8C%97%E9%B8%A2%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=KSG%C2%B7BeiYuan%20%E5%8C%97%E9%B8%A2%20PEL"
+   },
+   {
+    "name": "踢馆",
+    "id": "KSG·TiGuan",
+    "home": "贵州省遵义市",
+    "role": "自由位",
+    "weibo": "https://s.weibo.com/weibo?q=KSG%C2%B7TiGuan%20%E8%B8%A2%E9%A6%86%20PEL",
+    "douyin": "https://www.douyin.com/search/KSG%C2%B7TiGuan%20%E8%B8%A2%E9%A6%86%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=KSG%C2%B7TiGuan%20%E8%B8%A2%E9%A6%86%20PEL"
+   },
+   {
+    "name": "枪神",
+    "id": "KSG·crackshot",
+    "home": "广东省湛江市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=KSG%C2%B7crackshot%20%E6%9E%AA%E7%A5%9E%20PEL",
+    "douyin": "https://www.douyin.com/search/KSG%C2%B7crackshot%20%E6%9E%AA%E7%A5%9E%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=KSG%C2%B7crackshot%20%E6%9E%AA%E7%A5%9E%20PEL"
+   },
+   {
+    "name": "沫竹",
+    "id": "KSG·Bamboo",
+    "home": "重庆市",
+    "role": "指挥位",
+    "weibo": "https://s.weibo.com/weibo?q=KSG%C2%B7Bamboo%20%E6%B2%AB%E7%AB%B9%20PEL",
+    "douyin": "https://www.douyin.com/search/KSG%C2%B7Bamboo%20%E6%B2%AB%E7%AB%B9%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=KSG%C2%B7Bamboo%20%E6%B2%AB%E7%AB%B9%20PEL"
+   }
+  ],
+  "full": "杭州ksg和平精英分部",
+  "intro": "杭州ksg和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 6 名在册选手，阵容与位置以官方公示为准。"
+ },
+ "lgd": {
+  "players": [
+   {
+    "name": "天",
+    "id": "LGD·Tian",
+    "home": "浙江省台州市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=LGD%C2%B7Tian%20%E5%A4%A9%20PEL",
+    "douyin": "https://www.douyin.com/search/LGD%C2%B7Tian%20%E5%A4%A9%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=LGD%C2%B7Tian%20%E5%A4%A9%20PEL"
+   },
+   {
+    "name": "仔仔",
+    "id": "LGD·zz",
+    "home": "四川省达州市",
+    "role": "指挥位",
+    "weibo": "https://s.weibo.com/weibo?q=LGD%C2%B7zz%20%E4%BB%94%E4%BB%94%20PEL",
+    "douyin": "https://www.douyin.com/search/LGD%C2%B7zz%20%E4%BB%94%E4%BB%94%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=LGD%C2%B7zz%20%E4%BB%94%E4%BB%94%20PEL"
+   },
+   {
+    "name": "龙碧霞",
+    "id": "LGD·RuruTia",
+    "home": "江苏省南通市",
+    "role": "自由位",
+    "weibo": "https://s.weibo.com/weibo?q=LGD%C2%B7RuruTia%20%E9%BE%99%E7%A2%A7%E9%9C%9E%20PEL",
+    "douyin": "https://www.douyin.com/search/LGD%C2%B7RuruTia%20%E9%BE%99%E7%A2%A7%E9%9C%9E%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=LGD%C2%B7RuruTia%20%E9%BE%99%E7%A2%A7%E9%9C%9E%20PEL"
+   },
+   {
+    "name": "花傲天",
+    "id": "LGD·Flora",
+    "home": "湖北省十堰市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=LGD%C2%B7Flora%20%E8%8A%B1%E5%82%B2%E5%A4%A9%20PEL",
+    "douyin": "https://www.douyin.com/search/LGD%C2%B7Flora%20%E8%8A%B1%E5%82%B2%E5%A4%A9%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=LGD%C2%B7Flora%20%E8%8A%B1%E5%82%B2%E5%A4%A9%20PEL"
+   },
+   {
+    "name": "为歌",
+    "id": "LGD·WeiGe",
+    "home": "河南省信阳市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=LGD%C2%B7WeiGe%20%E4%B8%BA%E6%AD%8C%20PEL",
+    "douyin": "https://www.douyin.com/search/LGD%C2%B7WeiGe%20%E4%B8%BA%E6%AD%8C%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=LGD%C2%B7WeiGe%20%E4%B8%BA%E6%AD%8C%20PEL"
+   },
+   {
+    "name": "猫猫",
+    "id": "LGD·MvM",
+    "home": "贵州黔东南",
+    "role": "指挥位",
+    "weibo": "https://s.weibo.com/weibo?q=LGD%C2%B7MvM%20%E7%8C%AB%E7%8C%AB%20PEL",
+    "douyin": "https://www.douyin.com/search/LGD%C2%B7MvM%20%E7%8C%AB%E7%8C%AB%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=LGD%C2%B7MvM%20%E7%8C%AB%E7%8C%AB%20PEL"
+   },
+   {
+    "name": "阿福",
+    "id": "LGD·Afu",
+    "home": "广西百色市",
+    "role": "架枪位",
+    "weibo": "https://s.weibo.com/weibo?q=LGD%C2%B7Afu%20%E9%98%BF%E7%A6%8F%20PEL",
+    "douyin": "https://www.douyin.com/search/LGD%C2%B7Afu%20%E9%98%BF%E7%A6%8F%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=LGD%C2%B7Afu%20%E9%98%BF%E7%A6%8F%20PEL"
+   },
+   {
+    "name": "凌杀",
+    "id": "LGD·LingS",
+    "home": "广东省茂名市",
+    "role": "自由位",
+    "weibo": "https://s.weibo.com/weibo?q=LGD%C2%B7LingS%20%E5%87%8C%E6%9D%80%20PEL",
+    "douyin": "https://www.douyin.com/search/LGD%C2%B7LingS%20%E5%87%8C%E6%9D%80%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=LGD%C2%B7LingS%20%E5%87%8C%E6%9D%80%20PEL"
+   }
+  ],
+  "full": "杭州lgd和平精英",
+  "intro": "杭州lgd和平精英，PEL 和平精英职业联赛参赛俱乐部，现有 8 名在册选手，阵容与位置以官方公示为准。"
+ },
+ "ltg": {
+  "players": [
+   {
+    "name": "凌儿",
+    "id": "LTG·Ling2",
+    "home": "山东省淄博市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=LTG%C2%B7Ling2%20%E5%87%8C%E5%84%BF%20PEL",
+    "douyin": "https://www.douyin.com/search/LTG%C2%B7Ling2%20%E5%87%8C%E5%84%BF%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=LTG%C2%B7Ling2%20%E5%87%8C%E5%84%BF%20PEL"
+   },
+   {
+    "name": "Remember",
+    "id": "LTG·Remember",
+    "home": "湖南省常德市",
+    "role": "自由位",
+    "weibo": "https://s.weibo.com/weibo?q=LTG%C2%B7Remember%20Remember%20PEL",
+    "douyin": "https://www.douyin.com/search/LTG%C2%B7Remember%20Remember%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=LTG%C2%B7Remember%20Remember%20PEL"
+   },
+   {
+    "name": "魏无羡",
+    "id": "LTG·Wwx",
+    "home": "湖北省黄冈市",
+    "role": "自由位",
+    "weibo": "https://s.weibo.com/weibo?q=LTG%C2%B7Wwx%20%E9%AD%8F%E6%97%A0%E7%BE%A1%20PEL",
+    "douyin": "https://www.douyin.com/search/LTG%C2%B7Wwx%20%E9%AD%8F%E6%97%A0%E7%BE%A1%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=LTG%C2%B7Wwx%20%E9%AD%8F%E6%97%A0%E7%BE%A1%20PEL"
+   },
+   {
+    "name": "安颜",
+    "id": "LTG·Anyan",
+    "home": "福建省泉州市",
+    "role": "自由位",
+    "weibo": "https://s.weibo.com/weibo?q=LTG%C2%B7Anyan%20%E5%AE%89%E9%A2%9C%20PEL",
+    "douyin": "https://www.douyin.com/search/LTG%C2%B7Anyan%20%E5%AE%89%E9%A2%9C%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=LTG%C2%B7Anyan%20%E5%AE%89%E9%A2%9C%20PEL"
+   },
+   {
+    "name": "磊仔",
+    "id": "LTG·Rock",
+    "home": "福建省福州市",
+    "role": "指挥位",
+    "weibo": "https://s.weibo.com/weibo?q=LTG%C2%B7Rock%20%E7%A3%8A%E4%BB%94%20PEL",
+    "douyin": "https://www.douyin.com/search/LTG%C2%B7Rock%20%E7%A3%8A%E4%BB%94%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=LTG%C2%B7Rock%20%E7%A3%8A%E4%BB%94%20PEL"
+   }
+  ],
+  "full": "南京ltg和平精英分部",
+  "intro": "南京ltg和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。"
+ },
+ "nv": {
+  "players": [
+   {
+    "name": "77H",
+    "id": "NV·77H",
+    "home": "四川省什邡市",
+    "role": "自由位",
+    "weibo": "https://s.weibo.com/weibo?q=NV%C2%B777H%2077H%20PEL",
+    "douyin": "https://www.douyin.com/search/NV%C2%B777H%2077H%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=NV%C2%B777H%2077H%20PEL"
+   },
+   {
+    "name": "盒酱",
+    "id": "NV·Sauce",
+    "home": "湖南省株洲市",
+    "role": "指挥位",
+    "weibo": "https://s.weibo.com/weibo?q=NV%C2%B7Sauce%20%E7%9B%92%E9%85%B1%20PEL",
+    "douyin": "https://www.douyin.com/search/NV%C2%B7Sauce%20%E7%9B%92%E9%85%B1%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=NV%C2%B7Sauce%20%E7%9B%92%E9%85%B1%20PEL"
+   },
+   {
+    "name": "Ruoxu",
+    "id": "NV·Ruoxu",
+    "home": "河北省石家庄市",
+    "role": "架枪位",
+    "weibo": "https://s.weibo.com/weibo?q=NV%C2%B7Ruoxu%20Ruoxu%20PEL",
+    "douyin": "https://www.douyin.com/search/NV%C2%B7Ruoxu%20Ruoxu%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=NV%C2%B7Ruoxu%20Ruoxu%20PEL"
+   },
+   {
+    "name": "Ydd",
+    "id": "NV·Ydd",
+    "home": "广西玉林市",
+    "role": "架枪位",
+    "weibo": "https://s.weibo.com/weibo?q=NV%C2%B7Ydd%20Ydd%20PEL",
+    "douyin": "https://www.douyin.com/search/NV%C2%B7Ydd%20Ydd%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=NV%C2%B7Ydd%20Ydd%20PEL"
+   },
+   {
+    "name": "夏",
+    "id": "NV·Summer",
+    "home": "广东省潮汕地区",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=NV%C2%B7Summer%20%E5%A4%8F%20PEL",
+    "douyin": "https://www.douyin.com/search/NV%C2%B7Summer%20%E5%A4%8F%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=NV%C2%B7Summer%20%E5%A4%8F%20PEL"
+   }
+  ],
+  "full": "福州NOVA和平精英",
+  "intro": "福州NOVA和平精英，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。"
+ },
+ "rsg": {
+  "players": [
+   {
+    "name": "染尘",
+    "id": "RSG·RanChen",
+    "home": "江苏省盐城市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=RSG%C2%B7RanChen%20%E6%9F%93%E5%B0%98%20PEL",
+    "douyin": "https://www.douyin.com/search/RSG%C2%B7RanChen%20%E6%9F%93%E5%B0%98%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=RSG%C2%B7RanChen%20%E6%9F%93%E5%B0%98%20PEL"
+   },
+   {
+    "name": "无痕",
+    "id": "RSG·Trace",
+    "home": "江苏省连云港市",
+    "role": "自由位",
+    "weibo": "https://s.weibo.com/weibo?q=RSG%C2%B7Trace%20%E6%97%A0%E7%97%95%20PEL",
+    "douyin": "https://www.douyin.com/search/RSG%C2%B7Trace%20%E6%97%A0%E7%97%95%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=RSG%C2%B7Trace%20%E6%97%A0%E7%97%95%20PEL"
+   },
+   {
+    "name": "闪电",
+    "id": "RSG·Lightning",
+    "home": "湖南省长沙市",
+    "role": "指挥位",
+    "weibo": "https://s.weibo.com/weibo?q=RSG%C2%B7Lightning%20%E9%97%AA%E7%94%B5%20PEL",
+    "douyin": "https://www.douyin.com/search/RSG%C2%B7Lightning%20%E9%97%AA%E7%94%B5%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=RSG%C2%B7Lightning%20%E9%97%AA%E7%94%B5%20PEL"
+   },
+   {
+    "name": "Order",
+    "id": "RSG·Order",
+    "home": "湖南省涟源市",
+    "role": "自由位",
+    "weibo": "https://s.weibo.com/weibo?q=RSG%C2%B7Order%20Order%20PEL",
+    "douyin": "https://www.douyin.com/search/RSG%C2%B7Order%20Order%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=RSG%C2%B7Order%20Order%20PEL"
+   },
+   {
+    "name": "瑞rr",
+    "id": "RSG·Rrrr",
+    "home": "湖南省衡阳市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=RSG%C2%B7Rrrr%20%E7%91%9Err%20PEL",
+    "douyin": "https://www.douyin.com/search/RSG%C2%B7Rrrr%20%E7%91%9Err%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=RSG%C2%B7Rrrr%20%E7%91%9Err%20PEL"
+   },
+   {
+    "name": "挽风",
+    "id": "RSG·WanF",
+    "home": "河南省平顶山市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=RSG%C2%B7WanF%20%E6%8C%BD%E9%A3%8E%20PEL",
+    "douyin": "https://www.douyin.com/search/RSG%C2%B7WanF%20%E6%8C%BD%E9%A3%8E%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=RSG%C2%B7WanF%20%E6%8C%BD%E9%A3%8E%20PEL"
+   }
+  ],
+  "full": "浙江rsg和平精英分部",
+  "intro": "浙江rsg和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 6 名在册选手，阵容与位置以官方公示为准。"
+ },
+ "rw": {
+  "players": [
+   {
+    "name": "梓熙",
+    "id": "RW·zx1",
+    "home": "四川省绵阳市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=RW%C2%B7zx1%20%E6%A2%93%E7%86%99%20PEL",
+    "douyin": "https://www.douyin.com/search/RW%C2%B7zx1%20%E6%A2%93%E7%86%99%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=RW%C2%B7zx1%20%E6%A2%93%E7%86%99%20PEL"
+   },
+   {
+    "name": "黑马",
+    "id": "RW·J1nx",
+    "home": "山东省济宁市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=RW%C2%B7J1nx%20%E9%BB%91%E9%A9%AC%20PEL",
+    "douyin": "https://www.douyin.com/search/RW%C2%B7J1nx%20%E9%BB%91%E9%A9%AC%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=RW%C2%B7J1nx%20%E9%BB%91%E9%A9%AC%20PEL"
+   },
+   {
+    "name": "混沌",
+    "id": "RW·HD",
+    "home": "黑龙江省大庆市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=RW%C2%B7HD%20%E6%B7%B7%E6%B2%8C%20PEL",
+    "douyin": "https://www.douyin.com/search/RW%C2%B7HD%20%E6%B7%B7%E6%B2%8C%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=RW%C2%B7HD%20%E6%B7%B7%E6%B2%8C%20PEL"
+   },
+   {
+    "name": "旧爱",
+    "id": "RW·Oldlove",
+    "home": "广东省广州市",
+    "role": "指挥位",
+    "weibo": "https://s.weibo.com/weibo?q=RW%C2%B7Oldlove%20%E6%97%A7%E7%88%B1%20PEL",
+    "douyin": "https://www.douyin.com/search/RW%C2%B7Oldlove%20%E6%97%A7%E7%88%B1%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=RW%C2%B7Oldlove%20%E6%97%A7%E7%88%B1%20PEL"
+   },
+   {
+    "name": "玖宝",
+    "id": "RW·Jiubao",
+    "home": "广东省江门市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=RW%C2%B7Jiubao%20%E7%8E%96%E5%AE%9D%20PEL",
+    "douyin": "https://www.douyin.com/search/RW%C2%B7Jiubao%20%E7%8E%96%E5%AE%9D%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=RW%C2%B7Jiubao%20%E7%8E%96%E5%AE%9D%20PEL"
+   }
+  ],
+  "full": "rw-和平精英",
+  "intro": "rw-和平精英，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。"
+ },
+ "ste": {
+  "players": [
+   {
+    "name": "芷田",
+    "id": "STE·zhitian",
+    "home": "浙江省台州市",
+    "role": "自由位",
+    "weibo": "https://s.weibo.com/weibo?q=STE%C2%B7zhitian%20%E8%8A%B7%E7%94%B0%20PEL",
+    "douyin": "https://www.douyin.com/search/STE%C2%B7zhitian%20%E8%8A%B7%E7%94%B0%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=STE%C2%B7zhitian%20%E8%8A%B7%E7%94%B0%20PEL"
+   },
+   {
+    "name": "枫栩",
+    "id": "STE·Fengxu",
+    "home": "中国香港",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=STE%C2%B7Fengxu%20%E6%9E%AB%E6%A0%A9%20PEL",
+    "douyin": "https://www.douyin.com/search/STE%C2%B7Fengxu%20%E6%9E%AB%E6%A0%A9%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=STE%C2%B7Fengxu%20%E6%9E%AB%E6%A0%A9%20PEL"
+   },
+   {
+    "name": "半兮",
+    "id": "STE·BANXI",
+    "home": "四川省成都市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=STE%C2%B7BANXI%20%E5%8D%8A%E5%85%AE%20PEL",
+    "douyin": "https://www.douyin.com/search/STE%C2%B7BANXI%20%E5%8D%8A%E5%85%AE%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=STE%C2%B7BANXI%20%E5%8D%8A%E5%85%AE%20PEL"
+   },
+   {
+    "name": "86",
+    "id": "STE·SBaliu",
+    "home": "江西省南昌市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=STE%C2%B7SBaliu%2086%20PEL",
+    "douyin": "https://www.douyin.com/search/STE%C2%B7SBaliu%2086%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=STE%C2%B7SBaliu%2086%20PEL"
+   },
+   {
+    "name": "自然灿",
+    "id": "STE·Acan",
+    "home": "湖南省衡阳市",
+    "role": "指挥位",
+    "weibo": "https://s.weibo.com/weibo?q=STE%C2%B7Acan%20%E8%87%AA%E7%84%B6%E7%81%BF%20PEL",
+    "douyin": "https://www.douyin.com/search/STE%C2%B7Acan%20%E8%87%AA%E7%84%B6%E7%81%BF%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=STE%C2%B7Acan%20%E8%87%AA%E7%84%B6%E7%81%BF%20PEL"
+   },
+   {
+    "name": "野猫",
+    "id": "STE·wildcat",
+    "home": "湖北省荆州市",
+    "role": "架枪位",
+    "weibo": "https://s.weibo.com/weibo?q=STE%C2%B7wildcat%20%E9%87%8E%E7%8C%AB%20PEL",
+    "douyin": "https://www.douyin.com/search/STE%C2%B7wildcat%20%E9%87%8E%E7%8C%AB%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=STE%C2%B7wildcat%20%E9%87%8E%E7%8C%AB%20PEL"
+   }
+  ],
+  "full": "深圳ste电子竞技俱乐部",
+  "intro": "深圳ste电子竞技俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 6 名在册选手，阵容与位置以官方公示为准。"
+ },
+ "tjb": {
+  "players": [
+   {
+    "name": "锦鲤",
+    "id": "TJB·Koi",
+    "home": "浙江省温州市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=TJB%C2%B7Koi%20%E9%94%A6%E9%B2%A4%20PEL",
+    "douyin": "https://www.douyin.com/search/TJB%C2%B7Koi%20%E9%94%A6%E9%B2%A4%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TJB%C2%B7Koi%20%E9%94%A6%E9%B2%A4%20PEL"
+   },
+   {
+    "name": "白小纯",
+    "id": "TJB·Long",
+    "home": "浙江省东阳市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=TJB%C2%B7Long%20%E7%99%BD%E5%B0%8F%E7%BA%AF%20PEL",
+    "douyin": "https://www.douyin.com/search/TJB%C2%B7Long%20%E7%99%BD%E5%B0%8F%E7%BA%AF%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TJB%C2%B7Long%20%E7%99%BD%E5%B0%8F%E7%BA%AF%20PEL"
+   },
+   {
+    "name": "星y",
+    "id": "TJB·xy",
+    "home": "江西省上饶市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=TJB%C2%B7xy%20%E6%98%9Fy%20PEL",
+    "douyin": "https://www.douyin.com/search/TJB%C2%B7xy%20%E6%98%9Fy%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TJB%C2%B7xy%20%E6%98%9Fy%20PEL"
+   },
+   {
+    "name": "OnlyS",
+    "id": "TJB·OnlyS",
+    "home": "江西省景德镇市",
+    "role": "指挥位",
+    "weibo": "https://s.weibo.com/weibo?q=TJB%C2%B7OnlyS%20OnlyS%20PEL",
+    "douyin": "https://www.douyin.com/search/TJB%C2%B7OnlyS%20OnlyS%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TJB%C2%B7OnlyS%20OnlyS%20PEL"
+   },
+   {
+    "name": "利威尔",
+    "id": "TJB·LWE",
+    "home": "广西玉林市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=TJB%C2%B7LWE%20%E5%88%A9%E5%A8%81%E5%B0%94%20PEL",
+    "douyin": "https://www.douyin.com/search/TJB%C2%B7LWE%20%E5%88%A9%E5%A8%81%E5%B0%94%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TJB%C2%B7LWE%20%E5%88%A9%E5%A8%81%E5%B0%94%20PEL"
+   }
+  ],
+  "full": "宜春童家堡电子竞技俱乐部",
+  "intro": "宜春童家堡电子竞技俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。"
+ },
+ "tc": {
+  "players": [
+   {
+    "name": "wyy",
+    "id": "TC·wyy",
+    "home": "云南省景洪市",
+    "role": "自由位",
+    "weibo": "https://s.weibo.com/weibo?q=TC%C2%B7wyy%20wyy%20PEL",
+    "douyin": "https://www.douyin.com/search/TC%C2%B7wyy%20wyy%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TC%C2%B7wyy%20wyy%20PEL"
+   },
+   {
+    "name": "幕阳",
+    "id": "TC·幕阳",
+    "home": "山西省临汾市",
+    "role": "自由位",
+    "weibo": "https://s.weibo.com/weibo?q=TC%C2%B7%E5%B9%95%E9%98%B3%20%E5%B9%95%E9%98%B3%20PEL",
+    "douyin": "https://www.douyin.com/search/TC%C2%B7%E5%B9%95%E9%98%B3%20%E5%B9%95%E9%98%B3%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TC%C2%B7%E5%B9%95%E9%98%B3%20%E5%B9%95%E9%98%B3%20PEL"
+   },
+   {
+    "name": "ZXiaoWen",
+    "id": "TC·ZXiaoWen",
+    "home": "山东省临沂市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=TC%C2%B7ZXiaoWen%20ZXiaoWen%20PEL",
+    "douyin": "https://www.douyin.com/search/TC%C2%B7ZXiaoWen%20ZXiaoWen%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TC%C2%B7ZXiaoWen%20ZXiaoWen%20PEL"
+   },
+   {
+    "name": "Alan",
+    "id": "TC·Alan",
+    "home": "黑龙江省绥化市",
+    "role": "自由位",
+    "weibo": "https://s.weibo.com/weibo?q=TC%C2%B7Alan%20Alan%20PEL",
+    "douyin": "https://www.douyin.com/search/TC%C2%B7Alan%20Alan%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TC%C2%B7Alan%20Alan%20PEL"
+   },
+   {
+    "name": "Tian",
+    "id": "TC·Tianskr",
+    "home": "广东省佛山市",
+    "role": "指挥位",
+    "weibo": "https://s.weibo.com/weibo?q=TC%C2%B7Tianskr%20Tian%20PEL",
+    "douyin": "https://www.douyin.com/search/TC%C2%B7Tianskr%20Tian%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TC%C2%B7Tianskr%20Tian%20PEL"
+   }
+  ],
+  "full": "广州tc电竞和平精英分部",
+  "intro": "广州tc电竞和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。"
+ },
+ "tec": {
+  "players": [
+   {
+    "name": "King",
+    "id": "TEC·King",
+    "home": "中国台湾",
+    "role": "指挥位",
+    "weibo": "https://s.weibo.com/weibo?q=TEC%C2%B7King%20King%20PEL",
+    "douyin": "https://www.douyin.com/search/TEC%C2%B7King%20King%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TEC%C2%B7King%20King%20PEL"
+   },
+   {
+    "name": "咚咚",
+    "id": "TEC·dong",
+    "home": "四川省广安市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=TEC%C2%B7dong%20%E5%92%9A%E5%92%9A%20PEL",
+    "douyin": "https://www.douyin.com/search/TEC%C2%B7dong%20%E5%92%9A%E5%92%9A%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TEC%C2%B7dong%20%E5%92%9A%E5%92%9A%20PEL"
+   },
+   {
+    "name": "易枫",
+    "id": "TEC·YiFeng",
+    "home": "四川省崇州市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=TEC%C2%B7YiFeng%20%E6%98%93%E6%9E%AB%20PEL",
+    "douyin": "https://www.douyin.com/search/TEC%C2%B7YiFeng%20%E6%98%93%E6%9E%AB%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TEC%C2%B7YiFeng%20%E6%98%93%E6%9E%AB%20PEL"
+   },
+   {
+    "name": "qc",
+    "id": "TEC·QC",
+    "home": "江苏省宜兴市",
+    "role": "自由位",
+    "weibo": "https://s.weibo.com/weibo?q=TEC%C2%B7QC%20qc%20PEL",
+    "douyin": "https://www.douyin.com/search/TEC%C2%B7QC%20qc%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TEC%C2%B7QC%20qc%20PEL"
+   },
+   {
+    "name": "路飞",
+    "id": "TEC·Luffy",
+    "home": "湖南省长沙市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=TEC%C2%B7Luffy%20%E8%B7%AF%E9%A3%9E%20PEL",
+    "douyin": "https://www.douyin.com/search/TEC%C2%B7Luffy%20%E8%B7%AF%E9%A3%9E%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TEC%C2%B7Luffy%20%E8%B7%AF%E9%A3%9E%20PEL"
+   },
+   {
+    "name": "33Svan",
+    "id": "TEC·33Svan",
+    "home": "广东省广州市",
+    "role": "架枪位",
+    "weibo": "https://s.weibo.com/weibo?q=TEC%C2%B733Svan%2033Svan%20PEL",
+    "douyin": "https://www.douyin.com/search/TEC%C2%B733Svan%2033Svan%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TEC%C2%B733Svan%2033Svan%20PEL"
+   }
+  ],
+  "full": "湖南tec和平精英分部",
+  "intro": "湖南tec和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 6 名在册选手，阵容与位置以官方公示为准。"
+ },
+ "tt": {
+  "players": [
+   {
+    "name": "Jimmy",
+    "id": "TT·Jimmy",
+    "home": "中国台湾",
+    "role": "指挥位",
+    "weibo": "https://s.weibo.com/weibo?q=TT%C2%B7Jimmy%20Jimmy%20PEL",
+    "douyin": "https://www.douyin.com/search/TT%C2%B7Jimmy%20Jimmy%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TT%C2%B7Jimmy%20Jimmy%20PEL"
+   },
+   {
+    "name": "阿杰",
+    "id": "TT·AJay",
+    "home": "四川省绵阳市",
+    "role": "指挥位",
+    "weibo": "https://s.weibo.com/weibo?q=TT%C2%B7AJay%20%E9%98%BF%E6%9D%B0%20PEL",
+    "douyin": "https://www.douyin.com/search/TT%C2%B7AJay%20%E9%98%BF%E6%9D%B0%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TT%C2%B7AJay%20%E9%98%BF%E6%9D%B0%20PEL"
+   },
+   {
+    "name": "北陌",
+    "id": "TT·BeiMo",
+    "home": "山东省烟台市",
+    "role": "自由位",
+    "weibo": "https://s.weibo.com/weibo?q=TT%C2%B7BeiMo%20%E5%8C%97%E9%99%8C%20PEL",
+    "douyin": "https://www.douyin.com/search/TT%C2%B7BeiMo%20%E5%8C%97%E9%99%8C%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TT%C2%B7BeiMo%20%E5%8C%97%E9%99%8C%20PEL"
+   },
+   {
+    "name": "派大兴",
+    "id": "TT·Xing",
+    "home": "山东省滕州市",
+    "role": "架枪位",
+    "weibo": "https://s.weibo.com/weibo?q=TT%C2%B7Xing%20%E6%B4%BE%E5%A4%A7%E5%85%B4%20PEL",
+    "douyin": "https://www.douyin.com/search/TT%C2%B7Xing%20%E6%B4%BE%E5%A4%A7%E5%85%B4%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TT%C2%B7Xing%20%E6%B4%BE%E5%A4%A7%E5%85%B4%20PEL"
+   },
+   {
+    "name": "清醒",
+    "id": "TT·awake",
+    "home": "河南省周口市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=TT%C2%B7awake%20%E6%B8%85%E9%86%92%20PEL",
+    "douyin": "https://www.douyin.com/search/TT%C2%B7awake%20%E6%B8%85%E9%86%92%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TT%C2%B7awake%20%E6%B8%85%E9%86%92%20PEL"
+   },
+   {
+    "name": "秋水",
+    "id": "TT·water",
+    "home": "河北省邯郸市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=TT%C2%B7water%20%E7%A7%8B%E6%B0%B4%20PEL",
+    "douyin": "https://www.douyin.com/search/TT%C2%B7water%20%E7%A7%8B%E6%B0%B4%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TT%C2%B7water%20%E7%A7%8B%E6%B0%B4%20PEL"
+   },
+   {
+    "name": "思婷",
+    "id": "TT·SiTing",
+    "home": "海南省文昌市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=TT%C2%B7SiTing%20%E6%80%9D%E5%A9%B7%20PEL",
+    "douyin": "https://www.douyin.com/search/TT%C2%B7SiTing%20%E6%80%9D%E5%A9%B7%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TT%C2%B7SiTing%20%E6%80%9D%E5%A9%B7%20PEL"
+   }
+  ],
+  "full": "广州tt和平精英分部",
+  "intro": "广州tt和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 7 名在册选手，阵容与位置以官方公示为准。"
+ },
+ "tianba": {
+  "players": [
+   {
+    "name": "麋鹿",
+    "id": "Tianba·MiLu",
+    "home": "山东省菏泽市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=Tianba%C2%B7MiLu%20%E9%BA%8B%E9%B9%BF%20PEL",
+    "douyin": "https://www.douyin.com/search/Tianba%C2%B7MiLu%20%E9%BA%8B%E9%B9%BF%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=Tianba%C2%B7MiLu%20%E9%BA%8B%E9%B9%BF%20PEL"
+   },
+   {
+    "name": "青稚",
+    "id": "Tianba·Qzz",
+    "home": "山东省济宁市",
+    "role": "自由位",
+    "weibo": "https://s.weibo.com/weibo?q=Tianba%C2%B7Qzz%20%E9%9D%92%E7%A8%9A%20PEL",
+    "douyin": "https://www.douyin.com/search/Tianba%C2%B7Qzz%20%E9%9D%92%E7%A8%9A%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=Tianba%C2%B7Qzz%20%E9%9D%92%E7%A8%9A%20PEL"
+   },
+   {
+    "name": "浅唱",
+    "id": "Tianba·shallow",
+    "home": "江苏省无锡市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=Tianba%C2%B7shallow%20%E6%B5%85%E5%94%B1%20PEL",
+    "douyin": "https://www.douyin.com/search/Tianba%C2%B7shallow%20%E6%B5%85%E5%94%B1%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=Tianba%C2%B7shallow%20%E6%B5%85%E5%94%B1%20PEL"
+   },
+   {
+    "name": "Aching",
+    "id": "Tianba·Aching",
+    "home": "海南省海口市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=Tianba%C2%B7Aching%20Aching%20PEL",
+    "douyin": "https://www.douyin.com/search/Tianba%C2%B7Aching%20Aching%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=Tianba%C2%B7Aching%20Aching%20PEL"
+   },
+   {
+    "name": "雕稳健",
+    "id": "Tianba·Eagle",
+    "home": "安徽省亳州市",
+    "role": "指挥位",
+    "weibo": "https://s.weibo.com/weibo?q=Tianba%C2%B7Eagle%20%E9%9B%95%E7%A8%B3%E5%81%A5%20PEL",
+    "douyin": "https://www.douyin.com/search/Tianba%C2%B7Eagle%20%E9%9B%95%E7%A8%B3%E5%81%A5%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=Tianba%C2%B7Eagle%20%E9%9B%95%E7%A8%B3%E5%81%A5%20PEL"
+   }
+  ],
+  "full": "天霸电子竞技俱乐部",
+  "intro": "天霸电子竞技俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。"
+ },
+ "vs": {
+  "players": [
+   {
+    "name": "昊昊",
+    "id": "VS·haohao",
+    "home": "陕西省西安市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=VS%C2%B7haohao%20%E6%98%8A%E6%98%8A%20PEL",
+    "douyin": "https://www.douyin.com/search/VS%C2%B7haohao%20%E6%98%8A%E6%98%8A%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=VS%C2%B7haohao%20%E6%98%8A%E6%98%8A%20PEL"
+   },
+   {
+    "name": "LoongSkr",
+    "id": "VS·LoongSkr",
+    "home": "马来西亚",
+    "role": "指挥位",
+    "weibo": "https://s.weibo.com/weibo?q=VS%C2%B7LoongSkr%20LoongSkr%20PEL",
+    "douyin": "https://www.douyin.com/search/VS%C2%B7LoongSkr%20LoongSkr%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=VS%C2%B7LoongSkr%20LoongSkr%20PEL"
+   },
+   {
+    "name": "阿清",
+    "id": "VS·lean",
+    "home": "江西省吉安市",
+    "role": "自由位",
+    "weibo": "https://s.weibo.com/weibo?q=VS%C2%B7lean%20%E9%98%BF%E6%B8%85%20PEL",
+    "douyin": "https://www.douyin.com/search/VS%C2%B7lean%20%E9%98%BF%E6%B8%85%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=VS%C2%B7lean%20%E9%98%BF%E6%B8%85%20PEL"
+   },
+   {
+    "name": "星酱",
+    "id": "VS·Luv",
+    "home": "湖北省麻城市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=VS%C2%B7Luv%20%E6%98%9F%E9%85%B1%20PEL",
+    "douyin": "https://www.douyin.com/search/VS%C2%B7Luv%20%E6%98%9F%E9%85%B1%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=VS%C2%B7Luv%20%E6%98%9F%E9%85%B1%20PEL"
+   },
+   {
+    "name": "木艮",
+    "id": "VS·Mugen",
+    "home": "重庆市",
+    "role": "架枪位",
+    "weibo": "https://s.weibo.com/weibo?q=VS%C2%B7Mugen%20%E6%9C%A8%E8%89%AE%20PEL",
+    "douyin": "https://www.douyin.com/search/VS%C2%B7Mugen%20%E6%9C%A8%E8%89%AE%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=VS%C2%B7Mugen%20%E6%9C%A8%E8%89%AE%20PEL"
+   }
+  ],
+  "full": "江苏vs电竞俱乐部",
+  "intro": "江苏vs电竞俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。"
+ },
+ "wbg": {
+  "players": [
+   {
+    "name": "SuKi",
+    "id": "WBG·SuKi",
+    "home": "山东省菏泽市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=WBG%C2%B7SuKi%20SuKi%20PEL",
+    "douyin": "https://www.douyin.com/search/WBG%C2%B7SuKi%20SuKi%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=WBG%C2%B7SuKi%20SuKi%20PEL"
+   },
+   {
+    "name": "欣楠",
+    "id": "WBG·XinN",
+    "home": "河北省雄安新区",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=WBG%C2%B7XinN%20%E6%AC%A3%E6%A5%A0%20PEL",
+    "douyin": "https://www.douyin.com/search/WBG%C2%B7XinN%20%E6%AC%A3%E6%A5%A0%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=WBG%C2%B7XinN%20%E6%AC%A3%E6%A5%A0%20PEL"
+   },
+   {
+    "name": "BAY",
+    "id": "WBG·BAY",
+    "home": "河北省石家庄市",
+    "role": "突击位",
+    "weibo": "https://s.weibo.com/weibo?q=WBG%C2%B7BAY%20BAY%20PEL",
+    "douyin": "https://www.douyin.com/search/WBG%C2%B7BAY%20BAY%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=WBG%C2%B7BAY%20BAY%20PEL"
+   },
+   {
+    "name": "Suk",
+    "id": "WBG·Suk",
+    "home": "贵州省铜仁市",
+    "role": "指挥位",
+    "weibo": "https://s.weibo.com/weibo?q=WBG%C2%B7Suk%20Suk%20PEL",
+    "douyin": "https://www.douyin.com/search/WBG%C2%B7Suk%20Suk%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=WBG%C2%B7Suk%20Suk%20PEL"
+   },
+   {
+    "name": "珊志",
+    "id": "WBG·33z",
+    "home": "福建省福清市",
+    "role": "自由位",
+    "weibo": "https://s.weibo.com/weibo?q=WBG%C2%B733z%20%E7%8F%8A%E5%BF%97%20PEL",
+    "douyin": "https://www.douyin.com/search/WBG%C2%B733z%20%E7%8F%8A%E5%BF%97%20PEL?type=user",
+    "xhs": "https://www.xiaohongshu.com/search_result?keyword=WBG%C2%B733z%20%E7%8F%8A%E5%BF%97%20PEL"
+   }
+  ],
+  "full": "北京wbg和平精英分部",
+  "intro": "北京wbg和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。"
+ }
+};
+
+function renderList(){
+  var box = document.getElementById('clubList');
+  box.innerHTML = '';
+  for(var id in teams){
+    if(!teams.hasOwnProperty(id)) continue;
+    (function(id){
+      var d = document.createElement('div');
+      d.className = 'team-item';
+      d.id = 'li-' + id;
+      d.onclick = function(){ selectTeam(id); };
+      d.innerHTML = '<img class="tlogo" src="tupian/logo_' + id + '.jpg" alt=""><span>' + id + '</span>';
+      box.appendChild(d);
+    })(id);
+  }
+}
+
+function selectTeam(id){
+  var t = teams[id];
+  var items = document.querySelectorAll('.team-item');
+  for(var i=0;i<items.length;i++){ items[i].className = 'team-item'; }
+  var cur = document.getElementById('li-' + id);
+  if(cur){ cur.className = 'team-item active'; }
+
+  var html = '<h3>' + t.full + '</h3>';
+  html += '<p class="cintro">' + t.intro + '</p><div class="p-list">';
+
+  for(var j=0;j<t.players.length;j++){
+    var p = t.players[j];
+    var pid = 'p-' + id + '-' + j;
+    html += '<div class="p-card">';
+    html += '<div class="p-name" onclick="toggleAcc(\'' + pid + '\')">';
+    html += p.name + '<span class="pid">' + p.id + '</span>';
+    html += '<span class="prole">' + p.role + ' · ' + p.home + '</span>';
+    html += '<span class="arrow">展开 ▼</span></div>';
+    html += '<div class="p-acc" id="' + pid + '" style="display:none;">';
+    html += '<a class="acc weibo" href="' + p.weibo + '" target="_blank">微博</a>';
+    html += '<a class="acc douyin" href="' + p.douyin + '" target="_blank">抖音</a>';
+    html += '<a class="acc xhs" href="' + p.xhs + '" target="_blank">小红书</a>';
+    html += '</div></div>';
+  }
+  html += '</div>';
+  document.getElementById('clubDetail').innerHTML = html;
+}
+
+function toggleAcc(pid){
+  var el = document.getElementById(pid);
+  if(el.style.display === 'none'){ el.style.display = 'block'; }
+  else{ el.style.display = 'none'; }
+}
+
+renderList();
+var firstId = '';
+for(var k in teams){ if(teams.hasOwnProperty(k)){ firstId = k; break; } }
+selectTeam(firstId);
+</script>
+
+</body>
+</html>
+
