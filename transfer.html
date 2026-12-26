@@ -1,0 +1,1428 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="Author" content="麻攻">
+<meta name="Description" content="PEL和平精英职业联赛2027年春季转会期挂牌选手公示">
+<title>转会挂牌 · PEL LOVE AND PEACE</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:100px;}
+
+:root{
+    --gold:#f4c85a;
+    --gold2:#c99a3a;
+    --text:#f4e5bd;
+}
+
+body{
+    background:#080705 url("tupian/1.jpg") center top / cover fixed no-repeat;
+    color:var(--text);
+    font-family:"Microsoft YaHei",Arial,sans-serif;
+    overflow-x:hidden;
+    min-height:100vh;
+}
+
+a{text-decoration:none;}
+
+/* ================= 导航栏 ================= */
+
+.daohang{
+    width:100%;
+    height:86px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(8,7,5,0.35);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    transition:0.3s;
+}
+
+.daohang.scrolled{
+    background:rgba(8,7,5,0.9);
+    border-bottom:1px solid rgba(255,255,255,0.13);
+}
+
+.nav-layout{
+    width:94%;
+    max-width:1500px;
+    height:100%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:180px 1fr 180px;
+    align-items:center;
+}
+
+.logo{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:flex-start;
+    width:fit-content;
+    padding:7px 13px;
+    border-left:2px solid rgba(244,200,90,0.8);
+}
+
+.logo-main{
+    font-family:Arial,sans-serif;
+    font-size:34px;
+    font-weight:900;
+    line-height:1;
+    letter-spacing:5px;
+    background:linear-gradient(135deg,#fff8dc 5%,#f4d98e 35%,#c99a3a 65%,#fff0bd 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    filter:drop-shadow(0 2px 7px rgba(244,200,90,0.3));
+}
+
+.logo-sub{
+    margin-top:5px;
+    color:rgba(238,220,177,0.72);
+    font-size:8px;
+    letter-spacing:2px;
+    white-space:nowrap;
+}
+
+.nav-center{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.nav-a{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    padding:7px;
+    border-radius:50px;
+    background:linear-gradient(135deg,rgba(255,255,255,0.14),rgba(255,255,255,0.045));
+    border:1px solid rgba(255,255,255,0.22);
+    box-shadow:inset 0 1px 2px rgba(255,255,255,0.23),0 8px 30px rgba(0,0,0,0.3);
+    backdrop-filter:blur(25px);
+    -webkit-backdrop-filter:blur(25px);
+}
+
+.nav-a a{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    color:#eee8d6;
+    font-size:13px;
+    padding:12px 17px;
+    border-radius:30px;
+    white-space:nowrap;
+    transition:0.3s;
+}
+
+.nav-a a:hover{
+    color:#fff;
+    background:rgba(244,200,90,0.17);
+    box-shadow:0 0 16px rgba(244,200,90,0.22);
+}
+
+.nav-a a.active{
+    color:#211707;
+    font-weight:bold;
+    background:linear-gradient(135deg,#fff3c2,#f4c85a,#c99a3a);
+    box-shadow:0 0 15px rgba(244,200,90,0.25);
+}
+
+.nav-right{
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+}
+
+.nav-right span{
+    color:rgba(238,220,177,0.55);
+    font-size:10px;
+    letter-spacing:2px;
+}
+
+.menu-check{display:none;}
+
+.menu-button{
+    display:none;
+    width:43px;
+    height:43px;
+    border:1px solid rgba(255,255,255,0.25);
+    border-radius:50%;
+    cursor:pointer;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:5px;
+    background:rgba(255,255,255,0.1);
+}
+
+.menu-button span{
+    width:18px;
+    height:2px;
+    background:var(--gold);
+}
+
+/* ================= 页面主体 ================= */
+
+.wrap{
+    width:94%;
+    max-width:1320px;
+    margin:0 auto;
+    padding-top:45px;
+    padding-bottom:60px;
+}
+
+.glass{
+    position:relative;
+    border:1px solid rgba(255,255,255,0.23);
+    border-radius:25px;
+    background:linear-gradient(135deg,
+        rgba(255,255,255,0.13),
+        rgba(255,255,255,0.045) 48%,
+        rgba(201,154,58,0.08));
+    backdrop-filter:blur(25px);
+    -webkit-backdrop-filter:blur(25px);
+    box-shadow:inset 0 1px 2px rgba(255,255,255,0.25),
+        0 18px 50px rgba(0,0,0,0.38),
+        0 0 30px rgba(201,154,58,0.08);
+    overflow:hidden;
+}
+
+.glass:before{
+    content:"";
+    position:absolute;
+    left:8%;
+    top:0;
+    width:84%;
+    height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,0.65),transparent);
+    pointer-events:none;
+}
+
+/* ================= 页面标题 ================= */
+
+.page-hero{
+    text-align:center;
+    padding:65px 15px 40px;
+}
+
+.hero-en{
+    color:rgba(244,200,90,0.65);
+    font-size:12px;
+    letter-spacing:6px;
+    margin-bottom:15px;
+}
+
+.page-hero h1{
+    color:#f4d98e;
+    font-size:43px;
+    letter-spacing:9px;
+    line-height:1.5;
+    text-shadow:0 0 22px rgba(201,154,58,0.55);
+}
+
+.hero-line{
+    width:100px;
+    height:3px;
+    margin:20px auto;
+    background:linear-gradient(90deg,transparent,#fff0b0,#c99a3a,transparent);
+    box-shadow:0 0 12px rgba(244,200,90,0.35);
+}
+
+.hero-desc{
+    color:rgba(255,255,255,0.62);
+    font-size:13px;
+    letter-spacing:3px;
+}
+
+/* ================= 顶部共享文档提示 ================= */
+
+.top-document-tip{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    width:fit-content;
+    max-width:100%;
+    margin:0 auto 30px;
+    padding:15px 25px;
+    border:1px solid rgba(244,200,90,0.38);
+    border-radius:40px;
+    color:#f4d98e;
+    background:linear-gradient(135deg,
+        rgba(244,200,90,0.15),
+        rgba(255,255,255,0.055));
+    box-shadow:0 5px 25px rgba(0,0,0,0.2),
+        inset 0 1px 2px rgba(255,255,255,0.15);
+    font-size:13px;
+    letter-spacing:1px;
+    transition:0.3s;
+}
+
+.top-document-tip:hover{
+    color:#fff3c2;
+    border-color:rgba(244,200,90,0.8);
+    background:rgba(244,200,90,0.2);
+    box-shadow:0 0 22px rgba(244,200,90,0.2);
+    transform:translateY(-3px);
+}
+
+.top-document-tip .tip-icon{
+    font-size:19px;
+}
+
+.top-document-tip .tip-arrow{
+    font-size:17px;
+    animation:tipBounce 1.5s infinite;
+}
+
+@keyframes tipBounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(4px);}
+}
+
+/* ================= 公告状态 ================= */
+
+.announcement{
+    padding:32px 38px;
+    margin-bottom:25px;
+}
+
+.announcement-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-bottom:22px;
+}
+
+.announcement-label{
+    color:var(--gold);
+    font-size:12px;
+    letter-spacing:4px;
+}
+
+.status{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    color:#f4d98e;
+    font-size:12px;
+    padding:8px 15px;
+    border:1px solid rgba(244,200,90,0.4);
+    border-radius:30px;
+    background:rgba(244,200,90,0.1);
+}
+
+.status-dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#f4c85a;
+    box-shadow:0 0 10px #f4c85a;
+}
+
+.announcement h2{
+    color:#fff2c6;
+    font-size:24px;
+    letter-spacing:2px;
+    line-height:1.6;
+    margin-bottom:17px;
+}
+
+.announcement p{
+    color:rgba(255,255,255,0.78);
+    font-size:14px;
+    line-height:2.1;
+    text-align:justify;
+}
+
+.announcement p strong{
+    color:var(--gold);
+}
+
+.date-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-top:23px;
+}
+
+.date-item{
+    flex:1;
+    min-width:190px;
+    padding:15px 18px;
+    border-radius:13px;
+    background:rgba(0,0,0,0.2);
+    border:1px solid rgba(255,255,255,0.1);
+}
+
+.date-item span{
+    display:block;
+    color:rgba(255,255,255,0.48);
+    font-size:11px;
+    letter-spacing:2px;
+    margin-bottom:8px;
+}
+
+.date-item b{
+    color:#f4d98e;
+    font-size:18px;
+    letter-spacing:1px;
+}
+
+/* ================= 数据统计 ================= */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-bottom:55px;
+}
+
+.stat-card{
+    padding:25px 15px;
+    text-align:center;
+}
+
+.stat-label{
+    color:rgba(255,255,255,0.55);
+    font-size:12px;
+    letter-spacing:3px;
+}
+
+.stat-number{
+    margin-top:10px;
+    color:#f4d98e;
+    font-family:Arial,sans-serif;
+    font-size:38px;
+    font-weight:900;
+    text-shadow:0 0 16px rgba(244,200,90,0.3);
+}
+
+.stat-number small{
+    font-size:15px;
+    margin-left:5px;
+}
+
+/* ================= 区域标题 ================= */
+
+.section-heading{
+    text-align:center;
+    margin:45px 0 25px;
+}
+
+.section-heading h2{
+    color:#f4d98e;
+    font-size:30px;
+    letter-spacing:6px;
+    text-shadow:0 0 15px rgba(201,154,58,0.4);
+}
+
+.section-heading p{
+    color:rgba(255,255,255,0.45);
+    font-size:11px;
+    letter-spacing:4px;
+    margin-top:8px;
+}
+
+/* ================= 名单工具栏 ================= */
+
+.list-panel{
+    padding:28px;
+}
+
+.list-toolbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:23px;
+}
+
+.toolbar-title{
+    color:#f4d98e;
+    font-size:17px;
+    letter-spacing:2px;
+    font-weight:bold;
+}
+
+.toolbar-title span{
+    color:rgba(255,255,255,0.42);
+    font-size:11px;
+    font-weight:normal;
+    margin-left:8px;
+    letter-spacing:1px;
+}
+
+.filters{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.search-box,
+.club-select{
+    height:43px;
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:10px;
+    outline:none;
+    color:#f4e5bd;
+    background:rgba(0,0,0,0.28);
+    padding:0 14px;
+    font-family:inherit;
+    font-size:13px;
+}
+
+.search-box{width:245px;}
+
+.search-box::placeholder{
+    color:rgba(255,255,255,0.38);
+}
+
+.club-select{
+    min-width:135px;
+    cursor:pointer;
+}
+
+.club-select option{
+    background:#17130b;
+    color:#f4e5bd;
+}
+
+.search-box:focus,
+.club-select:focus{
+    border-color:rgba(244,200,90,0.7);
+    box-shadow:0 0 12px rgba(244,200,90,0.12);
+}
+
+.result-count{
+    color:rgba(255,255,255,0.5);
+    font-size:12px;
+    margin-bottom:16px;
+}
+
+.result-count b{
+    color:var(--gold);
+    font-size:15px;
+}
+
+/* ================= 挂牌名单表格 ================= */
+
+.table-wrap{
+    width:100%;
+    overflow-x:auto;
+    border:1px solid rgba(255,255,255,0.13);
+    border-radius:13px;
+}
+
+.transfer-table{
+    width:100%;
+    min-width:650px;
+    border-collapse:collapse;
+}
+
+.transfer-table th{
+    color:var(--gold);
+    background:rgba(201,154,58,0.15);
+    font-size:13px;
+    letter-spacing:2px;
+    padding:17px 18px;
+    text-align:left;
+    border-bottom:1px solid rgba(244,200,90,0.2);
+}
+
+.transfer-table td{
+    color:rgba(255,255,255,0.83);
+    font-size:14px;
+    padding:15px 18px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.transfer-table tbody tr{transition:background 0.2s;}
+
+.transfer-table tbody tr:hover{
+    background:rgba(244,200,90,0.08);
+}
+
+.transfer-table tbody tr:last-child td{border-bottom:none;}
+
+.player-id{
+    color:#fff0c0;
+    font-weight:bold;
+    letter-spacing:0.5px;
+}
+
+.player-name{
+    color:#fff;
+    font-weight:bold;
+}
+
+.club-tag{
+    display:inline-block;
+    min-width:55px;
+    text-align:center;
+    padding:6px 12px;
+    border:1px solid rgba(244,200,90,0.3);
+    border-radius:20px;
+    color:#f4d98e;
+    background:rgba(244,200,90,0.08);
+    font-size:12px;
+    letter-spacing:1px;
+}
+
+.empty-result{
+    display:none;
+    padding:45px 15px;
+    color:rgba(255,255,255,0.48);
+    text-align:center;
+    font-size:14px;
+}
+
+/* ================= 名单说明 ================= */
+
+.notice{
+    padding:24px 28px;
+    margin-top:22px;
+}
+
+.notice h3{
+    color:var(--gold);
+    font-size:15px;
+    letter-spacing:2px;
+    margin-bottom:13px;
+}
+
+.notice p{
+    color:rgba(255,255,255,0.57);
+    font-size:12px;
+    line-height:2;
+}
+
+/* ================= 共享文档 ================= */
+
+.document-card{
+    padding:35px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:25px;
+    margin-top:25px;
+}
+
+.document-info h3{
+    color:#fff0c0;
+    font-size:22px;
+    letter-spacing:2px;
+    margin-bottom:12px;
+}
+
+.document-info p{
+    color:rgba(255,255,255,0.55);
+    font-size:13px;
+    line-height:1.9;
+}
+
+.document-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:190px;
+    padding:15px 22px;
+    border-radius:30px;
+    color:#211707;
+    font-size:13px;
+    font-weight:bold;
+    letter-spacing:1px;
+    background:linear-gradient(135deg,#fff3c2,#f4c85a,#c99a3a);
+    box-shadow:0 0 20px rgba(244,200,90,0.18);
+    transition:0.3s;
+    cursor:pointer;
+    border:none;
+    font-family:inherit;
+    text-align:center;
+}
+
+.document-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 5px 25px rgba(244,200,90,0.35);
+}
+
+.document-note{
+    display:inline-block;
+    margin-top:10px;
+    color:rgba(244,200,90,0.55);
+    font-size:10px;
+    letter-spacing:1px;
+}
+
+/* ================= Footer ================= */
+
+.footer{
+    margin-top:90px;
+    padding:45px 5% 25px;
+    background:linear-gradient(135deg,rgba(10,9,7,0.88),rgba(15,12,8,0.76));
+    border-top:1px solid rgba(255,255,255,0.18);
+    text-align:center;
+    backdrop-filter:blur(25px);
+    -webkit-backdrop-filter:blur(25px);
+}
+
+.footer h2{
+    color:#f4d98e;
+    letter-spacing:5px;
+    font-size:25px;
+    text-shadow:0 0 15px rgba(201,154,58,0.35);
+}
+
+.footer p{
+    color:#b0a58e;
+    margin-top:13px;
+    font-size:13px;
+    line-height:1.8;
+}
+
+.footer-links{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin:28px auto;
+}
+
+.footer-links a{
+    color:#e8d5a5;
+    padding:11px 22px;
+    border:1px solid rgba(255,255,255,0.22);
+    border-radius:25px;
+    background:rgba(255,255,255,0.07);
+    transition:0.3s;
+}
+
+.footer-links a:hover{
+    color:#241a08;
+    background:linear-gradient(135deg,#fff1bf,#d5a744);
+}
+
+.copyright{
+    border-top:1px solid rgba(255,255,255,0.12);
+    padding-top:20px;
+    margin-top:25px;
+    color:#827966;
+    font-size:12px;
+}
+
+/* ================= 平板适配 ================= */
+
+@media(max-width:1150px){
+    .nav-layout{grid-template-columns:125px 1fr 0;}
+    .nav-right{display:none;}
+    .nav-a{gap:2px;}
+    .nav-a a{padding:11px 10px;font-size:12px;}
+}
+
+/* ================= 手机适配 ================= */
+
+@media(max-width:760px){
+    .daohang{
+        height:75px;
+        padding:0 5%;
+    }
+
+    .nav-layout{
+        width:100%;
+        display:flex;
+        justify-content:space-between;
+    }
+
+    .logo{padding:5px 10px;}
+    .logo-main{font-size:29px;}
+    .logo-sub{font-size:7px;}
+
+    .menu-button{display:flex;}
+    .nav-center{display:block;}
+
+    .nav-a{
+        display:none;
+        position:absolute;
+        top:68px;
+        right:5%;
+        width:260px;
+        flex-direction:column;
+        align-items:stretch;
+        border-radius:20px;
+        background:rgba(15,13,9,0.96);
+        border:1px solid rgba(255,255,255,0.22);
+        padding:10px;
+    }
+
+    .nav-a a{
+        text-align:center;
+        font-size:14px;
+        padding:13px;
+    }
+
+    .menu-check:checked ~ .nav-center .nav-a{display:flex;}
+
+    .wrap{
+        padding-top:20px;
+        width:92%;
+    }
+
+    .page-hero{padding:45px 10px 30px;}
+
+    .page-hero h1{
+        font-size:29px;
+        letter-spacing:5px;
+    }
+
+    .hero-en{font-size:10px;letter-spacing:4px;}
+    .hero-desc{font-size:10px;letter-spacing:2px;}
+
+    .top-document-tip{
+        width:100%;
+        padding:14px 12px;
+        gap:8px;
+        font-size:12px;
+        margin-bottom:22px;
+    }
+
+    .announcement{padding:24px 20px;}
+
+    .announcement-top{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .announcement h2{font-size:20px;}
+    .announcement p{font-size:13px;}
+
+    .date-row{gap:10px;}
+    .date-item{min-width:100%;}
+
+    .stats{
+        grid-template-columns:1fr 1fr;
+        gap:10px;
+        margin-bottom:40px;
+    }
+
+    .stat-card{padding:20px 10px;}
+    .stat-number{font-size:30px;}
+    .stat-label{font-size:10px;letter-spacing:2px;}
+
+    .section-heading h2{
+        font-size:23px;
+        letter-spacing:4px;
+    }
+
+    .list-panel{padding:19px 13px;}
+
+    .list-toolbar{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .filters{width:100%;}
+
+    .search-box{
+        width:100%;
+        flex:1;
+        min-width:0;
+    }
+
+    .club-select{width:100%;}
+
+    .toolbar-title span{
+        display:block;
+        margin:7px 0 0;
+    }
+
+    .notice{padding:20px;}
+
+    .document-card{
+        padding:25px 20px;
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .document-info h3{font-size:19px;}
+
+    .document-btn{width:100%;}
+
+    .footer{
+        margin-top:60px;
+        padding:35px 5% 22px;
+    }
+
+    .footer h2{
+        font-size:20px;
+        letter-spacing:3px;
+    }
+
+    .footer-links{gap:10px;}
+
+    .footer-links a{
+        padding:9px 15px;
+        font-size:12px;
+    }
+}
+
+@media(max-width:420px){
+    .page-hero h1{font-size:24px;}
+    .announcement h2{font-size:18px;}
+    .stat-number{font-size:27px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= 导航栏 ================= -->
+
+<div class="daohang" id="navbar">
+    <div class="nav-layout">
+
+        <div class="logo">
+            <div class="logo-main">PEL</div>
+            <div class="logo-sub">PEACE ELITE LEAGUE</div>
+        </div>
+
+        <input type="checkbox" id="menu-check" class="menu-check">
+
+        <label for="menu-check" class="menu-button">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <div class="nav-center">
+            <nav class="nav-a">
+                <a href="home.html">首页</a>
+                <a href="intro.html">赛事介绍</a>
+                <a href="players.html">在役选手</a>
+                <a href="knowledge.html">赛事知识</a>
+                <a href="photos.html">比赛照片</a>
+                <a href="team.html">主队关系</a>
+                <a href="transfer.html" class="active">转会挂牌</a>
+            </nav>
+        </div>
+
+        <div class="nav-right">
+            <span>LOVE AND PEACE</span>
+        </div>
+
+    </div>
+</div>
+
+<!-- ================= 页面主体 ================= -->
+
+<main class="wrap">
+
+    <!-- 页面标题 -->
+
+    <section class="page-hero">
+        <div class="hero-en">PLAYER TRANSFER WINDOW / 2027 SPRING</div>
+        <h1>2027 春季转会挂牌公示</h1>
+        <div class="hero-line"></div>
+        <p class="hero-desc">PEACE ELITE LEAGUE · PLAYER TRANSFER ANNOUNCEMENT</p>
+    </section>
+
+    <!-- 顶部共享文档跳转提示 -->
+
+    <a href="#document" class="top-document-tip">
+        <span class="tip-icon">📄</span>
+        <span>页面底部设有共享公示文档，点击查看</span>
+        <span class="tip-arrow">↓</span>
+    </a>
+
+    <!-- 转会公告 -->
+
+    <section class="glass announcement">
+
+        <div class="announcement-top">
+            <div class="announcement-label">OFFICIAL ANNOUNCEMENT / 转会期公告</div>
+            <div class="status">
+                <span class="status-dot"></span>
+                挂牌名单已公示
+            </div>
+        </div>
+
+        <h2>2027 年春季转会期挂牌选手名单公示</h2>
+
+        <p>
+            和平精英职业联赛联盟于 <strong>2026 年 12 月 17 日</strong>
+            正式开启 2027 年春季转会期。本次选手转会将以系统挂牌竞拍的方式进行。
+            联盟内认证选手（PEL 俱乐部所有认证选手）在与俱乐部协商一致的前提下，
+            均可向联盟申请进行选手转会。
+            <br><br>
+            截止至 <strong>2026 年 12 月 25 日</strong>挂牌期结束，
+            联盟共收到 <strong>76 名选手</strong>挂牌申请，现将挂牌名单进行公示。
+        </p>
+
+        <div class="date-row">
+            <div class="date-item">
+                <span>TRANSFER WINDOW OPENING</span>
+                <b>2026.12.17</b>
+            </div>
+
+            <div class="date-item">
+                <span>LISTING DEADLINE</span>
+                <b>2026.12.25</b>
+            </div>
+
+            <div class="date-item">
+                <span>TRANSFER SEASON</span>
+                <b>2027 SPRING</b>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- 数据统计 -->
+
+    <section class="stats">
+
+        <div class="glass stat-card">
+            <div class="stat-label">LISTED PLAYERS / 挂牌选手</div>
+            <div class="stat-number">76<small>名</small></div>
+        </div>
+
+        <div class="glass stat-card">
+            <div class="stat-label">PARTICIPATING CLUBS / 涉及俱乐部</div>
+            <div class="stat-number">19<small>家</small></div>
+        </div>
+
+        <div class="glass stat-card">
+            <div class="stat-label">TRANSFER SEASON / 转会赛季</div>
+            <div class="stat-number">2027<small>SPRING</small></div>
+        </div>
+
+    </section>
+
+    <!-- 挂牌名单 -->
+
+    <section id="listing">
+
+        <div class="section-heading">
+            <h2>挂牌选手名单</h2>
+            <p>LIST OF LISTED PLAYERS</p>
+        </div>
+
+        <div class="glass list-panel">
+
+            <div class="list-toolbar">
+                <div class="toolbar-title">
+                    PLAYER DIRECTORY
+                    <span>2027 SPRING TRANSFER WINDOW</span>
+                </div>
+
+                <div class="filters">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        class="search-box"
+                        placeholder="搜索选手 ID 或姓名..."
+                        autocomplete="off"
+                    >
+
+                    <select id="clubFilter" class="club-select">
+                        <option value="">全部俱乐部</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="result-count" id="resultCount">
+                当前展示 <b>76</b> 名挂牌选手
+            </div>
+
+            <div class="table-wrap">
+                <table class="transfer-table">
+                    <thead>
+                        <tr>
+                            <th style="width:75px;">序号</th>
+                            <th>挂牌选手 ID</th>
+                            <th>选手姓名</th>
+                            <th>当前俱乐部</th>
+                        </tr>
+                    </thead>
+                    <tbody id="playerTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="empty-result" id="emptyResult">
+                暂未找到符合条件的选手，请更换搜索内容。
+            </div>
+
+        </div>
+
+        <div class="glass notice">
+            <h3>名单公示说明 / NOTICE</h3>
+            <p>
+                1. 本名单展示本次 2027 年春季转会期挂牌申请选手。
+                <br>
+                2. 当前俱乐部为选手提交挂牌申请时所属俱乐部。
+                <br>
+                3. 挂牌仅代表选手进入转会挂牌竞拍流程，不代表选手已经完成转会。
+                <br>
+                4. 后续竞拍结果、选手去向及最终注册情况，请以联盟及相关俱乐部正式公告为准。
+                
+            </p>
+        </div>
+
+    </section>
+
+    <!-- ================= 共享文档区域 ================= -->
+
+    <section id="document">
+
+        <div class="section-heading">
+            <h2>转会公示文档</h2>
+            <p>TRANSFER PUBLIC DOCUMENT</p>
+        </div>
+
+        <!-- 今年转会公示文档 -->
+
+        <div class="glass document-card">
+
+            <div class="document-info">
+                <h3>2027 春季转会期公示文档</h3>
+                <p>
+                    查看本年度春季转会期相关公示信息。
+                    <br>
+                    点击右侧入口即可进入今年的转会公示页面。
+                    <br>
+                    <span class="document-note">2027 SPRING TRANSFER ANNOUNCEMENT</span>
+                </p>
+            </div>
+
+            <a
+                href="https://pelscrim.com"
+                class="document-btn"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                进入今年公示文档 ↗
+            </a>
+
+        </div>
+
+        <!-- 历年转会公示文档 -->
+
+        <div class="glass document-card">
+
+            <div class="document-info">
+                <h3>历年转会公示文档</h3>
+                <p>
+                    汇总历年转会公示及相关共享资料。
+                    <br>
+                    可通过下方入口查看腾讯文档中的历史转会记录。
+                    <br>
+                    <span class="document-note">HISTORICAL TRANSFER DOCUMENTS</span>
+                </p>
+            </div>
+
+            <a
+                href="https://docs.qq.com/sheet/DQUxQSGpBS0RZRU9Z?tab=1norph"
+                class="document-btn"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                查看历年转会公示 ↗
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- ================= Footer ================= -->
+
+<footer class="footer">
+
+    <h2>PEL LOVE AND PEACE</h2>
+
+    <p>记录每一份热爱，记录每一个冠军瞬间。</p>
+
+    <div class="footer-links">
+
+        <a href="https://www.baidu.com/s?wd=PEL和平精英职业联赛" target="_blank" rel="noopener noreferrer">
+            PEL赛事资讯
+        </a>
+
+        <a href="https://weibo.com/" target="_blank" rel="noopener noreferrer">
+            微博
+        </a>
+
+        <a href="https://gp.qq.com/" target="_blank" rel="noopener noreferrer">
+            和平精英官网
+        </a>
+
+        <a href="https://www.bilibili.com/" target="_blank" rel="noopener noreferrer">
+            赛事视频
+        </a>
+
+    </div>
+
+    <div class="copyright">
+        <p>本网站为个人交流学习记录网站，非PEL官方站点。</p>
+        <p>图片版权归原作者及相关赛事主办方所有。</p>
+        <p>© 2026 PEL记录 · Love and Peace</p>
+    </div>
+
+</footer>
+
+<script>
+
+/* ================= 76名挂牌选手资料 ================= */
+
+var players = [
+
+    {id:"4AM・神森森",name:"吴昌涛",club:"4AM"},
+    {id:"4AM・小模",name:"邓宇航",club:"4AM"},
+    {id:"4AM・野桃",name:"严志鸿",club:"4AM"},
+
+    {id:"ACT・心意",name:"郭家兴",club:"ACT"},
+    {id:"ACT・叶柒",name:"邵彦成",club:"ACT"},
+
+    {id:"Crab·676",name:"章敏",club:"Crab"},
+    {id:"Crab·98k",name:"苏澳林",club:"Crab"},
+    {id:"Crab·princess",name:"陈淼",club:"Crab"},
+    {id:"Crab・神辞",name:"邱少腾",club:"Crab"},
+
+    {id:"ETK·Justin",name:"罗雄杰",club:"ETK"},
+    {id:"ETK・与扬",name:"张扬",club:"ETK"},
+
+    {id:"HHG・狼影",name:"张鑫",club:"HHG"},
+    {id:"HHG・小雾",name:"白文杰",club:"HHG"},
+
+    {id:"JDG・导师",name:"宋建涛",club:"JDG"},
+    {id:"JDG・江尚恩",name:"陶俊帆",club:"JDG"},
+    {id:"JDG・龙崽",name:"萧海涛",club:"JDG"},
+    {id:"JDG・梦杨",name:"程杨",club:"JDG"},
+
+    {id:"KONE·luck",name:"王治凯",club:"KONE"},
+    {id:"KONE·passion",name:"蒋奇齐",club:"KONE"},
+    {id:"KONE・苏楠",name:"苏学壮",club:"KONE"},
+    {id:"KONE・小志 X1",name:"陈志强",club:"KONE"},
+    {id:"KONE·Xin6",name:"叶家鑫",club:"KONE"},
+    {id:"KONE・欣阳",name:"秦宇涵",club:"KONE"},
+    {id:"KONE・哲 z",name:"张伟哲",club:"KONE"},
+
+    {id:"KSG・北鸢",name:"韩奇龙",club:"KSG"},
+    {id:"KSG・沫竹",name:"罗涛",club:"KSG"},
+    {id:"KSG・魏棺",name:"闫昊鑫",club:"KSG"},
+    {id:"KSG・天宇",name:"张天宇",club:"KSG"},
+    {id:"KSG・吒宝",name:"吴亚飞",club:"KSG"},
+
+    {id:"LGD・天",name:"李昊童",club:"LGD"},
+    {id:"LGD・为歌",name:"胡梓豪",club:"LGD"},
+    {id:"LGD・仔仔",name:"黄旭",club:"LGD"},
+
+    {id:"LTG・安颜",name:"柯杰炜",club:"LTG"},
+    {id:"LTG・磊仔",name:"陈磊",club:"LTG"},
+    {id:"LTG・凌儿",name:"田勃辰",club:"LTG"},
+    {id:"LTG·Remember",name:"袁新松",club:"LTG"},
+    {id:"LTG・魏无羡",name:"何天佑",club:"LTG"},
+
+    {id:"NV・鑫磊",name:"蒋华强",club:"NV"},
+    {id:"NV·Ruxu",name:"韩若旭",club:"NV"},
+    {id:"NV·Ydd",name:"刘搏",club:"NV"},
+
+    {id:"RW・黑马",name:"王御柱",club:"RW"},
+    {id:"RW・混沌",name:"周佳宝",club:"RW"},
+    {id:"RW・旧爱",name:"许子华",club:"RW"},
+    {id:"RW・玖宝",name:"梁俊煌",club:"RW"},
+    {id:"RW・梓熙",name:"严水相超",club:"RW"},
+
+    {id:"STE·86",name:"陶路鹏",club:"STE"},
+    {id:"STE・半兮",name:"夏德胜",club:"STE"},
+    {id:"STE・枫栩",name:"仇晋恒",club:"STE"},
+    {id:"STE・芷田",name:"李思泽",club:"STE"},
+
+    {id:"TC·Alan",name:"张超群",club:"TC"},
+    {id:"TC・幕阳",name:"王志朋",club:"TC"},
+    {id:"TC·Tian",name:"黄熠",club:"TC"},
+    {id:"TC·wyy",name:"陈琦",club:"TC"},
+    {id:"TC·ZXiaoWen",name:"翟晓文",club:"TC"},
+
+    {id:"TEC・咚咚",name:"蔡冬冬",club:"TEC"},
+    {id:"TEC・路飞",name:"吴炎泽",club:"TEC"},
+    {id:"TEC·qc",name:"徐嘉俊",club:"TEC"},
+
+    {id:"TJB・白小纯",name:"陈礼根",club:"TJB"},
+    {id:"TJB・锦鲤",name:"陈奕锦",club:"TJB"},
+    {id:"TJB・利威尔",name:"廖海彬",club:"TJB"},
+    {id:"TJB·OnlyS",name:"刘洋",club:"TJB"},
+
+    {id:"TT・阿杰",name:"曹文杰",club:"TT"},
+    {id:"TT・北陌",name:"赵云鹏",club:"TT"},
+    {id:"TT・派大兴",name:"韩兴",club:"TT"},
+    {id:"TT・清醒",name:"赵良博",club:"TT"},
+    {id:"TT・思婷",name:"颜由旺",club:"TT"},
+
+    {id:"VS・阿清",name:"彭振伟",club:"VS"},
+    {id:"VS・昊昊",name:"王昊宇",club:"VS"},
+    {id:"VS·LongSkr",name:"洪永松",club:"VS"},
+    {id:"VS・木艮",name:"李梓言",club:"VS"},
+    {id:"VS・小帅",name:"李帅",club:"VS"},
+    {id:"VS・星酱",name:"邓星",club:"VS"},
+
+    {id:"WBG·AY",name:"白甲木",club:"WBG"},
+    {id:"WBG・瑜志",name:"林志超",club:"WBG"},
+    {id:"WBG·Suki",name:"万全军",club:"WBG"},
+    {id:"WBG・欣楠",name:"肖辛泽",club:"WBG"}
+
+];
+
+
+/* ================= 名单渲染 ================= */
+
+var tableBody=document.getElementById("playerTableBody");
+var searchInput=document.getElementById("searchInput");
+var clubFilter=document.getElementById("clubFilter");
+var resultCount=document.getElementById("resultCount");
+var emptyResult=document.getElementById("emptyResult");
+
+
+/* 自动生成俱乐部筛选选项 */
+
+function initClubFilter(){
+
+    var clubs=[];
+
+    players.forEach(function(player){
+        if(clubs.indexOf(player.club)===-1){
+            clubs.push(player.club);
+        }
+    });
+
+    clubs.forEach(function(club){
+
+        var option=document.createElement("option");
+
+        option.value=club;
+        option.textContent=club;
+
+        clubFilter.appendChild(option);
+
+    });
+
+}
+
+
+/* 渲染表格 */
+
+function renderPlayers(){
+
+    var keyword=searchInput.value.trim().toLowerCase();
+    var selectedClub=clubFilter.value;
+
+    var filtered=players.filter(function(player){
+
+        var matchKeyword=
+            player.id.toLowerCase().indexOf(keyword)!==-1 ||
+            player.name.toLowerCase().indexOf(keyword)!==-1;
+
+        var matchClub=
+            selectedClub==="" || player.club===selectedClub;
+
+        return matchKeyword && matchClub;
+
+    });
+
+    tableBody.innerHTML="";
+
+    filtered.forEach(function(player,index){
+
+        var tr=document.createElement("tr");
+
+        var numberCell=document.createElement("td");
+        numberCell.textContent=index+1;
+
+        var idCell=document.createElement("td");
+        idCell.className="player-id";
+        idCell.textContent=player.id;
+
+        var nameCell=document.createElement("td");
+        nameCell.className="player-name";
+        nameCell.textContent=player.name;
+
+        var clubCell=document.createElement("td");
+
+        var tag=document.createElement("span");
+        tag.className="club-tag";
+        tag.textContent=player.club;
+
+        clubCell.appendChild(tag);
+
+        tr.appendChild(numberCell);
+        tr.appendChild(idCell);
+        tr.appendChild(nameCell);
+        tr.appendChild(clubCell);
+
+        tableBody.appendChild(tr);
+
+    });
+
+    resultCount.innerHTML=
+        '当前筛选出 <b>'+filtered.length+
+        '</b> 名选手 / 共 '+players.length+' 名挂牌选手';
+
+    emptyResult.style.display=
+        filtered.length===0 ? "block" : "none";
+
+}
+
+
+/* 搜索和筛选事件 */
+
+searchInput.addEventListener("input",renderPlayers);
+clubFilter.addEventListener("change",renderPlayers);
+
+
+/* ================= 导航栏交互 ================= */
+
+var navbar=document.getElementById("navbar");
+
+window.addEventListener("scroll",function(){
+
+    if(window.scrollY>30){
+        navbar.classList.add("scrolled");
+    }else{
+        navbar.classList.remove("scrolled");
+    }
+
+});
+
+
+/* 手机端点击菜单后收起 */
+
+var menuCheck=document.getElementById("menu-check");
+var navLinks=document.querySelectorAll(".nav-a a");
+
+for(var i=0;i<navLinks.length;i++){
+
+    navLinks[i].onclick=function(){
+        menuCheck.checked=false;
+    };
+
+}
+
+
+/* ================= 页面初始化 ================= */
+
+initClubFilter();
+renderPlayers();
+
+</script>
+
+</body>
+</html>
