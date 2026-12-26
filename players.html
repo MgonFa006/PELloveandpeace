@@ -1,1452 +1,1306 @@
+
 <!DOCTYPE html>
-<html lang="en">
- <head>
-  <meta charset="UTF-8">
-  <meta name="Generator" content="EditPlus®">
-  <meta name="Author" content="">
-  <meta name="Keywords" content="">
-  <meta name="Description" content="">
- <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="Generator" content="EditPlus®">
-  <meta name="Author" content="">
-  <meta name="Keywords" content="">
-  <meta name="Description" content="">
-  <title>选手档案与社媒账号</title>
-  <style>
-*{ margin:0; padding:0; box-sizing:border-box; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="Author" content="麻攻">
+<meta name="Description" content="PEL和平精英职业联赛选手资料、职业档案及俱乐部阵容">
+<title>PEL选手档案 · PEL LOVE AND PEACE</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
 body{
-  background-color:#000000;
-  color:#f4c85a;
-  background-image:url("tupian/1.jpg");
-  background-size:cover;
-  background-position:center top;
-  background-attachment:fixed;
-  background-repeat:no-repeat;
+    background:#080705 url("tupian/1.jpg") center top/cover fixed no-repeat;
+    color:#f4e5bd;
+    font-family:"Microsoft YaHei",Arial,sans-serif;
+    overflow-x:hidden;
+    min-height:100vh;
 }
-@keyframes metalFlow{
-  from{ background-position:0 0, 0% 0; }
-  to  { background-position:0 0, 250% 0; }
-}
-/* 导航 */
+a{text-decoration:none;}
+:root{--gold:#f4c85a;--gold2:#c99a3a;}
+
 .daohang{
-  background-color:#14100a; height:75px; line-height:75px;
-  border-bottom:3px solid;
-  border-image:linear-gradient(135deg,#5a3d0e,#c99a3a,#fff6d8,#f4c85a,#8a6516,#c99a3a,#fff6d8) 1;
+    width:100%;height:86px;position:sticky;top:0;z-index:1000;
+    background:rgba(8,7,5,0.35);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    transition:0.3s;
 }
-.box{ width:92%; max-width:1100px; margin:0 auto; }
-.logo{ float:left; height:75px; line-height:75px; }
-.logo img{ height:120px; vertical-align:middle; border:none; }
-.nav-a{ float:right; }
+.daohang.scrolled{
+    background:rgba(8,7,5,0.88);
+    border-bottom:1px solid rgba(255,255,255,0.13);
+}
+.nav-layout{
+    width:94%;max-width:1500px;height:100%;margin:auto;
+    display:grid;grid-template-columns:180px 1fr 180px;align-items:center;
+}
+.logo{
+    display:flex;flex-direction:column;justify-content:center;
+    align-items:flex-start;width:fit-content;padding:7px 13px;
+    border-left:2px solid rgba(244,200,90,0.8);
+}
+.logo-main{
+    font-family:Arial,sans-serif;font-size:34px;font-weight:900;
+    line-height:1;letter-spacing:5px;
+    background:linear-gradient(135deg,#fff8dc 5%,#f4d98e 35%,#c99a3a 65%,#fff0bd 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 2px 7px rgba(244,200,90,0.3));
+}
+.logo-sub{margin-top:5px;color:rgba(238,220,177,0.72);font-size:8px;letter-spacing:2px;white-space:nowrap;}
+.nav-center{display:flex;justify-content:center;align-items:center;}
+.nav-a{
+    display:flex;align-items:center;justify-content:center;gap:7px;padding:7px;
+    border-radius:50px;
+    background:linear-gradient(135deg,rgba(255,255,255,0.14),rgba(255,255,255,0.045));
+    border:1px solid rgba(255,255,255,0.22);
+    box-shadow:inset 0 1px 2px rgba(255,255,255,0.23),0 8px 30px rgba(0,0,0,0.3);
+    backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);
+}
 .nav-a a{
-  color:#f4c85a; text-decoration:none; font-size:18px;
-  font-family:"Arial","Microsoft YaHei",sans-serif; letter-spacing:3px;
-  margin-left:35px; text-shadow:0 0 6px rgba(244,200,90,0.4);
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    color:#eee8d6;font-size:13px;padding:12px 17px;border-radius:30px;
+    white-space:nowrap;transition:0.3s;
 }
-.nav-a a:hover{ color:#fff; text-decoration:none; text-shadow:0 0 8px #f4c85a,0 0 18px #c99a3a,0 0 32px #8a6516; }
-.nav-a a.active{ color:#fff; text-shadow:0 0 10px #f4c85a; }
+.nav-a a:hover{color:#fff;background:rgba(244,200,90,0.17);box-shadow:0 0 16px rgba(244,200,90,0.22);}
+.nav-a a.active{
+    color:#211707;font-weight:bold;
+    background:linear-gradient(135deg,#fff3c2,#f4c85a,#c99a3a);
+    box-shadow:0 0 15px rgba(244,200,90,0.25);
+}
+.nav-right{display:flex;justify-content:flex-end;align-items:center;}
+.nav-right span{color:rgba(238,220,177,0.55);font-size:10px;letter-spacing:2px;}
+.menu-check{display:none;}
+.menu-button{
+    display:none;width:43px;height:43px;border:1px solid rgba(255,255,255,0.25);
+    border-radius:50%;cursor:pointer;align-items:center;justify-content:center;
+    flex-direction:column;gap:5px;background:rgba(255,255,255,0.1);
+}
+.menu-button span{width:18px;height:2px;background:#f4c85a;}
 
-.wrap{ width:96%; max-width:1300px; margin:30px auto 60px; }
-.sec-title{ text-align:center; color:#f4c85a; font-size:34px; text-shadow:0 0 8px #c99a3a; margin:24px 0 18px; }
+.wrap{width:94%;max-width:1320px;margin:0 auto;padding-top:45px;padding-bottom:60px;}
+.sec-title{
+    text-align:center;color:#f4d98e;font-size:36px;font-weight:700;
+    letter-spacing:7px;margin:20px 0 0;line-height:1.5;
+    text-shadow:0 0 18px rgba(201,154,58,0.6);
+}
+.sec-subtitle{text-align:center;color:#aaa18e;font-size:13px;letter-spacing:4px;margin-top:5px;line-height:1.8;}
+.gold-line{
+    width:90px;height:3px;margin:14px auto 25px;
+    background:linear-gradient(90deg,transparent,#fff0b0,#c99a3a,transparent);
+    box-shadow:0 0 12px rgba(244,200,90,0.35);
+}
+.glass{
+    position:relative;border:1px solid rgba(255,255,255,0.23);
+    border-radius:25px;
+    background:linear-gradient(135deg,rgba(255,255,255,0.13),rgba(255,255,255,0.045) 48%,rgba(201,154,58,0.08));
+    backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);
+    box-shadow:inset 0 1px 2px rgba(255,255,255,0.25),0 18px 50px rgba(0,0,0,0.38),0 0 30px rgba(201,154,58,0.08);
+}
+.glass:before{
+    content:"";position:absolute;left:8%;top:0;width:84%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,0.65),transparent);
+    pointer-events:none;
+}
 
-/* 俱乐部面板 */
-.club-panel{
-  margin-top:10px; border:3px solid transparent;
-  background:
-    linear-gradient(rgba(18,13,4,0.88),rgba(18,13,4,0.88)) padding-box,
-    linear-gradient(135deg,#5a3d0e,#c99a3a,#fff6d8,#f4c85a,#8a6516,#c99a3a,#fff6d8,#5a3d0e) border-box;
-  background-size:100% 100%, 250% 100%;
-  animation:metalFlow 5s linear infinite;
-  box-shadow:0 0 16px rgba(201,154,58,0.7);
-  overflow:hidden;
-  clip-path: polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));
-}
-.club-list{
-  float:left; width:280px; max-height:620px; overflow-y:auto;
-  padding:18px 14px; border-right:2px solid rgba(201,154,58,0.5);
-}
-.team-item{
-  display:flex; align-items:center; gap:12px; padding:12px 14px; margin-bottom:10px;
-  border:2px solid rgba(201,154,58,0.5); background:rgba(20,15,5,0.8);
-  cursor:pointer; color:#f4c85a; font-size:18px; font-weight:bold; letter-spacing:1px;
-}
-.team-item:hover{ border-color:#f4c85a; color:#fff; }
-.team-item.active{ background:#c99a3a; color:#000; border-color:#fff6d8; }
-.tlogo{ width:44px; height:44px; flex:none; border:1px solid rgba(201,154,58,0.6); border-radius:6px; background:#0a0803; object-fit:cover; }
+.active-hero{text-align:center;margin-bottom:30px;}
+.active-hero .sec-title{font-size:42px;letter-spacing:10px;}
+.active-hero .sec-subtitle{letter-spacing:5px;}
+.hero-note{color:rgba(255,255,255,0.48);font-size:12px;margin-top:12px;}
 
-.club-detail{ float:right; width:calc(100% - 280px); padding:26px 28px; }
-.club-detail h3{ font-size:28px; color:#f4c85a; margin-bottom:12px; text-shadow:0 0 10px #c99a3a; }
-.cintro{ font-size:17px; line-height:1.8; color:#eee8d6; margin-bottom:20px; }
+.player-stats{
+    display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:25px 0 30px;
+}
+.stat-box{
+    min-width:155px;padding:17px 25px;text-align:center;border-radius:17px;
+    border:1px solid rgba(255,255,255,0.17);
+    background:rgba(255,255,255,0.07);
+    backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);
+}
+.stat-number{display:block;color:#f4d98e;font-size:29px;font-weight:bold;}
+.stat-label{display:block;color:rgba(255,255,255,0.55);font-size:11px;letter-spacing:2px;margin-top:5px;}
 
-/* 选手卡片 */
-.p-list{ display:block; }
-.p-card{
-  border:2px solid rgba(201,154,58,0.55); background:rgba(20,15,5,0.7);
-  border-radius:10px; margin-bottom:14px; overflow:hidden;
+.player-toolbar{
+    display:flex;gap:13px;align-items:center;flex-wrap:wrap;
+    padding:20px;margin-bottom:22px;
 }
-.p-name{
-  display:flex; align-items:center; gap:14px; padding:14px 18px; cursor:pointer;
-  color:#fff6d8; font-size:20px; font-weight:bold;
+.player-search{
+    flex:1;min-width:220px;height:45px;padding:0 17px;
+    color:#fff3d1;font-size:14px;outline:none;
+    border:1px solid rgba(255,255,255,0.2);border-radius:12px;
+    background:rgba(0,0,0,0.25);
 }
-.p-name:hover{ background:rgba(201,154,58,0.15); }
-.pid{ color:#f4c85a; font-size:16px; font-weight:normal; }
-.prole{ color:#eee8d6; font-size:15px; font-weight:normal; margin-left:auto; }
-.arrow{ color:#c99a3a; font-size:14px; font-weight:normal; margin-left:10px; }
-.p-acc{ padding:0 18px 16px 18px; }
-.acc{
-  display:inline-block; margin-right:14px; padding:8px 18px; text-decoration:none;
-  border:2px solid #c99a3a; border-radius:8px; color:#f4c85a; font-size:16px; letter-spacing:1px;
+.player-search::placeholder{color:rgba(255,255,255,0.4);}
+.player-search:focus{border-color:rgba(244,200,90,0.7);box-shadow:0 0 14px rgba(244,200,90,0.12);}
+.player-filter{
+    height:45px;min-width:145px;padding:0 13px;
+    color:#f4e5bd;font-size:13px;outline:none;
+    border:1px solid rgba(255,255,255,0.2);border-radius:12px;
+    background:#19150e;
 }
-.acc:hover{ background:#c99a3a; color:#000; }
-.acc.weibo{ border-color:#e8b34b; }
-.acc.douyin{ border-color:#7fd9a8; color:#bfe9cf; }
-.acc.xhs{ border-color:#f0a0a0; color:#f6c6c6; }
-.acc.douyin:hover{ background:#7fd9a8; color:#000; }
-.acc.xhs:hover{ background:#f0a0a0; color:#000; }
+.player-filter option{background:#19150e;color:#fff;}
+
+/* 左右双栏布局 */
+.player-layout{
+    display:grid;
+    grid-template-columns:225px minmax(0,1fr);
+    gap:22px;
+    align-items:start;
+}
+.team-section{
+    padding:18px 13px;
+    margin:0;
+    position:sticky;
+    top:105px;
+    max-height:calc(100vh - 125px);
+    overflow-y:auto;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(244,200,90,0.45) rgba(255,255,255,0.05);
+}
+.team-section::-webkit-scrollbar{width:5px;}
+.team-section::-webkit-scrollbar-thumb{background:rgba(244,200,90,0.45);border-radius:10px;}
+.team-section::-webkit-scrollbar-track{background:rgba(255,255,255,0.04);}
+.section-small-title{
+    color:#f4d98e;font-size:12px;letter-spacing:2px;
+    margin:0 0 15px 5px;
+    line-height:1.7;
+}
+.player-team-list{display:flex;flex-direction:column;gap:8px;}
+.player-team-button{
+    width:100%;display:flex;align-items:center;gap:10px;
+    padding:9px 10px;
+    color:rgba(255,255,255,0.8);font-size:12px;font-weight:bold;
+    text-align:left;
+    border:1px solid rgba(255,255,255,0.15);border-radius:12px;
+    background:rgba(255,255,255,0.055);cursor:pointer;transition:0.25s;
+}
+.player-team-button:hover{border-color:rgba(244,200,90,0.6);background:rgba(244,200,90,0.1);transform:translateX(2px);}
+.player-team-button.active{
+    color:#fff1c1;border-color:rgba(244,200,90,0.7);
+    background:rgba(201,154,58,0.2);
+    box-shadow:inset 3px 0 #f4c85a;
+}
+.player-team-logo{width:31px;height:31px;flex:none;object-fit:cover;border-radius:8px;background:#17130b;}
+.player-team-fallback{
+    width:31px;height:31px;flex:none;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:8px;background:rgba(201,154,58,0.16);
+    border:1px solid rgba(201,154,58,0.35);color:#f4c85a;font-size:9px;
+}
+.player-content{min-width:0;}
+.current-team-heading{
+    display:flex;justify-content:space-between;align-items:center;
+    gap:12px;margin:5px 2px 18px;
+}
+.current-team-heading h2{color:#f4d98e;font-size:23px;letter-spacing:3px;}
+.current-team-heading span{color:rgba(255,255,255,0.48);font-size:12px;}
+.player-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
+.player-card{
+    position:relative;min-width:0;overflow:hidden;border-radius:19px;
+    border:1px solid rgba(255,255,255,0.19);
+    background:linear-gradient(145deg,rgba(255,255,255,0.12),rgba(255,255,255,0.035));
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    box-shadow:0 12px 30px rgba(0,0,0,0.25);
+    cursor:pointer;transition:transform 0.25s,border-color 0.25s;
+}
+.player-card:hover{transform:translateY(-6px);border-color:rgba(244,200,90,0.65);}
+.player-photo-area{height:210px;position:relative;overflow:hidden;background:#17130c;}
+.player-photo{
+    width:100%;height:100%;display:block;object-fit:cover;
+    transition:transform 0.4s;
+}
+.player-card:hover .player-photo{transform:scale(1.05);}
+.player-photo-placeholder{
+    width:100%;height:100%;display:flex;flex-direction:column;
+    justify-content:center;align-items:center;
+    background:radial-gradient(circle at center,rgba(201,154,58,0.28),rgba(15,12,8,0.95) 72%);
+}
+.placeholder-mark{
+    width:78px;height:78px;border:2px solid rgba(244,200,90,0.55);
+    border-radius:50%;display:flex;align-items:center;justify-content:center;
+    color:#f4d98e;font-size:24px;font-weight:bold;
+    box-shadow:0 0 25px rgba(244,200,90,0.14);
+}
+.placeholder-text{color:rgba(244,217,142,0.6);font-size:10px;letter-spacing:4px;margin-top:13px;}
+.player-card-info{padding:16px;}
+.player-card-name{color:#fff1c1;font-size:20px;font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.player-card-id{color:rgba(255,255,255,0.52);font-size:11px;margin-top:7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.player-card-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:15px;}
+.player-card-team{color:rgba(255,255,255,0.55);font-size:11px;}
+.player-role-tag{
+    color:#f4d98e;font-size:10px;padding:5px 9px;
+    border:1px solid rgba(244,200,90,0.35);border-radius:20px;
+    background:rgba(201,154,58,0.1);white-space:nowrap;
+}
+.player-status-tag{
+    display:inline-block;margin-top:10px;padding:4px 9px;
+    color:#e7d19b;font-size:10px;border-radius:20px;
+    border:1px solid rgba(244,200,90,0.3);
+    background:rgba(201,154,58,0.12);
+}
+.player-empty{
+    display:none;text-align:center;padding:65px 20px;
+    color:rgba(255,255,255,0.55);font-size:14px;
+    margin-top:15px;
+}
+
+.player-modal{
+    display:none;position:fixed;inset:0;z-index:3000;
+    align-items:center;justify-content:center;padding:20px;
+}
+.player-modal.show{display:flex;}
+.player-modal-mask{
+    position:absolute;inset:0;background:rgba(0,0,0,0.78);
+    backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+}
+.player-modal-panel{
+    position:relative;z-index:1;width:100%;max-width:850px;max-height:90vh;
+    overflow-y:auto;border-radius:24px;
+    border:1px solid rgba(244,200,90,0.35);
+    background:linear-gradient(145deg,rgba(34,28,17,0.98),rgba(12,10,7,0.98));
+    box-shadow:0 25px 90px rgba(0,0,0,0.65);
+    padding:30px;
+}
+.player-modal-close{
+    position:absolute;right:17px;top:15px;width:36px;height:36px;
+    border:1px solid rgba(255,255,255,0.2);border-radius:50%;
+    color:#f4d98e;background:rgba(255,255,255,0.08);
+    font-size:22px;cursor:pointer;z-index:2;
+}
+.modal-top{display:flex;gap:25px;align-items:center;padding:5px 35px 25px 5px;}
+.modal-photo-wrap{
+    width:175px;height:195px;flex:none;overflow:hidden;
+    border-radius:16px;border:1px solid rgba(244,200,90,0.35);
+    background:#17130c;
+}
+.modal-photo{width:100%;height:100%;object-fit:cover;}
+.modal-heading{min-width:0;}
+.modal-team{color:#f4c85a;font-size:12px;letter-spacing:3px;}
+.modal-player-name{color:#fff1c1;font-size:32px;margin:12px 0 7px;}
+.modal-player-id{color:rgba(255,255,255,0.55);font-size:13px;word-break:break-all;}
+.modal-role{display:inline-block;margin-top:14px;padding:7px 13px;border-radius:20px;background:rgba(201,154,58,0.15);border:1px solid rgba(244,200,90,0.3);color:#f4d98e;font-size:12px;}
+.profile-title{color:#f4d98e;font-size:14px;letter-spacing:3px;margin:20px 0 14px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.12);}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.profile-item{padding:14px;border:1px solid rgba(255,255,255,0.11);border-radius:12px;background:rgba(255,255,255,0.045);}
+.profile-label{color:rgba(255,255,255,0.45);font-size:11px;margin-bottom:8px;}
+.profile-value{color:#eee2c5;font-size:14px;line-height:1.7;word-break:break-word;}
+.profile-wide{grid-column:1/-1;}
+.profile-honors{color:#eee2c5;font-size:13px;line-height:2;white-space:pre-line;}
+.profile-social{display:flex;gap:10px;flex-wrap:wrap;}
+.profile-social a{color:#f4d98e;border:1px solid rgba(244,200,90,0.3);padding:8px 13px;border-radius:20px;font-size:12px;}
+.profile-social a:hover{background:rgba(244,200,90,0.15);}
+.profile-social span{color:rgba(255,255,255,0.4);font-size:12px;}
+
+.footer{
+    margin-top:90px;padding:45px 5% 25px;
+    background:linear-gradient(135deg,rgba(10,9,7,0.88),rgba(15,12,8,0.76));
+    border-top:1px solid rgba(255,255,255,0.18);text-align:center;
+    backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);
+}
+.footer h2{color:#f4d98e;letter-spacing:5px;font-size:25px;text-shadow:0 0 15px rgba(201,154,58,0.35);}
+.footer p{color:#b0a58e;margin-top:13px;font-size:13px;line-height:1.8;}
+.footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:15px;margin:28px auto;}
+.footer-links a{
+    color:#e8d5a5;padding:11px 22px;border:1px solid rgba(255,255,255,0.22);
+    border-radius:25px;background:rgba(255,255,255,0.07);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:0.3s;
+}
+.footer-links a:hover{color:#241a08;background:linear-gradient(135deg,#fff1bf,#d5a744);box-shadow:0 0 18px rgba(244,200,90,0.3);}
+.copyright{border-top:1px solid rgba(255,255,255,0.12);padding-top:20px;margin-top:25px;color:#827966;font-size:12px;}
+
+@media(max-width:1150px){
+    .nav-layout{grid-template-columns:125px 1fr 0;}
+    .nav-right{display:none;}
+    .nav-a{gap:2px;}
+    .nav-a a{padding:11px 10px;font-size:12px;}
+}
+@media(max-width:900px){
+    .player-layout{grid-template-columns:185px minmax(0,1fr);gap:15px;}
+    .player-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+    .player-photo-area{height:180px;}
+}
+@media(max-width:760px){
+    .daohang{height:75px;padding:0 5%;}
+    .nav-layout{width:100%;display:flex;justify-content:space-between;}
+    .logo{padding:5px 10px;}
+    .logo-main{font-size:29px;}
+    .logo-sub{font-size:7px;}
+    .menu-button{display:flex;}
+    .nav-center{display:block;}
+    .nav-a{
+        display:none;position:absolute;top:68px;right:5%;width:260px;
+        flex-direction:column;align-items:stretch;border-radius:20px;
+        background:rgba(15,13,9,0.96);border:1px solid rgba(255,255,255,0.22);padding:10px;
+    }
+    .nav-a a{text-align:center;font-size:14px;padding:13px;}
+    .menu-check:checked ~ .nav-center .nav-a{display:flex;}
+    .wrap{padding-top:30px;width:94%;}
+    .active-hero .sec-title{font-size:28px;letter-spacing:6px;}
+    .sec-subtitle{font-size:10px;}
+    .player-toolbar{padding:15px;}
+    .player-search{width:100%;flex-basis:100%;}
+    .player-filter{flex:1;min-width:0;}
+
+    /* 手机端保持左侧俱乐部、右侧选手 */
+    .player-layout{grid-template-columns:112px minmax(0,1fr);gap:10px;}
+    .team-section{top:85px;padding:12px 7px;max-height:calc(100vh - 100px);border-radius:16px;}
+    .section-small-title{font-size:9px;letter-spacing:1px;margin-left:2px;}
+    .player-team-list{flex-direction:column;flex-wrap:nowrap;overflow:visible;gap:7px;}
+    .player-team-button{width:100%;padding:7px 5px;gap:5px;font-size:10px;border-radius:9px;}
+    .player-team-logo,.player-team-fallback{width:25px;height:25px;border-radius:6px;font-size:8px;}
+    .player-team-button span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    .current-team-heading{align-items:flex-start;flex-direction:column;gap:5px;margin:3px 0 13px;}
+    .current-team-heading h2{font-size:15px;letter-spacing:1px;line-height:1.5;}
+    .current-team-heading span{font-size:10px;}
+    .player-grid{grid-template-columns:1fr;gap:10px;}
+    .player-photo-area{height:135px;}
+    .player-card-info{padding:10px;}
+    .player-card-name{font-size:15px;}
+    .player-card-id{font-size:9px;}
+    .player-card-bottom{align-items:flex-start;flex-direction:column;margin-top:9px;gap:6px;}
+    .player-role-tag{font-size:9px;padding:4px 7px;}
+    .player-modal{padding:10px;}
+    .player-modal-panel{padding:20px 15px;max-height:92vh;}
+    .modal-top{gap:15px;}
+    .modal-photo-wrap{width:115px;height:140px;}
+    .modal-player-name{font-size:23px;}
+    .profile-grid{grid-template-columns:1fr;}
+    .profile-wide{grid-column:auto;}
+    .footer{margin-top:65px;padding:35px 5% 22px;}
+    .footer h2{font-size:20px;letter-spacing:3px;}
+    .footer-links{gap:10px;}
+    .footer-links a{padding:9px 15px;font-size:12px;}
+}
+@media(max-width:420px){
+    .player-layout{grid-template-columns:100px minmax(0,1fr);gap:8px;}
+    .player-grid{gap:8px;}
+    .player-photo-area{height:120px;}
+    .player-card-name{font-size:14px;}
+    .player-card-info{padding:8px;}
+    .player-role-tag{font-size:8px;}
+    .modal-photo-wrap{width:95px;height:120px;}
+    .modal-player-name{font-size:20px;}
+}
 </style>
 </head>
+
 <body>
 
-  <div class="daohang">
-    <div class="box">
-      <div class="logo"><img src="tupian/pel.jpg" width="125" height="140" border="2" alt="PEL logo"></div>
-      <div class="nav-a">
-        <a href="index.html">首页</a>
-        <a href="intro.html">赛事介绍</a>
-		<a href="players.html">在役选手</a>
-        <a href="knowledge.html">赛事知识</a>
-        <a href="photos.html">比赛照片</a>
-      </div>
-    </div>
-  </div>
+<div class="daohang" id="navbar">
+    <div class="nav-layout">
+        <div class="logo">
+            <div class="logo-main">PEL</div>
+            <div class="logo-sub">PEACE ELITE LEAGUE</div>
+        </div>
 
-  <div class="wrap">
-    <h2 class="sec-title">选手档案与社媒账号</h2>
-    <div class="club-panel">
-      <div class="club-list" id="clubList"></div>
-      <div class="club-detail" id="clubDetail"></div>
+        <input type="checkbox" id="menu-check" class="menu-check">
+        <label for="menu-check" class="menu-button">
+            <span></span><span></span><span></span>
+        </label>
+
+        <div class="nav-center">
+            <nav class="nav-a">
+                <a href="home.html">首页</a>
+                <a href="intro.html">赛事介绍</a>
+                <a href="players.html" class="active">在役选手</a>
+                <a href="knowledge.html">赛事知识</a>
+                <a href="photos.html">比赛照片</a>
+                <a href="team.html">主队关系</a>
+                <a href="transfer.html">转会挂牌</a>
+            </nav>
+        </div>
+
+        <div class="nav-right"><span>LOVE AND PEACE</span></div>
     </div>
-  </div>
+</div>
+
+<main class="wrap">
+
+    <section class="active-hero">
+        <h1 class="sec-title">PEL 选手档案</h1>
+        <div class="gold-line"></div>
+        <p class="sec-subtitle">PEL PLAYER DATABASE / PROFESSIONAL PLAYER PROFILES</p>
+        <p class="hero-note">记录每一位职业选手，致敬每一份电竞热爱。名单保留不代表当前注册状态。</p>
+    </section>
+
+    <section class="player-stats">
+        <div class="stat-box">
+            <span class="stat-number" id="teamCount">22</span>
+            <span class="stat-label">CLUBS / 战队数量</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-number" id="playerCount">0</span>
+            <span class="stat-label">PLAYERS / 选手数量</span>
+        </div>
+    </section>
+
+    <section class="glass player-toolbar">
+        <input type="text" class="player-search" id="playerSearch" placeholder="搜索选手中文名、游戏ID或战队...">
+        <select class="player-filter" id="roleFilter">
+            <option value="全部位置">全部位置</option>
+            <option value="突击位">突击位</option>
+            <option value="指挥位">指挥位</option>
+            <option value="自由位">自由位</option>
+            <option value="架枪位">架枪位</option>
+        </select>
+        <select class="player-filter" id="statusFilter">
+            <option value="全部状态">全部状态</option>
+            <option value="挂牌">挂牌</option>
+            <option value="待核实">待核实</option>
+        </select>
+    </section>
+
+    <!-- 左侧俱乐部目录 + 右侧选手展示 -->
+    <div class="player-layout">
+
+        <aside class="glass team-section">
+            <div class="section-small-title">CLUB DIRECTORY / 战队目录</div>
+            <div class="player-team-list" id="clubList"></div>
+        </aside>
+
+        <div class="player-content">
+            <div class="current-team-heading">
+                <h2 id="currentTeamName">俱乐部选手</h2>
+                <span id="currentTeamCount">共 0 位选手</span>
+            </div>
+
+            <section class="player-grid" id="playersGrid"></section>
+
+            <div class="player-empty glass" id="playersEmpty">
+                暂无符合条件的选手，请更换搜索内容或筛选条件。
+            </div>
+        </div>
+
+    </div>
+
+</main>
+
+<div class="player-modal" id="playerModal">
+    <div class="player-modal-mask" id="modalMask"></div>
+
+    <div class="player-modal-panel">
+        <button class="player-modal-close" id="modalClose" type="button">×</button>
+
+        <div class="modal-top">
+            <div class="modal-photo-wrap">
+                <img src="" alt="选手照片" class="modal-photo" id="modalPhoto">
+            </div>
+
+            <div class="modal-heading">
+                <div class="modal-team" id="modalTeam">PEL PLAYER PROFILE</div>
+                <h2 class="modal-player-name" id="modalPlayerName">选手姓名</h2>
+                <div class="modal-player-id" id="modalPlayerId">游戏ID</div>
+                <span class="modal-role" id="modalRole">场上位置</span>
+            </div>
+        </div>
+
+        <div class="profile-title">PLAYER INFORMATION / 选手资料</div>
+
+        <div class="profile-grid">
+            <div class="profile-item">
+                <div class="profile-label">真实姓名 / REAL NAME</div>
+                <div class="profile-value" id="profileRealName">暂无公开资料</div>
+            </div>
+            <div class="profile-item">
+                <div class="profile-label">出生日期 / BIRTHDAY</div>
+                <div class="profile-value" id="profileBirthday">暂无公开资料</div>
+            </div>
+            <div class="profile-item">
+                <div class="profile-label">籍贯 / HOMETOWN</div>
+                <div class="profile-value" id="profileHometown">暂无公开资料</div>
+            </div>
+            <div class="profile-item">
+                <div class="profile-label">场上位置 / POSITION</div>
+                <div class="profile-value" id="profileRole">暂无公开资料</div>
+            </div>
+            <div class="profile-item">
+                <div class="profile-label">MBTI</div>
+                <div class="profile-value" id="profileMbti">暂无公开资料</div>
+            </div>
+            <div class="profile-item">
+                <div class="profile-label">当前状态 / CURRENT STATUS</div>
+                <div class="profile-value" id="profileStatus">待核实</div>
+            </div>
+            <div class="profile-item profile-wide">
+                <div class="profile-label">职业生涯 / CAREER</div>
+                <div class="profile-value" id="profileCareer">暂无公开资料</div>
+            </div>
+            <div class="profile-item profile-wide">
+                <div class="profile-label">在役时间 / ACTIVE PERIOD</div>
+                <div class="profile-value" id="profileTime">暂无公开资料</div>
+            </div>
+            <div class="profile-item profile-wide">
+                <div class="profile-label">职业荣誉 / HONORS</div>
+                <div class="profile-honors" id="profileHonors">暂无公开资料</div>
+            </div>
+            <div class="profile-item profile-wide">
+                <div class="profile-label">个人主页 / SOCIAL MEDIA</div>
+                <div class="profile-social" id="profileSocial">
+                    <span>暂无已核实的个人主页</span>
+                </div>
+            </div>
+            <div class="profile-item profile-wide">
+                <div class="profile-label">资料备注与来源 / SOURCE NOTES</div>
+                <div class="profile-value" id="profileSource">暂无已核实的资料来源</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <h2>PEL LOVE AND PEACE</h2>
+    <p>记录每一份热爱，记录每一个冠军瞬间。</p>
+
+    <div class="footer-links">
+        <a href="https://www.baidu.com/s?wd=PEL和平精英职业联赛" target="_blank" rel="noopener noreferrer">PEL赛事资讯</a>
+        <a href="https://weibo.com/" target="_blank" rel="noopener noreferrer">微博</a>
+        <a href="https://gp.qq.com/" target="_blank" rel="noopener noreferrer">和平精英官网</a>
+        <a href="https://www.bilibili.com/" target="_blank" rel="noopener noreferrer">赛事视频</a>
+    </div>
+
+    <div class="copyright">
+        <p>本网站为个人交流学习记录网站，非PEL官方站点。</p>
+        <p>图片版权归原作者及相关赛事主办方所有。</p>
+        <p>© 2026 PEL记录 · Love and Peace</p>
+    </div>
+</footer>
 
 <script>
+
+/* ================= 战队及选手资料 ================= */
+
 var teams = {
- "4am": {
-  "players": [
-   {
-    "name": "小锁",
-    "id": "4AM·littleS",
-    "home": "内蒙古呼和浩特市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=4AM%C2%B7littleS%20%E5%B0%8F%E9%94%81%20PEL",
-    "douyin": "https://www.douyin.com/search/4AM%C2%B7littleS%20%E5%B0%8F%E9%94%81%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=4AM%C2%B7littleS%20%E5%B0%8F%E9%94%81%20PEL"
-   },
-   {
-    "name": "神森森",
-    "id": "4AM·SSS",
-    "home": "湖南省邵阳市",
-    "role": "指挥位",
-    "weibo": "https://s.weibo.com/weibo?q=4AM%C2%B7SSS%20%E7%A5%9E%E6%A3%AE%E6%A3%AE%20PEL",
-    "douyin": "https://www.douyin.com/search/4AM%C2%B7SSS%20%E7%A5%9E%E6%A3%AE%E6%A3%AE%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=4AM%C2%B7SSS%20%E7%A5%9E%E6%A3%AE%E6%A3%AE%20PEL"
-   },
-   {
-    "name": "任",
-    "id": "4AM·Ren",
-    "home": "湖北省武汉市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=4AM%C2%B7Ren%20%E4%BB%BB%20PEL",
-    "douyin": "https://www.douyin.com/search/4AM%C2%B7Ren%20%E4%BB%BB%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=4AM%C2%B7Ren%20%E4%BB%BB%20PEL"
-   },
-   {
-    "name": "野桃",
-    "id": "4AM·xxTao",
-    "home": "广西南宁市",
-    "role": "自由位",
-    "weibo": "https://s.weibo.com/weibo?q=4AM%C2%B7xxTao%20%E9%87%8E%E6%A1%83%20PEL",
-    "douyin": "https://www.douyin.com/search/4AM%C2%B7xxTao%20%E9%87%8E%E6%A1%83%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=4AM%C2%B7xxTao%20%E9%87%8E%E6%A1%83%20PEL"
-   },
-   {
-    "name": "mingskr",
-    "id": "4AM·mingskr",
-    "home": "北京市",
-    "role": "架枪位",
-    "weibo": "https://s.weibo.com/weibo?q=4AM%C2%B7mingskr%20mingskr%20PEL",
-    "douyin": "https://www.douyin.com/search/4AM%C2%B7mingskr%20mingskr%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=4AM%C2%B7mingskr%20mingskr%20PEL"
-   }
-  ],
-  "full": "深圳4am战队",
-  "intro": "深圳4am战队，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。"
- },
- "act": {
-  "players": [
-   {
-    "name": "殇璃",
-    "id": "ACT·Sad",
-    "home": "中国香港",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=ACT%C2%B7Sad%20%E6%AE%87%E7%92%83%20PEL",
-    "douyin": "https://www.douyin.com/search/ACT%C2%B7Sad%20%E6%AE%87%E7%92%83%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=ACT%C2%B7Sad%20%E6%AE%87%E7%92%83%20PEL"
-   },
-   {
-    "name": "星尘",
-    "id": "ACT·Xingc",
-    "home": "浙江省丽水市",
-    "role": "指挥位",
-    "weibo": "https://s.weibo.com/weibo?q=ACT%C2%B7Xingc%20%E6%98%9F%E5%B0%98%20PEL",
-    "douyin": "https://www.douyin.com/search/ACT%C2%B7Xingc%20%E6%98%9F%E5%B0%98%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=ACT%C2%B7Xingc%20%E6%98%9F%E5%B0%98%20PEL"
-   },
-   {
-    "name": "心意",
-    "id": "ACT·XINYI",
-    "home": "四川省巴中市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=ACT%C2%B7XINYI%20%E5%BF%83%E6%84%8F%20PEL",
-    "douyin": "https://www.douyin.com/search/ACT%C2%B7XINYI%20%E5%BF%83%E6%84%8F%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=ACT%C2%B7XINYI%20%E5%BF%83%E6%84%8F%20PEL"
-   },
-   {
-    "name": "DGZ",
-    "id": "ACT·DGZ",
-    "home": "辽宁省大连市",
-    "role": "架枪位",
-    "weibo": "https://s.weibo.com/weibo?q=ACT%C2%B7DGZ%20DGZ%20PEL",
-    "douyin": "https://www.douyin.com/search/ACT%C2%B7DGZ%20DGZ%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=ACT%C2%B7DGZ%20DGZ%20PEL"
-   },
-   {
-    "name": "叶柒",
-    "id": "ACT·leaf",
-    "home": "黑龙江省齐齐哈尔市",
-    "role": "架枪位",
-    "weibo": "https://s.weibo.com/weibo?q=ACT%C2%B7leaf%20%E5%8F%B6%E6%9F%92%20PEL",
-    "douyin": "https://www.douyin.com/search/ACT%C2%B7leaf%20%E5%8F%B6%E6%9F%92%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=ACT%C2%B7leaf%20%E5%8F%B6%E6%9F%92%20PEL"
-   }
-  ],
-  "full": "广东act电竞俱乐部",
-  "intro": "广东act电竞俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。"
- },
- "ag": {
-  "players": [
-   {
-    "name": "子枫",
-    "id": "AG·Maple",
-    "home": "四川省绵竹市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=AG%C2%B7Maple%20%E5%AD%90%E6%9E%AB%20PEL",
-    "douyin": "https://www.douyin.com/search/AG%C2%B7Maple%20%E5%AD%90%E6%9E%AB%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=AG%C2%B7Maple%20%E5%AD%90%E6%9E%AB%20PEL"
-   },
-   {
-    "name": "WuGod",
-    "id": "AG·WuGod",
-    "home": "四川省德阳市",
-    "role": "架枪位",
-    "weibo": "https://s.weibo.com/weibo?q=AG%C2%B7WuGod%20WuGod%20PEL",
-    "douyin": "https://www.douyin.com/search/AG%C2%B7WuGod%20WuGod%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=AG%C2%B7WuGod%20WuGod%20PEL"
-   },
-   {
-    "name": "仙崽",
-    "id": "AG·XZZ",
-    "home": "山西省临汾市",
-    "role": "架枪位",
-    "weibo": "https://s.weibo.com/weibo?q=AG%C2%B7XZZ%20%E4%BB%99%E5%B4%BD%20PEL",
-    "douyin": "https://www.douyin.com/search/AG%C2%B7XZZ%20%E4%BB%99%E5%B4%BD%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=AG%C2%B7XZZ%20%E4%BB%99%E5%B4%BD%20PEL"
-   },
-   {
-    "name": "晚吟",
-    "id": "AG·wy",
-    "home": "吉林省长春市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=AG%C2%B7wy%20%E6%99%9A%E5%90%9F%20PEL",
-    "douyin": "https://www.douyin.com/search/AG%C2%B7wy%20%E6%99%9A%E5%90%9F%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=AG%C2%B7wy%20%E6%99%9A%E5%90%9F%20PEL"
-   },
-   {
-    "name": "司马光",
-    "id": "AG·AGuang",
-    "home": "河北省廊坊市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=AG%C2%B7AGuang%20%E5%8F%B8%E9%A9%AC%E5%85%89%20PEL",
-    "douyin": "https://www.douyin.com/search/AG%C2%B7AGuang%20%E5%8F%B8%E9%A9%AC%E5%85%89%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=AG%C2%B7AGuang%20%E5%8F%B8%E9%A9%AC%E5%85%89%20PEL"
-   },
-   {
-    "name": "空袭",
-    "id": "AG·kxi",
-    "home": "贵州省六盘水市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=AG%C2%B7kxi%20%E7%A9%BA%E8%A2%AD%20PEL",
-    "douyin": "https://www.douyin.com/search/AG%C2%B7kxi%20%E7%A9%BA%E8%A2%AD%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=AG%C2%B7kxi%20%E7%A9%BA%E8%A2%AD%20PEL"
-   },
-   {
-    "name": "三七",
-    "id": "AG·sq",
-    "home": "广西贺州市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=AG%C2%B7sq%20%E4%B8%89%E4%B8%83%20PEL",
-    "douyin": "https://www.douyin.com/search/AG%C2%B7sq%20%E4%B8%89%E4%B8%83%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=AG%C2%B7sq%20%E4%B8%89%E4%B8%83%20PEL"
-   },
-   {
-    "name": "领域",
-    "id": "AG·Lyu",
-    "home": "广东省信宜市",
-    "role": "指挥位",
-    "weibo": "https://s.weibo.com/weibo?q=AG%C2%B7Lyu%20%E9%A2%86%E5%9F%9F%20PEL",
-    "douyin": "https://www.douyin.com/search/AG%C2%B7Lyu%20%E9%A2%86%E5%9F%9F%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=AG%C2%B7Lyu%20%E9%A2%86%E5%9F%9F%20PEL"
-   },
-   {
-    "name": "花花",
-    "id": "AG·FlowerH",
-    "home": "重庆市",
-    "role": "自由位",
-    "weibo": "https://s.weibo.com/weibo?q=AG%C2%B7FlowerH%20%E8%8A%B1%E8%8A%B1%20PEL",
-    "douyin": "https://www.douyin.com/search/AG%C2%B7FlowerH%20%E8%8A%B1%E8%8A%B1%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=AG%C2%B7FlowerH%20%E8%8A%B1%E8%8A%B1%20PEL"
-   }
-  ],
-  "full": "成都ag和平精英",
-  "intro": "成都ag和平精英，PEL 和平精英职业联赛参赛俱乐部，现有 9 名在册选手，阵容与位置以官方公示为准。"
- },
- "crab": {
-  "players": [
-   {
-    "name": "princess",
-    "id": "Crab·princess",
-    "home": "辽宁省辽阳市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=Crab%C2%B7princess%20princess%20PEL",
-    "douyin": "https://www.douyin.com/search/Crab%C2%B7princess%20princess%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=Crab%C2%B7princess%20princess%20PEL"
-   },
-   {
-    "name": "676",
-    "id": "Crab·676",
-    "home": "江西省九江市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=Crab%C2%B7676%20676%20PEL",
-    "douyin": "https://www.douyin.com/search/Crab%C2%B7676%20676%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=Crab%C2%B7676%20676%20PEL"
-   },
-   {
-    "name": "北斋",
-    "id": "Crab·BBZ",
-    "home": "湖南省邵阳市",
-    "role": "自由位",
-    "weibo": "https://s.weibo.com/weibo?q=Crab%C2%B7BBZ%20%E5%8C%97%E6%96%8B%20PEL",
-    "douyin": "https://www.douyin.com/search/Crab%C2%B7BBZ%20%E5%8C%97%E6%96%8B%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=Crab%C2%B7BBZ%20%E5%8C%97%E6%96%8B%20PEL"
-   },
-   {
-    "name": "98k",
-    "id": "Crab·Kchuan",
-    "home": "河南省永城市",
-    "role": "指挥位",
-    "weibo": "https://s.weibo.com/weibo?q=Crab%C2%B7Kchuan%2098k%20PEL",
-    "douyin": "https://www.douyin.com/search/Crab%C2%B7Kchuan%2098k%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=Crab%C2%B7Kchuan%2098k%20PEL"
-   },
-   {
-    "name": "神辞",
-    "id": "Crab·SC",
-    "home": "河南省信阳市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=Crab%C2%B7SC%20%E7%A5%9E%E8%BE%9E%20PEL",
-    "douyin": "https://www.douyin.com/search/Crab%C2%B7SC%20%E7%A5%9E%E8%BE%9E%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=Crab%C2%B7SC%20%E7%A5%9E%E8%BE%9E%20PEL"
-   }
-  ],
-  "full": "crab电子竞技俱乐部",
-  "intro": "crab电子竞技俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。"
- },
- "etk": {
-  "players": [
-   {
-    "name": "李星云",
-    "id": "ETK·lixinyun",
-    "home": "四川省眉山市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=ETK%C2%B7lixinyun%20%E6%9D%8E%E6%98%9F%E4%BA%91%20PEL",
-    "douyin": "https://www.douyin.com/search/ETK%C2%B7lixinyun%20%E6%9D%8E%E6%98%9F%E4%BA%91%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=ETK%C2%B7lixinyun%20%E6%9D%8E%E6%98%9F%E4%BA%91%20PEL"
-   },
-   {
-    "name": "与扬",
-    "id": "ETK·Yang1",
-    "home": "山东省日照市",
-    "role": "自由位",
-    "weibo": "https://s.weibo.com/weibo?q=ETK%C2%B7Yang1%20%E4%B8%8E%E6%89%AC%20PEL",
-    "douyin": "https://www.douyin.com/search/ETK%C2%B7Yang1%20%E4%B8%8E%E6%89%AC%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=ETK%C2%B7Yang1%20%E4%B8%8E%E6%89%AC%20PEL"
-   },
-   {
-    "name": "小C",
-    "id": "ETK·C",
-    "home": "湖南省邵阳市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=ETK%C2%B7C%20%E5%B0%8FC%20PEL",
-    "douyin": "https://www.douyin.com/search/ETK%C2%B7C%20%E5%B0%8FC%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=ETK%C2%B7C%20%E5%B0%8FC%20PEL"
-   },
-   {
-    "name": "Justin",
-    "id": "ETK·Justin",
-    "home": "湖北省松滋市",
-    "role": "架枪位",
-    "weibo": "https://s.weibo.com/weibo?q=ETK%C2%B7Justin%20Justin%20PEL",
-    "douyin": "https://www.douyin.com/search/ETK%C2%B7Justin%20Justin%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=ETK%C2%B7Justin%20Justin%20PEL"
-   },
-   {
-    "name": "心欣",
-    "id": "ETK·FeiYaF",
-    "home": "安徽省亳州市",
-    "role": "指挥位",
-    "weibo": "https://s.weibo.com/weibo?q=ETK%C2%B7FeiYaF%20%E5%BF%83%E6%AC%A3%20PEL",
-    "douyin": "https://www.douyin.com/search/ETK%C2%B7FeiYaF%20%E5%BF%83%E6%AC%A3%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=ETK%C2%B7FeiYaF%20%E5%BF%83%E6%AC%A3%20PEL"
-   }
-  ],
-  "full": "etk电竞俱乐部",
-  "intro": "etk电竞俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。"
- },
- "hhg": {
-  "players": [
-   {
-    "name": "诚c",
-    "id": "HHG·cc",
-    "home": "浙江省嘉兴市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=HHG%C2%B7cc%20%E8%AF%9Ac%20PEL",
-    "douyin": "https://www.douyin.com/search/HHG%C2%B7cc%20%E8%AF%9Ac%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=HHG%C2%B7cc%20%E8%AF%9Ac%20PEL"
-   },
-   {
-    "name": "狼影",
-    "id": "HHG·shadow",
-    "home": "陕西省安康市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=HHG%C2%B7shadow%20%E7%8B%BC%E5%BD%B1%20PEL",
-    "douyin": "https://www.douyin.com/search/HHG%C2%B7shadow%20%E7%8B%BC%E5%BD%B1%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=HHG%C2%B7shadow%20%E7%8B%BC%E5%BD%B1%20PEL"
-   },
-   {
-    "name": "格子",
-    "id": "HHG·Gz",
-    "home": "山东省聊城市",
-    "role": "自由位",
-    "weibo": "https://s.weibo.com/weibo?q=HHG%C2%B7Gz%20%E6%A0%BC%E5%AD%90%20PEL",
-    "douyin": "https://www.douyin.com/search/HHG%C2%B7Gz%20%E6%A0%BC%E5%AD%90%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=HHG%C2%B7Gz%20%E6%A0%BC%E5%AD%90%20PEL"
-   },
-   {
-    "name": "微笑",
-    "id": "HHG·Smile",
-    "home": "湖北省咸宁市",
-    "role": "指挥位",
-    "weibo": "https://s.weibo.com/weibo?q=HHG%C2%B7Smile%20%E5%BE%AE%E7%AC%91%20PEL",
-    "douyin": "https://www.douyin.com/search/HHG%C2%B7Smile%20%E5%BE%AE%E7%AC%91%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=HHG%C2%B7Smile%20%E5%BE%AE%E7%AC%91%20PEL"
-   },
-   {
-    "name": "小雾",
-    "id": "HHG·XW",
-    "home": "河北省张家口市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=HHG%C2%B7XW%20%E5%B0%8F%E9%9B%BE%20PEL",
-    "douyin": "https://www.douyin.com/search/HHG%C2%B7XW%20%E5%B0%8F%E9%9B%BE%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=HHG%C2%B7XW%20%E5%B0%8F%E9%9B%BE%20PEL"
-   }
-  ],
-  "full": "青岛好汉电子竞技俱乐部",
-  "intro": "青岛好汉电子竞技俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。"
- },
- "jdg": {
-  "players": [
-   {
-    "name": "导师",
-    "id": "JDG·Daoshi",
-    "home": "山东省潍坊市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=JDG%C2%B7Daoshi%20%E5%AF%BC%E5%B8%88%20PEL",
-    "douyin": "https://www.douyin.com/search/JDG%C2%B7Daoshi%20%E5%AF%BC%E5%B8%88%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=JDG%C2%B7Daoshi%20%E5%AF%BC%E5%B8%88%20PEL"
-   },
-   {
-    "name": "Paraboy",
-    "id": "JDG·Paraboy",
-    "home": "辽宁省鞍山市",
-    "role": "架枪位",
-    "weibo": "https://s.weibo.com/weibo?q=JDG%C2%B7Paraboy%20Paraboy%20PEL",
-    "douyin": "https://www.douyin.com/search/JDG%C2%B7Paraboy%20Paraboy%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=JDG%C2%B7Paraboy%20Paraboy%20PEL"
-   },
-   {
-    "name": "梦杨",
-    "id": "JDG·DreamY",
-    "home": "湖南省岳阳市",
-    "role": "自由位",
-    "weibo": "https://s.weibo.com/weibo?q=JDG%C2%B7DreamY%20%E6%A2%A6%E6%9D%A8%20PEL",
-    "douyin": "https://www.douyin.com/search/JDG%C2%B7DreamY%20%E6%A2%A6%E6%9D%A8%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=JDG%C2%B7DreamY%20%E6%A2%A6%E6%9D%A8%20PEL"
-   },
-   {
-    "name": "江肖忍",
-    "id": "JDG·Jiang",
-    "home": "黑龙江省鸡西市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=JDG%C2%B7Jiang%20%E6%B1%9F%E8%82%96%E5%BF%8D%20PEL",
-    "douyin": "https://www.douyin.com/search/JDG%C2%B7Jiang%20%E6%B1%9F%E8%82%96%E5%BF%8D%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=JDG%C2%B7Jiang%20%E6%B1%9F%E8%82%96%E5%BF%8D%20PEL"
-   },
-   {
-    "name": "龙崽",
-    "id": "JDG·Loongz",
-    "home": "广东省阳春市",
-    "role": "指挥位",
-    "weibo": "https://s.weibo.com/weibo?q=JDG%C2%B7Loongz%20%E9%BE%99%E5%B4%BD%20PEL",
-    "douyin": "https://www.douyin.com/search/JDG%C2%B7Loongz%20%E9%BE%99%E5%B4%BD%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=JDG%C2%B7Loongz%20%E9%BE%99%E5%B4%BD%20PEL"
-   }
-  ],
-  "full": "北京jdg和平精英分部",
-  "intro": "北京jdg和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。"
- },
- "kone": {
-  "players": [
-   {
-    "name": "passion",
-    "id": "KONE·passion",
-    "home": "山东省济南市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=KONE%C2%B7passion%20passion%20PEL",
-    "douyin": "https://www.douyin.com/search/KONE%C2%B7passion%20passion%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=KONE%C2%B7passion%20passion%20PEL"
-   },
-   {
-    "name": "luck",
-    "id": "KONE·luck",
-    "home": "辽宁省大连市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=KONE%C2%B7luck%20luck%20PEL",
-    "douyin": "https://www.douyin.com/search/KONE%C2%B7luck%20luck%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=KONE%C2%B7luck%20luck%20PEL"
-   },
-   {
-    "name": "哲z",
-    "id": "KONE·zhez",
-    "home": "湖北省襄阳市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=KONE%C2%B7zhez%20%E5%93%B2z%20PEL",
-    "douyin": "https://www.douyin.com/search/KONE%C2%B7zhez%20%E5%93%B2z%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=KONE%C2%B7zhez%20%E5%93%B2z%20PEL"
-   },
-   {
-    "name": "苏楠",
-    "id": "KONE·SuNan",
-    "home": "河北省石家庄市",
-    "role": "指挥位",
-    "weibo": "https://s.weibo.com/weibo?q=KONE%C2%B7SuNan%20%E8%8B%8F%E6%A5%A0%20PEL",
-    "douyin": "https://www.douyin.com/search/KONE%C2%B7SuNan%20%E8%8B%8F%E6%A5%A0%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=KONE%C2%B7SuNan%20%E8%8B%8F%E6%A5%A0%20PEL"
-   },
-   {
-    "name": "小志Xz1",
-    "id": "KONE·Xz1",
-    "home": "广东省肇庆市",
-    "role": "架枪位",
-    "weibo": "https://s.weibo.com/weibo?q=KONE%C2%B7Xz1%20%E5%B0%8F%E5%BF%97Xz1%20PEL",
-    "douyin": "https://www.douyin.com/search/KONE%C2%B7Xz1%20%E5%B0%8F%E5%BF%97Xz1%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=KONE%C2%B7Xz1%20%E5%B0%8F%E5%BF%97Xz1%20PEL"
-   },
-   {
-    "name": "Xin6",
-    "id": "KONE·Xin6",
-    "home": "福建省福州市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=KONE%C2%B7Xin6%20Xin6%20PEL",
-    "douyin": "https://www.douyin.com/search/KONE%C2%B7Xin6%20Xin6%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=KONE%C2%B7Xin6%20Xin6%20PEL"
-   },
-   {
-    "name": "欣阳",
-    "id": "KONE·Xyang",
-    "home": "重庆市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=KONE%C2%B7Xyang%20%E6%AC%A3%E9%98%B3%20PEL",
-    "douyin": "https://www.douyin.com/search/KONE%C2%B7Xyang%20%E6%AC%A3%E9%98%B3%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=KONE%C2%B7Xyang%20%E6%AC%A3%E9%98%B3%20PEL"
-   }
-  ],
-  "full": "无锡kone电子竞技俱乐部",
-  "intro": "无锡kone电子竞技俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 7 名在册选手，阵容与位置以官方公示为准。"
- },
- "ksg": {
-  "players": [
-   {
-    "name": "天宇",
-    "id": "KSG·TianYu",
-    "home": "山东省曲阜市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=KSG%C2%B7TianYu%20%E5%A4%A9%E5%AE%87%20PEL",
-    "douyin": "https://www.douyin.com/search/KSG%C2%B7TianYu%20%E5%A4%A9%E5%AE%87%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=KSG%C2%B7TianYu%20%E5%A4%A9%E5%AE%87%20PEL"
-   },
-   {
-    "name": "吒宝",
-    "id": "KSG·ZBoy",
-    "home": "山东省临沂市",
-    "role": "自由位",
-    "weibo": "https://s.weibo.com/weibo?q=KSG%C2%B7ZBoy%20%E5%90%92%E5%AE%9D%20PEL",
-    "douyin": "https://www.douyin.com/search/KSG%C2%B7ZBoy%20%E5%90%92%E5%AE%9D%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=KSG%C2%B7ZBoy%20%E5%90%92%E5%AE%9D%20PEL"
-   },
-   {
-    "name": "北鸢",
-    "id": "KSG·BeiYuan",
-    "home": "河南省驻马店市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=KSG%C2%B7BeiYuan%20%E5%8C%97%E9%B8%A2%20PEL",
-    "douyin": "https://www.douyin.com/search/KSG%C2%B7BeiYuan%20%E5%8C%97%E9%B8%A2%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=KSG%C2%B7BeiYuan%20%E5%8C%97%E9%B8%A2%20PEL"
-   },
-   {
-    "name": "踢馆",
-    "id": "KSG·TiGuan",
-    "home": "贵州省遵义市",
-    "role": "自由位",
-    "weibo": "https://s.weibo.com/weibo?q=KSG%C2%B7TiGuan%20%E8%B8%A2%E9%A6%86%20PEL",
-    "douyin": "https://www.douyin.com/search/KSG%C2%B7TiGuan%20%E8%B8%A2%E9%A6%86%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=KSG%C2%B7TiGuan%20%E8%B8%A2%E9%A6%86%20PEL"
-   },
-   {
-    "name": "枪神",
-    "id": "KSG·crackshot",
-    "home": "广东省湛江市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=KSG%C2%B7crackshot%20%E6%9E%AA%E7%A5%9E%20PEL",
-    "douyin": "https://www.douyin.com/search/KSG%C2%B7crackshot%20%E6%9E%AA%E7%A5%9E%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=KSG%C2%B7crackshot%20%E6%9E%AA%E7%A5%9E%20PEL"
-   },
-   {
-    "name": "沫竹",
-    "id": "KSG·Bamboo",
-    "home": "重庆市",
-    "role": "指挥位",
-    "weibo": "https://s.weibo.com/weibo?q=KSG%C2%B7Bamboo%20%E6%B2%AB%E7%AB%B9%20PEL",
-    "douyin": "https://www.douyin.com/search/KSG%C2%B7Bamboo%20%E6%B2%AB%E7%AB%B9%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=KSG%C2%B7Bamboo%20%E6%B2%AB%E7%AB%B9%20PEL"
-   }
-  ],
-  "full": "杭州ksg和平精英分部",
-  "intro": "杭州ksg和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 6 名在册选手，阵容与位置以官方公示为准。"
- },
- "lgd": {
-  "players": [
-   {
-    "name": "天",
-    "id": "LGD·Tian",
-    "home": "浙江省台州市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=LGD%C2%B7Tian%20%E5%A4%A9%20PEL",
-    "douyin": "https://www.douyin.com/search/LGD%C2%B7Tian%20%E5%A4%A9%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=LGD%C2%B7Tian%20%E5%A4%A9%20PEL"
-   },
-   {
-    "name": "仔仔",
-    "id": "LGD·zz",
-    "home": "四川省达州市",
-    "role": "指挥位",
-    "weibo": "https://s.weibo.com/weibo?q=LGD%C2%B7zz%20%E4%BB%94%E4%BB%94%20PEL",
-    "douyin": "https://www.douyin.com/search/LGD%C2%B7zz%20%E4%BB%94%E4%BB%94%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=LGD%C2%B7zz%20%E4%BB%94%E4%BB%94%20PEL"
-   },
-   {
-    "name": "龙碧霞",
-    "id": "LGD·RuruTia",
-    "home": "江苏省南通市",
-    "role": "自由位",
-    "weibo": "https://s.weibo.com/weibo?q=LGD%C2%B7RuruTia%20%E9%BE%99%E7%A2%A7%E9%9C%9E%20PEL",
-    "douyin": "https://www.douyin.com/search/LGD%C2%B7RuruTia%20%E9%BE%99%E7%A2%A7%E9%9C%9E%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=LGD%C2%B7RuruTia%20%E9%BE%99%E7%A2%A7%E9%9C%9E%20PEL"
-   },
-   {
-    "name": "花傲天",
-    "id": "LGD·Flora",
-    "home": "湖北省十堰市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=LGD%C2%B7Flora%20%E8%8A%B1%E5%82%B2%E5%A4%A9%20PEL",
-    "douyin": "https://www.douyin.com/search/LGD%C2%B7Flora%20%E8%8A%B1%E5%82%B2%E5%A4%A9%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=LGD%C2%B7Flora%20%E8%8A%B1%E5%82%B2%E5%A4%A9%20PEL"
-   },
-   {
-    "name": "为歌",
-    "id": "LGD·WeiGe",
-    "home": "河南省信阳市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=LGD%C2%B7WeiGe%20%E4%B8%BA%E6%AD%8C%20PEL",
-    "douyin": "https://www.douyin.com/search/LGD%C2%B7WeiGe%20%E4%B8%BA%E6%AD%8C%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=LGD%C2%B7WeiGe%20%E4%B8%BA%E6%AD%8C%20PEL"
-   },
-   {
-    "name": "猫猫",
-    "id": "LGD·MvM",
-    "home": "贵州黔东南",
-    "role": "指挥位",
-    "weibo": "https://s.weibo.com/weibo?q=LGD%C2%B7MvM%20%E7%8C%AB%E7%8C%AB%20PEL",
-    "douyin": "https://www.douyin.com/search/LGD%C2%B7MvM%20%E7%8C%AB%E7%8C%AB%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=LGD%C2%B7MvM%20%E7%8C%AB%E7%8C%AB%20PEL"
-   },
-   {
-    "name": "阿福",
-    "id": "LGD·Afu",
-    "home": "广西百色市",
-    "role": "架枪位",
-    "weibo": "https://s.weibo.com/weibo?q=LGD%C2%B7Afu%20%E9%98%BF%E7%A6%8F%20PEL",
-    "douyin": "https://www.douyin.com/search/LGD%C2%B7Afu%20%E9%98%BF%E7%A6%8F%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=LGD%C2%B7Afu%20%E9%98%BF%E7%A6%8F%20PEL"
-   },
-   {
-    "name": "凌杀",
-    "id": "LGD·LingS",
-    "home": "广东省茂名市",
-    "role": "自由位",
-    "weibo": "https://s.weibo.com/weibo?q=LGD%C2%B7LingS%20%E5%87%8C%E6%9D%80%20PEL",
-    "douyin": "https://www.douyin.com/search/LGD%C2%B7LingS%20%E5%87%8C%E6%9D%80%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=LGD%C2%B7LingS%20%E5%87%8C%E6%9D%80%20PEL"
-   }
-  ],
-  "full": "杭州lgd和平精英",
-  "intro": "杭州lgd和平精英，PEL 和平精英职业联赛参赛俱乐部，现有 8 名在册选手，阵容与位置以官方公示为准。"
- },
- "ltg": {
-  "players": [
-   {
-    "name": "凌儿",
-    "id": "LTG·Ling2",
-    "home": "山东省淄博市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=LTG%C2%B7Ling2%20%E5%87%8C%E5%84%BF%20PEL",
-    "douyin": "https://www.douyin.com/search/LTG%C2%B7Ling2%20%E5%87%8C%E5%84%BF%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=LTG%C2%B7Ling2%20%E5%87%8C%E5%84%BF%20PEL"
-   },
-   {
-    "name": "Remember",
-    "id": "LTG·Remember",
-    "home": "湖南省常德市",
-    "role": "自由位",
-    "weibo": "https://s.weibo.com/weibo?q=LTG%C2%B7Remember%20Remember%20PEL",
-    "douyin": "https://www.douyin.com/search/LTG%C2%B7Remember%20Remember%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=LTG%C2%B7Remember%20Remember%20PEL"
-   },
-   {
-    "name": "魏无羡",
-    "id": "LTG·Wwx",
-    "home": "湖北省黄冈市",
-    "role": "自由位",
-    "weibo": "https://s.weibo.com/weibo?q=LTG%C2%B7Wwx%20%E9%AD%8F%E6%97%A0%E7%BE%A1%20PEL",
-    "douyin": "https://www.douyin.com/search/LTG%C2%B7Wwx%20%E9%AD%8F%E6%97%A0%E7%BE%A1%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=LTG%C2%B7Wwx%20%E9%AD%8F%E6%97%A0%E7%BE%A1%20PEL"
-   },
-   {
-    "name": "安颜",
-    "id": "LTG·Anyan",
-    "home": "福建省泉州市",
-    "role": "自由位",
-    "weibo": "https://s.weibo.com/weibo?q=LTG%C2%B7Anyan%20%E5%AE%89%E9%A2%9C%20PEL",
-    "douyin": "https://www.douyin.com/search/LTG%C2%B7Anyan%20%E5%AE%89%E9%A2%9C%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=LTG%C2%B7Anyan%20%E5%AE%89%E9%A2%9C%20PEL"
-   },
-   {
-    "name": "磊仔",
-    "id": "LTG·Rock",
-    "home": "福建省福州市",
-    "role": "指挥位",
-    "weibo": "https://s.weibo.com/weibo?q=LTG%C2%B7Rock%20%E7%A3%8A%E4%BB%94%20PEL",
-    "douyin": "https://www.douyin.com/search/LTG%C2%B7Rock%20%E7%A3%8A%E4%BB%94%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=LTG%C2%B7Rock%20%E7%A3%8A%E4%BB%94%20PEL"
-   }
-  ],
-  "full": "南京ltg和平精英分部",
-  "intro": "南京ltg和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。"
- },
- "nv": {
-  "players": [
-   {
-    "name": "77H",
-    "id": "NV·77H",
-    "home": "四川省什邡市",
-    "role": "自由位",
-    "weibo": "https://s.weibo.com/weibo?q=NV%C2%B777H%2077H%20PEL",
-    "douyin": "https://www.douyin.com/search/NV%C2%B777H%2077H%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=NV%C2%B777H%2077H%20PEL"
-   },
-   {
-    "name": "盒酱",
-    "id": "NV·Sauce",
-    "home": "湖南省株洲市",
-    "role": "指挥位",
-    "weibo": "https://s.weibo.com/weibo?q=NV%C2%B7Sauce%20%E7%9B%92%E9%85%B1%20PEL",
-    "douyin": "https://www.douyin.com/search/NV%C2%B7Sauce%20%E7%9B%92%E9%85%B1%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=NV%C2%B7Sauce%20%E7%9B%92%E9%85%B1%20PEL"
-   },
-   {
-    "name": "Ruoxu",
-    "id": "NV·Ruoxu",
-    "home": "河北省石家庄市",
-    "role": "架枪位",
-    "weibo": "https://s.weibo.com/weibo?q=NV%C2%B7Ruoxu%20Ruoxu%20PEL",
-    "douyin": "https://www.douyin.com/search/NV%C2%B7Ruoxu%20Ruoxu%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=NV%C2%B7Ruoxu%20Ruoxu%20PEL"
-   },
-   {
-    "name": "Ydd",
-    "id": "NV·Ydd",
-    "home": "广西玉林市",
-    "role": "架枪位",
-    "weibo": "https://s.weibo.com/weibo?q=NV%C2%B7Ydd%20Ydd%20PEL",
-    "douyin": "https://www.douyin.com/search/NV%C2%B7Ydd%20Ydd%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=NV%C2%B7Ydd%20Ydd%20PEL"
-   },
-   {
-    "name": "夏",
-    "id": "NV·Summer",
-    "home": "广东省潮汕地区",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=NV%C2%B7Summer%20%E5%A4%8F%20PEL",
-    "douyin": "https://www.douyin.com/search/NV%C2%B7Summer%20%E5%A4%8F%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=NV%C2%B7Summer%20%E5%A4%8F%20PEL"
-   }
-  ],
-  "full": "福州NOVA和平精英",
-  "intro": "福州NOVA和平精英，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。"
- },
- "rsg": {
-  "players": [
-   {
-    "name": "染尘",
-    "id": "RSG·RanChen",
-    "home": "江苏省盐城市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=RSG%C2%B7RanChen%20%E6%9F%93%E5%B0%98%20PEL",
-    "douyin": "https://www.douyin.com/search/RSG%C2%B7RanChen%20%E6%9F%93%E5%B0%98%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=RSG%C2%B7RanChen%20%E6%9F%93%E5%B0%98%20PEL"
-   },
-   {
-    "name": "无痕",
-    "id": "RSG·Trace",
-    "home": "江苏省连云港市",
-    "role": "自由位",
-    "weibo": "https://s.weibo.com/weibo?q=RSG%C2%B7Trace%20%E6%97%A0%E7%97%95%20PEL",
-    "douyin": "https://www.douyin.com/search/RSG%C2%B7Trace%20%E6%97%A0%E7%97%95%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=RSG%C2%B7Trace%20%E6%97%A0%E7%97%95%20PEL"
-   },
-   {
-    "name": "闪电",
-    "id": "RSG·Lightning",
-    "home": "湖南省长沙市",
-    "role": "指挥位",
-    "weibo": "https://s.weibo.com/weibo?q=RSG%C2%B7Lightning%20%E9%97%AA%E7%94%B5%20PEL",
-    "douyin": "https://www.douyin.com/search/RSG%C2%B7Lightning%20%E9%97%AA%E7%94%B5%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=RSG%C2%B7Lightning%20%E9%97%AA%E7%94%B5%20PEL"
-   },
-   {
-    "name": "Order",
-    "id": "RSG·Order",
-    "home": "湖南省涟源市",
-    "role": "自由位",
-    "weibo": "https://s.weibo.com/weibo?q=RSG%C2%B7Order%20Order%20PEL",
-    "douyin": "https://www.douyin.com/search/RSG%C2%B7Order%20Order%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=RSG%C2%B7Order%20Order%20PEL"
-   },
-   {
-    "name": "瑞rr",
-    "id": "RSG·Rrrr",
-    "home": "湖南省衡阳市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=RSG%C2%B7Rrrr%20%E7%91%9Err%20PEL",
-    "douyin": "https://www.douyin.com/search/RSG%C2%B7Rrrr%20%E7%91%9Err%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=RSG%C2%B7Rrrr%20%E7%91%9Err%20PEL"
-   },
-   {
-    "name": "挽风",
-    "id": "RSG·WanF",
-    "home": "河南省平顶山市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=RSG%C2%B7WanF%20%E6%8C%BD%E9%A3%8E%20PEL",
-    "douyin": "https://www.douyin.com/search/RSG%C2%B7WanF%20%E6%8C%BD%E9%A3%8E%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=RSG%C2%B7WanF%20%E6%8C%BD%E9%A3%8E%20PEL"
-   }
-  ],
-  "full": "浙江rsg和平精英分部",
-  "intro": "浙江rsg和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 6 名在册选手，阵容与位置以官方公示为准。"
- },
- "rw": {
-  "players": [
-   {
-    "name": "梓熙",
-    "id": "RW·zx1",
-    "home": "四川省绵阳市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=RW%C2%B7zx1%20%E6%A2%93%E7%86%99%20PEL",
-    "douyin": "https://www.douyin.com/search/RW%C2%B7zx1%20%E6%A2%93%E7%86%99%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=RW%C2%B7zx1%20%E6%A2%93%E7%86%99%20PEL"
-   },
-   {
-    "name": "黑马",
-    "id": "RW·J1nx",
-    "home": "山东省济宁市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=RW%C2%B7J1nx%20%E9%BB%91%E9%A9%AC%20PEL",
-    "douyin": "https://www.douyin.com/search/RW%C2%B7J1nx%20%E9%BB%91%E9%A9%AC%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=RW%C2%B7J1nx%20%E9%BB%91%E9%A9%AC%20PEL"
-   },
-   {
-    "name": "混沌",
-    "id": "RW·HD",
-    "home": "黑龙江省大庆市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=RW%C2%B7HD%20%E6%B7%B7%E6%B2%8C%20PEL",
-    "douyin": "https://www.douyin.com/search/RW%C2%B7HD%20%E6%B7%B7%E6%B2%8C%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=RW%C2%B7HD%20%E6%B7%B7%E6%B2%8C%20PEL"
-   },
-   {
-    "name": "旧爱",
-    "id": "RW·Oldlove",
-    "home": "广东省广州市",
-    "role": "指挥位",
-    "weibo": "https://s.weibo.com/weibo?q=RW%C2%B7Oldlove%20%E6%97%A7%E7%88%B1%20PEL",
-    "douyin": "https://www.douyin.com/search/RW%C2%B7Oldlove%20%E6%97%A7%E7%88%B1%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=RW%C2%B7Oldlove%20%E6%97%A7%E7%88%B1%20PEL"
-   },
-   {
-    "name": "玖宝",
-    "id": "RW·Jiubao",
-    "home": "广东省江门市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=RW%C2%B7Jiubao%20%E7%8E%96%E5%AE%9D%20PEL",
-    "douyin": "https://www.douyin.com/search/RW%C2%B7Jiubao%20%E7%8E%96%E5%AE%9D%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=RW%C2%B7Jiubao%20%E7%8E%96%E5%AE%9D%20PEL"
-   }
-  ],
-  "full": "rw-和平精英",
-  "intro": "rw-和平精英，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。"
- },
- "ste": {
-  "players": [
-   {
-    "name": "芷田",
-    "id": "STE·zhitian",
-    "home": "浙江省台州市",
-    "role": "自由位",
-    "weibo": "https://s.weibo.com/weibo?q=STE%C2%B7zhitian%20%E8%8A%B7%E7%94%B0%20PEL",
-    "douyin": "https://www.douyin.com/search/STE%C2%B7zhitian%20%E8%8A%B7%E7%94%B0%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=STE%C2%B7zhitian%20%E8%8A%B7%E7%94%B0%20PEL"
-   },
-   {
-    "name": "枫栩",
-    "id": "STE·Fengxu",
-    "home": "中国香港",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=STE%C2%B7Fengxu%20%E6%9E%AB%E6%A0%A9%20PEL",
-    "douyin": "https://www.douyin.com/search/STE%C2%B7Fengxu%20%E6%9E%AB%E6%A0%A9%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=STE%C2%B7Fengxu%20%E6%9E%AB%E6%A0%A9%20PEL"
-   },
-   {
-    "name": "半兮",
-    "id": "STE·BANXI",
-    "home": "四川省成都市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=STE%C2%B7BANXI%20%E5%8D%8A%E5%85%AE%20PEL",
-    "douyin": "https://www.douyin.com/search/STE%C2%B7BANXI%20%E5%8D%8A%E5%85%AE%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=STE%C2%B7BANXI%20%E5%8D%8A%E5%85%AE%20PEL"
-   },
-   {
-    "name": "86",
-    "id": "STE·SBaliu",
-    "home": "江西省南昌市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=STE%C2%B7SBaliu%2086%20PEL",
-    "douyin": "https://www.douyin.com/search/STE%C2%B7SBaliu%2086%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=STE%C2%B7SBaliu%2086%20PEL"
-   },
-   {
-    "name": "自然灿",
-    "id": "STE·Acan",
-    "home": "湖南省衡阳市",
-    "role": "指挥位",
-    "weibo": "https://s.weibo.com/weibo?q=STE%C2%B7Acan%20%E8%87%AA%E7%84%B6%E7%81%BF%20PEL",
-    "douyin": "https://www.douyin.com/search/STE%C2%B7Acan%20%E8%87%AA%E7%84%B6%E7%81%BF%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=STE%C2%B7Acan%20%E8%87%AA%E7%84%B6%E7%81%BF%20PEL"
-   },
-   {
-    "name": "野猫",
-    "id": "STE·wildcat",
-    "home": "湖北省荆州市",
-    "role": "架枪位",
-    "weibo": "https://s.weibo.com/weibo?q=STE%C2%B7wildcat%20%E9%87%8E%E7%8C%AB%20PEL",
-    "douyin": "https://www.douyin.com/search/STE%C2%B7wildcat%20%E9%87%8E%E7%8C%AB%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=STE%C2%B7wildcat%20%E9%87%8E%E7%8C%AB%20PEL"
-   }
-  ],
-  "full": "深圳ste电子竞技俱乐部",
-  "intro": "深圳ste电子竞技俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 6 名在册选手，阵容与位置以官方公示为准。"
- },
- "tjb": {
-  "players": [
-   {
-    "name": "锦鲤",
-    "id": "TJB·Koi",
-    "home": "浙江省温州市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=TJB%C2%B7Koi%20%E9%94%A6%E9%B2%A4%20PEL",
-    "douyin": "https://www.douyin.com/search/TJB%C2%B7Koi%20%E9%94%A6%E9%B2%A4%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TJB%C2%B7Koi%20%E9%94%A6%E9%B2%A4%20PEL"
-   },
-   {
-    "name": "白小纯",
-    "id": "TJB·Long",
-    "home": "浙江省东阳市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=TJB%C2%B7Long%20%E7%99%BD%E5%B0%8F%E7%BA%AF%20PEL",
-    "douyin": "https://www.douyin.com/search/TJB%C2%B7Long%20%E7%99%BD%E5%B0%8F%E7%BA%AF%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TJB%C2%B7Long%20%E7%99%BD%E5%B0%8F%E7%BA%AF%20PEL"
-   },
-   {
-    "name": "星y",
-    "id": "TJB·xy",
-    "home": "江西省上饶市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=TJB%C2%B7xy%20%E6%98%9Fy%20PEL",
-    "douyin": "https://www.douyin.com/search/TJB%C2%B7xy%20%E6%98%9Fy%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TJB%C2%B7xy%20%E6%98%9Fy%20PEL"
-   },
-   {
-    "name": "OnlyS",
-    "id": "TJB·OnlyS",
-    "home": "江西省景德镇市",
-    "role": "指挥位",
-    "weibo": "https://s.weibo.com/weibo?q=TJB%C2%B7OnlyS%20OnlyS%20PEL",
-    "douyin": "https://www.douyin.com/search/TJB%C2%B7OnlyS%20OnlyS%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TJB%C2%B7OnlyS%20OnlyS%20PEL"
-   },
-   {
-    "name": "利威尔",
-    "id": "TJB·LWE",
-    "home": "广西玉林市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=TJB%C2%B7LWE%20%E5%88%A9%E5%A8%81%E5%B0%94%20PEL",
-    "douyin": "https://www.douyin.com/search/TJB%C2%B7LWE%20%E5%88%A9%E5%A8%81%E5%B0%94%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TJB%C2%B7LWE%20%E5%88%A9%E5%A8%81%E5%B0%94%20PEL"
-   }
-  ],
-  "full": "宜春童家堡电子竞技俱乐部",
-  "intro": "宜春童家堡电子竞技俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。"
- },
- "tc": {
-  "players": [
-   {
-    "name": "wyy",
-    "id": "TC·wyy",
-    "home": "云南省景洪市",
-    "role": "自由位",
-    "weibo": "https://s.weibo.com/weibo?q=TC%C2%B7wyy%20wyy%20PEL",
-    "douyin": "https://www.douyin.com/search/TC%C2%B7wyy%20wyy%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TC%C2%B7wyy%20wyy%20PEL"
-   },
-   {
-    "name": "幕阳",
-    "id": "TC·幕阳",
-    "home": "山西省临汾市",
-    "role": "自由位",
-    "weibo": "https://s.weibo.com/weibo?q=TC%C2%B7%E5%B9%95%E9%98%B3%20%E5%B9%95%E9%98%B3%20PEL",
-    "douyin": "https://www.douyin.com/search/TC%C2%B7%E5%B9%95%E9%98%B3%20%E5%B9%95%E9%98%B3%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TC%C2%B7%E5%B9%95%E9%98%B3%20%E5%B9%95%E9%98%B3%20PEL"
-   },
-   {
-    "name": "ZXiaoWen",
-    "id": "TC·ZXiaoWen",
-    "home": "山东省临沂市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=TC%C2%B7ZXiaoWen%20ZXiaoWen%20PEL",
-    "douyin": "https://www.douyin.com/search/TC%C2%B7ZXiaoWen%20ZXiaoWen%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TC%C2%B7ZXiaoWen%20ZXiaoWen%20PEL"
-   },
-   {
-    "name": "Alan",
-    "id": "TC·Alan",
-    "home": "黑龙江省绥化市",
-    "role": "自由位",
-    "weibo": "https://s.weibo.com/weibo?q=TC%C2%B7Alan%20Alan%20PEL",
-    "douyin": "https://www.douyin.com/search/TC%C2%B7Alan%20Alan%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TC%C2%B7Alan%20Alan%20PEL"
-   },
-   {
-    "name": "Tian",
-    "id": "TC·Tianskr",
-    "home": "广东省佛山市",
-    "role": "指挥位",
-    "weibo": "https://s.weibo.com/weibo?q=TC%C2%B7Tianskr%20Tian%20PEL",
-    "douyin": "https://www.douyin.com/search/TC%C2%B7Tianskr%20Tian%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TC%C2%B7Tianskr%20Tian%20PEL"
-   }
-  ],
-  "full": "广州tc电竞和平精英分部",
-  "intro": "广州tc电竞和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。"
- },
- "tec": {
-  "players": [
-   {
-    "name": "King",
-    "id": "TEC·King",
-    "home": "中国台湾",
-    "role": "指挥位",
-    "weibo": "https://s.weibo.com/weibo?q=TEC%C2%B7King%20King%20PEL",
-    "douyin": "https://www.douyin.com/search/TEC%C2%B7King%20King%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TEC%C2%B7King%20King%20PEL"
-   },
-   {
-    "name": "咚咚",
-    "id": "TEC·dong",
-    "home": "四川省广安市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=TEC%C2%B7dong%20%E5%92%9A%E5%92%9A%20PEL",
-    "douyin": "https://www.douyin.com/search/TEC%C2%B7dong%20%E5%92%9A%E5%92%9A%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TEC%C2%B7dong%20%E5%92%9A%E5%92%9A%20PEL"
-   },
-   {
-    "name": "易枫",
-    "id": "TEC·YiFeng",
-    "home": "四川省崇州市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=TEC%C2%B7YiFeng%20%E6%98%93%E6%9E%AB%20PEL",
-    "douyin": "https://www.douyin.com/search/TEC%C2%B7YiFeng%20%E6%98%93%E6%9E%AB%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TEC%C2%B7YiFeng%20%E6%98%93%E6%9E%AB%20PEL"
-   },
-   {
-    "name": "qc",
-    "id": "TEC·QC",
-    "home": "江苏省宜兴市",
-    "role": "自由位",
-    "weibo": "https://s.weibo.com/weibo?q=TEC%C2%B7QC%20qc%20PEL",
-    "douyin": "https://www.douyin.com/search/TEC%C2%B7QC%20qc%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TEC%C2%B7QC%20qc%20PEL"
-   },
-   {
-    "name": "路飞",
-    "id": "TEC·Luffy",
-    "home": "湖南省长沙市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=TEC%C2%B7Luffy%20%E8%B7%AF%E9%A3%9E%20PEL",
-    "douyin": "https://www.douyin.com/search/TEC%C2%B7Luffy%20%E8%B7%AF%E9%A3%9E%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TEC%C2%B7Luffy%20%E8%B7%AF%E9%A3%9E%20PEL"
-   },
-   {
-    "name": "33Svan",
-    "id": "TEC·33Svan",
-    "home": "广东省广州市",
-    "role": "架枪位",
-    "weibo": "https://s.weibo.com/weibo?q=TEC%C2%B733Svan%2033Svan%20PEL",
-    "douyin": "https://www.douyin.com/search/TEC%C2%B733Svan%2033Svan%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TEC%C2%B733Svan%2033Svan%20PEL"
-   }
-  ],
-  "full": "湖南tec和平精英分部",
-  "intro": "湖南tec和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 6 名在册选手，阵容与位置以官方公示为准。"
- },
- "tt": {
-  "players": [
-   {
-    "name": "Jimmy",
-    "id": "TT·Jimmy",
-    "home": "中国台湾",
-    "role": "指挥位",
-    "weibo": "https://s.weibo.com/weibo?q=TT%C2%B7Jimmy%20Jimmy%20PEL",
-    "douyin": "https://www.douyin.com/search/TT%C2%B7Jimmy%20Jimmy%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TT%C2%B7Jimmy%20Jimmy%20PEL"
-   },
-   {
-    "name": "阿杰",
-    "id": "TT·AJay",
-    "home": "四川省绵阳市",
-    "role": "指挥位",
-    "weibo": "https://s.weibo.com/weibo?q=TT%C2%B7AJay%20%E9%98%BF%E6%9D%B0%20PEL",
-    "douyin": "https://www.douyin.com/search/TT%C2%B7AJay%20%E9%98%BF%E6%9D%B0%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TT%C2%B7AJay%20%E9%98%BF%E6%9D%B0%20PEL"
-   },
-   {
-    "name": "北陌",
-    "id": "TT·BeiMo",
-    "home": "山东省烟台市",
-    "role": "自由位",
-    "weibo": "https://s.weibo.com/weibo?q=TT%C2%B7BeiMo%20%E5%8C%97%E9%99%8C%20PEL",
-    "douyin": "https://www.douyin.com/search/TT%C2%B7BeiMo%20%E5%8C%97%E9%99%8C%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TT%C2%B7BeiMo%20%E5%8C%97%E9%99%8C%20PEL"
-   },
-   {
-    "name": "派大兴",
-    "id": "TT·Xing",
-    "home": "山东省滕州市",
-    "role": "架枪位",
-    "weibo": "https://s.weibo.com/weibo?q=TT%C2%B7Xing%20%E6%B4%BE%E5%A4%A7%E5%85%B4%20PEL",
-    "douyin": "https://www.douyin.com/search/TT%C2%B7Xing%20%E6%B4%BE%E5%A4%A7%E5%85%B4%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TT%C2%B7Xing%20%E6%B4%BE%E5%A4%A7%E5%85%B4%20PEL"
-   },
-   {
-    "name": "清醒",
-    "id": "TT·awake",
-    "home": "河南省周口市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=TT%C2%B7awake%20%E6%B8%85%E9%86%92%20PEL",
-    "douyin": "https://www.douyin.com/search/TT%C2%B7awake%20%E6%B8%85%E9%86%92%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TT%C2%B7awake%20%E6%B8%85%E9%86%92%20PEL"
-   },
-   {
-    "name": "秋水",
-    "id": "TT·water",
-    "home": "河北省邯郸市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=TT%C2%B7water%20%E7%A7%8B%E6%B0%B4%20PEL",
-    "douyin": "https://www.douyin.com/search/TT%C2%B7water%20%E7%A7%8B%E6%B0%B4%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TT%C2%B7water%20%E7%A7%8B%E6%B0%B4%20PEL"
-   },
-   {
-    "name": "思婷",
-    "id": "TT·SiTing",
-    "home": "海南省文昌市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=TT%C2%B7SiTing%20%E6%80%9D%E5%A9%B7%20PEL",
-    "douyin": "https://www.douyin.com/search/TT%C2%B7SiTing%20%E6%80%9D%E5%A9%B7%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=TT%C2%B7SiTing%20%E6%80%9D%E5%A9%B7%20PEL"
-   }
-  ],
-  "full": "广州tt和平精英分部",
-  "intro": "广州tt和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 7 名在册选手，阵容与位置以官方公示为准。"
- },
- "tianba": {
-  "players": [
-   {
-    "name": "麋鹿",
-    "id": "Tianba·MiLu",
-    "home": "山东省菏泽市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=Tianba%C2%B7MiLu%20%E9%BA%8B%E9%B9%BF%20PEL",
-    "douyin": "https://www.douyin.com/search/Tianba%C2%B7MiLu%20%E9%BA%8B%E9%B9%BF%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=Tianba%C2%B7MiLu%20%E9%BA%8B%E9%B9%BF%20PEL"
-   },
-   {
-    "name": "青稚",
-    "id": "Tianba·Qzz",
-    "home": "山东省济宁市",
-    "role": "自由位",
-    "weibo": "https://s.weibo.com/weibo?q=Tianba%C2%B7Qzz%20%E9%9D%92%E7%A8%9A%20PEL",
-    "douyin": "https://www.douyin.com/search/Tianba%C2%B7Qzz%20%E9%9D%92%E7%A8%9A%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=Tianba%C2%B7Qzz%20%E9%9D%92%E7%A8%9A%20PEL"
-   },
-   {
-    "name": "浅唱",
-    "id": "Tianba·shallow",
-    "home": "江苏省无锡市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=Tianba%C2%B7shallow%20%E6%B5%85%E5%94%B1%20PEL",
-    "douyin": "https://www.douyin.com/search/Tianba%C2%B7shallow%20%E6%B5%85%E5%94%B1%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=Tianba%C2%B7shallow%20%E6%B5%85%E5%94%B1%20PEL"
-   },
-   {
-    "name": "Aching",
-    "id": "Tianba·Aching",
-    "home": "海南省海口市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=Tianba%C2%B7Aching%20Aching%20PEL",
-    "douyin": "https://www.douyin.com/search/Tianba%C2%B7Aching%20Aching%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=Tianba%C2%B7Aching%20Aching%20PEL"
-   },
-   {
-    "name": "雕稳健",
-    "id": "Tianba·Eagle",
-    "home": "安徽省亳州市",
-    "role": "指挥位",
-    "weibo": "https://s.weibo.com/weibo?q=Tianba%C2%B7Eagle%20%E9%9B%95%E7%A8%B3%E5%81%A5%20PEL",
-    "douyin": "https://www.douyin.com/search/Tianba%C2%B7Eagle%20%E9%9B%95%E7%A8%B3%E5%81%A5%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=Tianba%C2%B7Eagle%20%E9%9B%95%E7%A8%B3%E5%81%A5%20PEL"
-   }
-  ],
-  "full": "天霸电子竞技俱乐部",
-  "intro": "天霸电子竞技俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。"
- },
- "vs": {
-  "players": [
-   {
-    "name": "昊昊",
-    "id": "VS·haohao",
-    "home": "陕西省西安市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=VS%C2%B7haohao%20%E6%98%8A%E6%98%8A%20PEL",
-    "douyin": "https://www.douyin.com/search/VS%C2%B7haohao%20%E6%98%8A%E6%98%8A%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=VS%C2%B7haohao%20%E6%98%8A%E6%98%8A%20PEL"
-   },
-   {
-    "name": "LoongSkr",
-    "id": "VS·LoongSkr",
-    "home": "马来西亚",
-    "role": "指挥位",
-    "weibo": "https://s.weibo.com/weibo?q=VS%C2%B7LoongSkr%20LoongSkr%20PEL",
-    "douyin": "https://www.douyin.com/search/VS%C2%B7LoongSkr%20LoongSkr%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=VS%C2%B7LoongSkr%20LoongSkr%20PEL"
-   },
-   {
-    "name": "阿清",
-    "id": "VS·lean",
-    "home": "江西省吉安市",
-    "role": "自由位",
-    "weibo": "https://s.weibo.com/weibo?q=VS%C2%B7lean%20%E9%98%BF%E6%B8%85%20PEL",
-    "douyin": "https://www.douyin.com/search/VS%C2%B7lean%20%E9%98%BF%E6%B8%85%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=VS%C2%B7lean%20%E9%98%BF%E6%B8%85%20PEL"
-   },
-   {
-    "name": "星酱",
-    "id": "VS·Luv",
-    "home": "湖北省麻城市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=VS%C2%B7Luv%20%E6%98%9F%E9%85%B1%20PEL",
-    "douyin": "https://www.douyin.com/search/VS%C2%B7Luv%20%E6%98%9F%E9%85%B1%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=VS%C2%B7Luv%20%E6%98%9F%E9%85%B1%20PEL"
-   },
-   {
-    "name": "木艮",
-    "id": "VS·Mugen",
-    "home": "重庆市",
-    "role": "架枪位",
-    "weibo": "https://s.weibo.com/weibo?q=VS%C2%B7Mugen%20%E6%9C%A8%E8%89%AE%20PEL",
-    "douyin": "https://www.douyin.com/search/VS%C2%B7Mugen%20%E6%9C%A8%E8%89%AE%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=VS%C2%B7Mugen%20%E6%9C%A8%E8%89%AE%20PEL"
-   }
-  ],
-  "full": "江苏vs电竞俱乐部",
-  "intro": "江苏vs电竞俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。"
- },
- "wbg": {
-  "players": [
-   {
-    "name": "SuKi",
-    "id": "WBG·SuKi",
-    "home": "山东省菏泽市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=WBG%C2%B7SuKi%20SuKi%20PEL",
-    "douyin": "https://www.douyin.com/search/WBG%C2%B7SuKi%20SuKi%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=WBG%C2%B7SuKi%20SuKi%20PEL"
-   },
-   {
-    "name": "欣楠",
-    "id": "WBG·XinN",
-    "home": "河北省雄安新区",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=WBG%C2%B7XinN%20%E6%AC%A3%E6%A5%A0%20PEL",
-    "douyin": "https://www.douyin.com/search/WBG%C2%B7XinN%20%E6%AC%A3%E6%A5%A0%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=WBG%C2%B7XinN%20%E6%AC%A3%E6%A5%A0%20PEL"
-   },
-   {
-    "name": "BAY",
-    "id": "WBG·BAY",
-    "home": "河北省石家庄市",
-    "role": "突击位",
-    "weibo": "https://s.weibo.com/weibo?q=WBG%C2%B7BAY%20BAY%20PEL",
-    "douyin": "https://www.douyin.com/search/WBG%C2%B7BAY%20BAY%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=WBG%C2%B7BAY%20BAY%20PEL"
-   },
-   {
-    "name": "Suk",
-    "id": "WBG·Suk",
-    "home": "贵州省铜仁市",
-    "role": "指挥位",
-    "weibo": "https://s.weibo.com/weibo?q=WBG%C2%B7Suk%20Suk%20PEL",
-    "douyin": "https://www.douyin.com/search/WBG%C2%B7Suk%20Suk%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=WBG%C2%B7Suk%20Suk%20PEL"
-   },
-   {
-    "name": "珊志",
-    "id": "WBG·33z",
-    "home": "福建省福清市",
-    "role": "自由位",
-    "weibo": "https://s.weibo.com/weibo?q=WBG%C2%B733z%20%E7%8F%8A%E5%BF%97%20PEL",
-    "douyin": "https://www.douyin.com/search/WBG%C2%B733z%20%E7%8F%8A%E5%BF%97%20PEL?type=user",
-    "xhs": "https://www.xiaohongshu.com/search_result?keyword=WBG%C2%B733z%20%E7%8F%8A%E5%BF%97%20PEL"
-   }
-  ],
-  "full": "北京wbg和平精英分部",
-  "intro": "北京wbg和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。"
- }
+"4am":{full:"深圳4am战队",players:[
+["小锁","4AM·littleS","内蒙古呼和浩特市","突击位"],
+["神森森","4AM·SSS","湖南省邵阳市","指挥位"],
+["任","4AM·Ren","湖北省武汉市","突击位"],
+["野桃","4AM·xxTao","广西南宁市","自由位"],
+["mingskr","4AM·mingskr","北京市","架枪位"]
+]},
+"act":{full:"广东act电竞俱乐部",players:[
+["殇璃","ACT·Sad","中国香港","突击位"],
+["星尘","ACT·Xingc","浙江省丽水市","指挥位"],
+["心意","ACT·XINYI","四川省巴中市","突击位"],
+["DGZ","ACT·DGZ","辽宁省大连市","架枪位"],
+["叶柒","ACT·leaf","黑龙江省齐齐哈尔市","架枪位"]
+]},
+"ag":{full:"成都ag和平精英",players:[
+["子枫","AG·Maple","四川省绵竹市","突击位"],
+["WuGod","AG·WuGod","四川省德阳市","架枪位"],
+["仙崽","AG·XZZ","山西省临汾市","架枪位"],
+["晚吟","AG·wy","吉林省长春市","突击位"],
+["司马光","AG·AGuang","河北省廊坊市","突击位"],
+["空袭","AG·kxi","贵州省六盘水市","突击位"],
+["三七","AG·sq","广西贺州市","突击位"],
+["领域","AG·Lyu","广东省信宜市","指挥位"],
+["花花","AG·FlowerH","重庆市","自由位"]
+]},
+"crab":{full:"crab电子竞技俱乐部",players:[
+["princess","Crab·princess","辽宁省辽阳市","突击位"],
+["676","Crab·676","江西省九江市","突击位"],
+["北斋","Crab·BBZ","湖南省邵阳市","自由位"],
+["98k","Crab·Kchuan","河南省永城市","指挥位"],
+["神辞","Crab·SC","河南省信阳市","突击位"]
+]},
+"etk":{full:"etk电竞俱乐部",players:[
+["李星云","ETK·lixinyun","四川省眉山市","突击位"],
+["与扬","ETK·Yang1","山东省日照市","自由位"],
+["小C","ETK·C","湖南省邵阳市","突击位"],
+["Justin","ETK·Justin","湖北省松滋市","架枪位"],
+["心欣","ETK·FeiYaF","安徽省亳州市","指挥位"]
+]},
+"hhg":{full:"青岛好汉电子竞技俱乐部",players:[
+["诚c","HHG·cc","浙江省嘉兴市","突击位"],
+["狼影","HHG·shadow","陕西省安康市","突击位"],
+["格子","HHG·Gz","山东省聊城市","自由位"],
+["微笑","HHG·Smile","湖北省咸宁市","指挥位"],
+["小雾","HHG·XW","河北省张家口市","突击位"]
+]},
+"jdg":{full:"北京jdg和平精英分部",players:[
+["导师","JDG·Daoshi","山东省潍坊市","突击位"],
+["Paraboy","JDG·Paraboy","辽宁省鞍山市","架枪位"],
+["梦杨","JDG·DreamY","湖南省岳阳市","自由位"],
+["江肖忍","JDG·Jiang","黑龙江省鸡西市","突击位"],
+["龙崽","JDG·Loongz","广东省阳春市","指挥位"]
+]},
+"kone":{full:"无锡kone电子竞技俱乐部",players:[
+["passion","KONE·passion","山东省济南市","突击位"],
+["luck","KONE·luck","辽宁省大连市","突击位"],
+["哲z","KONE·zhez","湖北省襄阳市","突击位"],
+["苏楠","KONE·SuNan","河北省石家庄市","指挥位"],
+["小志Xz1","KONE·Xz1","广东省肇庆市","架枪位"],
+["Xin6","KONE·Xin6","福建省福州市","突击位"],
+["欣阳","KONE·Xyang","重庆市","突击位"]
+]},
+"ksg":{full:"杭州ksg和平精英分部",players:[
+["天宇","KSG·TianYu","山东省曲阜市","突击位"],
+["吒宝","KSG·ZBoy","山东省临沂市","自由位"],
+["北鸢","KSG·BeiYuan","河南省驻马店市","突击位"],
+["踢馆","KSG·TiGuan","贵州省遵义市","自由位"],
+["枪神","KSG·crackshot","广东省湛江市","突击位"],
+["沫竹","KSG·Bamboo","重庆市","指挥位"]
+]},
+"lgd":{full:"杭州lgd和平精英",players:[
+["天","LGD·Tian","浙江省台州市","突击位"],
+["仔仔","LGD·zz","四川省达州市","指挥位"],
+["龙碧霞","LGD·RuruTia","江苏省南通市","自由位"],
+["花傲天","LGD·Flora","湖北省十堰市","突击位"],
+["为歌","LGD·WeiGe","河南省信阳市","突击位"],
+["猫猫","LGD·MvM","贵州黔东南","指挥位"],
+["阿福","LGD·Afu","广西百色市","架枪位"],
+["凌杀","LGD·LingS","广东省茂名市","自由位"]
+]},
+"ltg":{full:"南京ltg和平精英分部",players:[
+["凌儿","LTG·Ling2","山东省淄博市","突击位"],
+["Remember","LTG·Remember","湖南省常德市","自由位"],
+["魏无羡","LTG·Wwx","湖北省黄冈市","自由位"],
+["安颜","LTG·Anyan","福建省泉州市","自由位"],
+["磊仔","LTG·Rock","福建省福州市","指挥位"]
+]},
+"nv":{full:"福州NOVA和平精英",players:[
+["77H","NV·77H","四川省什邡市","自由位"],
+["盒酱","NV·Sauce","湖南省株洲市","指挥位"],
+["Ruoxu","NV·Ruoxu","河北省石家庄市","架枪位"],
+["Ydd","NV·Ydd","广西玉林市","架枪位"],
+["夏","NV·Summer","广东省潮汕地区","突击位"]
+]},
+"rsg":{full:"浙江rsg和平精英分部",players:[
+["染尘","RSG·RanChen","江苏省盐城市","突击位"],
+["无痕","RSG·Trace","江苏省连云港市","自由位"],
+["闪电","RSG·Lightning","湖南省长沙市","指挥位"],
+["Order","RSG·Order","湖南省涟源市","自由位"],
+["瑞rr","RSG·Rrrr","湖南省衡阳市","突击位"],
+["挽风","RSG·WanF","河南省平顶山市","突击位"]
+]},
+"rw":{full:"rw-和平精英",players:[
+["梓熙","RW·zx1","四川省绵阳市","突击位"],
+["黑马","RW·J1nx","山东省济宁市","突击位"],
+["混沌","RW·HD","黑龙江省大庆市","突击位"],
+["旧爱","RW·Oldlove","广东省广州市","指挥位"],
+["玖宝","RW·Jiubao","广东省江门市","突击位"]
+]},
+"ste":{full:"深圳ste电子竞技俱乐部",players:[
+["芷田","STE·zhitian","浙江省台州市","自由位"],
+["枫栩","STE·Fengxu","中国香港","突击位"],
+["半兮","STE·BANXI","四川省成都市","突击位"],
+["86","STE·SBaliu","江西省南昌市","突击位"],
+["自然灿","STE·Acan","湖南省衡阳市","指挥位"],
+["野猫","STE·wildcat","湖北省荆州市","架枪位"]
+]},
+"tjb":{full:"宜春童家堡电子竞技俱乐部",players:[
+["锦鲤","TJB·Koi","浙江省温州市","突击位"],
+["白小纯","TJB·Long","浙江省东阳市","突击位"],
+["星y","TJB·xy","江西省上饶市","突击位"],
+["OnlyS","TJB·OnlyS","江西省景德镇市","指挥位"],
+["利威尔","TJB·LWE","广西玉林市","突击位"]
+]},
+"tc":{full:"广州tc电竞和平精英分部",players:[
+["wyy","TC·wyy","云南省景洪市","自由位"],
+["幕阳","TC·幕阳","山西省临汾市","自由位"],
+["ZXiaoWen","TC·ZXiaoWen","山东省临沂市","突击位"],
+["Alan","TC·Alan","黑龙江省绥化市","自由位"],
+["Tian","TC·Tianskr","广东省佛山市","指挥位"]
+]},
+"tec":{full:"湖南tec和平精英分部",players:[
+["King","TEC·King","中国台湾","指挥位"],
+["咚咚","TEC·dong","四川省广安市","突击位"],
+["易枫","TEC·YiFeng","四川省崇州市","突击位"],
+["qc","TEC·QC","江苏省宜兴市","自由位"],
+["路飞","TEC·Luffy","湖南省长沙市","突击位"],
+["33Svan","TEC·33Svan","广东省广州市","架枪位"]
+]},
+"tt":{full:"广州tt和平精英分部",players:[
+["Jimmy","TT·Jimmy","中国台湾","指挥位"],
+["阿杰","TT·AJay","四川省绵阳市","指挥位"],
+["北陌","TT·BeiMo","山东省烟台市","自由位"],
+["派大兴","TT·Xing","山东省滕州市","架枪位"],
+["清醒","TT·awake","河南省周口市","突击位"],
+["秋水","TT·water","河北省邯郸市","突击位"],
+["思婷","TT·SiTing","海南省文昌市","突击位"]
+]},
+"tianba":{full:"天霸电子竞技俱乐部",players:[
+["麋鹿","Tianba·MiLu","山东省菏泽市","突击位"],
+["青稚","Tianba·Qzz","山东省济宁市","自由位"],
+["浅唱","Tianba·shallow","江苏省无锡市","突击位"],
+["Aching","Tianba·Aching","海南省海口市","突击位"],
+["雕稳健","Tianba·Eagle","安徽省亳州市","指挥位"]
+]},
+"vs":{full:"江苏vs电竞俱乐部",players:[
+["昊昊","VS·haohao","陕西省西安市","突击位"],
+["LoongSkr","VS·LoongSkr","马来西亚","指挥位"],
+["阿清","VS·lean","江西省吉安市","自由位"],
+["星酱","VS·Luv","湖北省麻城市","突击位"],
+["木艮","VS·Mugen","重庆市","架枪位"]
+]},
+"wbg":{full:"北京wbg和平精英分部",players:[
+["SuKi","WBG·SuKi","山东省菏泽市","突击位"],
+["欣楠","WBG·XinN","河北省雄安新区","突击位"],
+["BAY","WBG·BAY","河北省石家庄市","突击位"],
+["Suk","WBG·Suk","贵州省铜仁市","指挥位"],
+["珊志","WBG·33z","福建省福清市","自由位"]
+]}
 };
 
-function renderList(){
-  var box = document.getElementById('clubList');
-  box.innerHTML = '';
-  for(var id in teams){
-    if(!teams.hasOwnProperty(id)) continue;
-    (function(id){
-      var d = document.createElement('div');
-      d.className = 'team-item';
-      d.id = 'li-' + id;
-      d.onclick = function(){ selectTeam(id); };
-      d.innerHTML = '<img class="tlogo" src="tupian/logo_' + id + '.jpg" alt=""><span>' + id + '</span>';
-      box.appendChild(d);
-    })(id);
-  }
+/* ================= 选手详细资料 ================= */
+
+function makePlayerProfile(realName,birthday,position,mbti,stats,honors,extra){
+    return {
+        realName:realName||"",
+        birthday:birthday||"",
+        hometown:"",
+        position:position||"",
+        mbti:mbti||"",
+        career:stats||"职业生涯统计暂无收录",
+        activeTime:"2026夏季赛在役（本俱乐部，历史赛季资料）",
+        status:"待核实",
+        honors:honors||[],
+        source:extra||"资料由用户提供；统计口径及荣誉信息尚待官方资料核对。"
+    };
 }
 
-function selectTeam(id){
-  var t = teams[id];
-  var items = document.querySelectorAll('.team-item');
-  for(var i=0;i<items.length;i++){ items[i].className = 'team-item'; }
-  var cur = document.getElementById('li-' + id);
-  if(cur){ cur.className = 'team-item active'; }
+var playerProfiles={};
 
-  var html = '<h3>' + t.full + '</h3>';
-  html += '<p class="cintro">' + t.intro + '</p><div class="p-list">';
+var profileRows=[
 
-  for(var j=0;j<t.players.length;j++){
-    var p = t.players[j];
-    var pid = 'p-' + id + '-' + j;
-    html += '<div class="p-card">';
-    html += '<div class="p-name" onclick="toggleAcc(\'' + pid + '\')">';
-    html += p.name + '<span class="pid">' + p.id + '</span>';
-    html += '<span class="prole">' + p.role + ' · ' + p.home + '</span>';
-    html += '<span class="arrow">展开 ▼</span></div>';
-    html += '<div class="p-acc" id="' + pid + '" style="display:none;">';
-    html += '<a class="acc weibo" href="' + p.weibo + '" target="_blank">微博</a>';
-    html += '<a class="acc douyin" href="' + p.douyin + '" target="_blank">抖音</a>';
-    html += '<a class="acc xhs" href="' + p.xhs + '" target="_blank">小红书</a>';
-    html += '</div></div>';
-  }
-  html += '</div>';
-  document.getElementById('clubDetail').innerHTML = html;
+/* 4AM */
+["4AM·mingskr","陈浩明","2001-05-09","架枪位","ENFP","巅峰赛季2024—2026；6赛季；701局；场均淘汰1.1270；Z分第23名（+0.8757）",[]],
+["4AM·xxTao","严志鸿","2005-09-05","自由位","未公开","巅峰赛季2024—2026；6赛季；329局；场均淘汰0.7781；Z分第115名（-0.3134）",[]],
+["4AM·Ren","王嘉周","2005-06-10","突击位","INTJ","巅峰赛季2024—2026；6赛季；616局；场均淘汰0.9513；Z分第60名（+0.2829）",[]],
+["4AM·littleS","邓宇航","2006-12-07","突击位","INFJ","职业统计暂未收录",[]],
+
+/* ACT */
+["ACT·Xingc","肖旭鑫","1999-06-03","指挥位","未公开","巅峰赛季2020—2022；9赛季；458局；场均淘汰0.9367；Z分第55名（+0.3580）",[]],
+["ACT·Sad","庄一民","2006-11-15","突击位","","职业统计暂未收录",[]],
+["ACT·DGZ","王昱博","2003-10-30","架枪位","","职业统计暂未收录",[]],
+["ACT·叶柴","","200x-11-05","突击位","","生日资料不完整；其他统计暂未收录",[]],
+["ACT·XINYI","郭家兴","","突击位","","生日及统计暂未收录",[]],
+
+/* AG */
+["AG·Lyu","刘金山","1998-09-15","指挥位","INFP","巅峰赛季2022—2024；6赛季；654局；场均淘汰0.9174；Z分第59名（+0.3042）",[]],
+["AG·AGuang","刘云雨","2004-03-04","突击位","ENFP","巅峰赛季2024—2026；6赛季；315局；场均淘汰0.9048；Z分第68名（+0.2045）",[]],
+["AG·FlowerH","陈玉萌","2003-09-12","自由位","INFJ","巅峰赛季2024—2026；6赛季；680局；场均淘汰1.5235；Z分第2名（+2.2845）",["2026 PEL春季赛总决赛FMVP","2026 PEL春季赛常规赛MVP"]],
+["AG·Maple","何疆洪","2007-11-21","突击位","ISTJ","巅峰赛季2026；2赛季；215局；场均淘汰1.1070；Z分第34名（+0.6744）",["2026 PEL春季赛最佳新秀"]],
+["AG·XZZ","贺睿博","2006-02-14","架枪位","INFP","职业统计暂未收录",[]],
+
+/* Crab */
+["Crab·Kchuan","苏澳林","2001-12-02","指挥位","ENFJ","巅峰赛季2021—2023；8赛季；590局；场均淘汰0.8119；Z分第100名（-0.1316）",[]],
+["Crab·BBZ","马润","2001-01-14","自由位","","巅峰赛季2024—2026；6赛季；724局；场均淘汰1.2334；Z分第11名（+1.3030）",[]],
+["Crab·princess","陈森","2005-06-01","突击位","","巅峰赛季2024—2026；6赛季；630局；场均淘汰1.0000；Z分第48名（+0.4206）",[]],
+["Crab·676","章敏","2002-11-21","突击位","","巅峰赛季2022—2024；6赛季；343局；场均淘汰1.0117；Z分第39名（+0.6197）",[]],
+["Crab·SC","邱少腾","2007-08-27","突击位","","巅峰赛季2026；2赛季；190局；场均淘汰0.8474；Z分第101名（-0.1686）",[]],
+
+/* ETK */
+["ETK·FeiYaF","张磊","2004-11-19","指挥位","","职业统计暂未收录",[]],
+["ETK·lixinyun","朱意","2004-08-22","突击位","","职业统计暂未收录",[]],
+["ETK·Yang1","张扬","2003-08-25","自由位","","巅峰赛季2021—2023；8赛季；285局；场均淘汰0.7789；Z分第109名（-0.2257）",[]],
+["ETK·Justin","罗雄杰","2003-08-07","架枪位","","职业统计暂未收录",[]],
+["ETK·C","","","突击位","","真实姓名及生日未公开",[]],
+
+/* HHG */
+["HHG·Smile","谢嘉洪","2001-11-26","指挥位","","巅峰赛季2021—2023；8赛季；648局；场均淘汰1.0170；Z分第41名（+0.6081）",[]],
+["HHG·cc","糜加诚","2000-05-25","突击位","","巅峰赛季2021—2023；8赛季；699局；场均淘汰1.3534；Z分第6名（+1.8353）",["2021 PEL S2总决赛FMVP","2021 PEL S3总决赛FMVP"]],
+["HHG·Gz","张建辉","2003-11-09","自由位","","巅峰赛季2020—2022；9赛季；392局；场均淘汰0.9541；Z分第46名（+0.4226）",[]],
+["HHG·shadow","张鑫","2003-08-07","突击位","","巅峰赛季2024—2026；6赛季；718局；场均淘汰0.8635；Z分第92名（-0.0468）",[]],
+["HHG·XW","白文杰","2006-09-04","突击位","","职业统计暂未收录",[]],
+
+/* JDG */
+["JDG·Loongz","萧海涛","2000-03-20","指挥位","ISTP","巅峰赛季2021—2023；8赛季；646局；场均淘汰0.9396；Z分第53名（+0.3748）",[]],
+["JDG·Paraboy","朱伯丞","2002-02-12","架枪位","INFP/INTP","巅峰赛季2020—2022；9赛季；600局；场均淘汰1.5133；Z分第3名（+2.1326）",["2020 PMGC全球总决赛冠军（NV）","2021 PMGC全球总决赛冠军（NV）","2023杭州亚运会和平精英亚运版本金牌"],"生日按此前指定的亚运会官方资料采用2002-02-12。"],
+["JDG·Daoshi","宋建涛","2002-12-25","突击位","","巅峰赛季2024—2026；6赛季；769局；场均淘汰1.1313；Z分第21名（+0.9475）",[]],
+["JDG·DreamY","程杨","2003-11-26","自由位","","巅峰赛季2023—2025；6赛季；696局；场均淘汰1.0086；Z分第37名（+0.6285）",[]],
+["JDG·Jiang","陶俊帆","2005-06-08","突击位","","巅峰赛季2026；2赛季；99局；场均淘汰0.8384；Z分第111名（-0.2494）",[]],
+
+/* KONE */
+["KONE·SuNan","苏学壮","2003-11-02","指挥位","","巅峰赛季2021—2023；8赛季；647局；场均淘汰0.9737；Z分第44名（+0.4457）",[]],
+["KONE·Xz1","陈志强","1999-07-05","架枪位","","巅峰赛季2020—2022；9赛季；401局；场均淘汰0.7855；Z分第103名（-0.1833）",[]],
+["KONE·passion","蒋奇齐","2005-06-08","突击位","INFP","职业统计暂未收录",[]],
+["KONE·zhez","张伟哲","2004-11-29","突击位","","巅峰赛季2024—2026；6赛季；443局；场均淘汰0.9345；Z分第69名（+0.1904）",[]],
+["KONE·Xin6","叶家鑫","2007-06-11","突击位","ENFP","职业统计暂未收录",[]],
+["KONE·Xyang","秦宇涵","2006-06-03","突击位","","巅峰赛季2025—2026；3赛季；81局；场均淘汰0.7284；Z分第139名（-0.5300）",[]],
+["KONE·luck","王治凯","2007-06-12","突击位","","巅峰赛季2025—2026；3赛季；38局；场均淘汰0.5789；Z分第169名（-0.9221）",[]],
+
+/* KSG */
+["KSG·Bamboo","罗涛","2001-08-21","指挥位","ESFJ","巅峰赛季2024—2026；6赛季；629局；场均淘汰0.6948；Z分第138名（-0.5274）",[]],
+["KSG·ZBoy","吴亚飞","2005-01-17","自由位","ENFJ","巅峰赛季2024—2026；6赛季；686局；场均淘汰1.2245；Z分第9名（+1.3157）",[]],
+["KSG·BeiYuan","韩奇龙","2004-02-29","突击位","","巅峰赛季2023—2025；6赛季；525局；场均淘汰1.0610；Z分第27名（+0.8011）",[]],
+["KSG·TianYu","张天宇","2003-07-15","突击位","","巅峰赛季2023—2025；6赛季；478局；场均淘汰0.9498；Z分第54名（+0.3744）",[]],
+["KSG·crackshot","宁成周","2000-11-25","突击位","","巅峰赛季2022—2024；6赛季；666局；场均淘汰1.0450；Z分第28名（+0.7988）",[]],
+
+/* LGD */
+["LGD·MvM","吴昊","2002-01-25","指挥位","ENFP","巅峰赛季2024—2026；6赛季；720局；场均淘汰0.9444；Z分第62名（+0.2601）",[]],
+["LGD·LingS","黄俊彬","2004-11-06","自由位","","巅峰赛季2024—2026；6赛季；752局；场均淘汰1.2181；Z分第16名（+1.1583）",[]],
+["LGD·Afu","梁嘉福","2004-10-28","架枪位","","巅峰赛季2024—2026；6赛季；644局；场均淘汰1.1258；Z分第22名（+0.9073）",[]],
+["LGD·Tian","李昊圭","2004-10-03","突击位","","巅峰赛季2024—2026；6赛季；670局；场均淘汰1.1896；Z分第13名（+1.1796）",[]],
+["LGD·WeiGe","胡梓豪","2006-11-16","突击位","","巅峰赛季2025—2026；3赛季；255局；场均淘汰1.1412；Z分第25名（+0.8544）",[]],
+["LGD·Flora","华晨宇","1990-02-07","突击位","","身份资料存在明显疑点，暂不录入正式统计",[],"真实姓名及生日高度疑似身份资料错误，必须核实后再公开。"],
+["LGD·RuruTia","潘婕","1986-09-12","自由位","","身份资料存在明显疑点，暂不录入正式统计",[],"真实姓名及生日高度疑似身份资料错误，必须核实后再公开。"],
+
+/* LTG */
+["LTG·Rock","陈磊","2002-06-24","指挥位","","巅峰赛季2021—2023；8赛季；525局；场均淘汰0.7943；Z分第105名（-0.1989）",[]],
+["LTG·Wwx","何天佑","2003-02-04","自由位","","巅峰赛季2021—2023；8赛季；588局；场均淘汰1.1735；Z分第12名（+1.1835）",["2022 PEL春季赛FMVP（4AM）"]],
+["LTG·Remember","袁新松","2003-12-29","自由位","","巅峰赛季2022—2024；6赛季；404局；场均淘汰0.9554；Z分第50名（+0.4038）",[]],
+["LTG·Anyan","柯杰炜","2004-09-20","突击位","","巅峰赛季2024—2026；6赛季；400局；场均淘汰0.8450；Z分第96名（-0.0850）",[]],
+["LTG·Ling2","田勃辰","2004-09-26","突击位","","职业统计暂未收录",[]],
+
+/* NV */
+["NV·Sauce","蒋华强","2004-05-31","指挥位","ENFP","巅峰赛季2023—2025；6赛季；522局；场均淘汰0.7701；Z分第113名（-0.2692）",[]],
+["NV·Ydd","刘博","2003-10-19","架枪位","","巅峰赛季2022—2024；6赛季；464局；场均淘汰0.8599；Z分第84名（+0.0323）",[]],
+["NV·77H","徐舟航","2004-06-07","自由位","","巅峰赛季2023—2025；6赛季；559局；场均淘汰1.0805；Z分第20名（+0.9496）",[]],
+["NV·Summer","黄创彬","2008-06-02","突击位","","职业统计暂未收录",[]],
+["NV·Ruoxu","韩若旭","2006-02-18","架枪位","","巅峰赛季2025—2026；4赛季；356局；场均淘汰0.7640；Z分第123名（-0.3494）",[]],
+
+/* RSG */
+["RSG·Lightning","姚晨毅","2003-09-15","指挥位","ESFJ","巅峰赛季2021—2023；8赛季；541局；场均淘汰0.9593；Z分第47名（+0.4212）",[]],
+["RSG·Order","曾泽海","2002-04-04","自由位","ISFP-A","巅峰赛季2020—2022；9赛季；587局；场均淘汰1.4923；Z分第5名（+2.0575）",["2020 PEL S2 FMVP","2021 PMGC全球总决赛冠军","2021 PMGC全球总决赛MVP"]],
+["RSG·Trace","刘春阳","2005-09-05","自由位","ISFP","职业统计暂未收录",[]],
+["RSG·WanF","郭二杰","2004-01-12","突击位","","巅峰赛季2024—2026；6赛季；432局；场均淘汰0.8519；Z分第97名（-0.0948）",[]],
+["RSG·RanChen","彭峥","2005-06-18","突击位","","职业统计暂未收录",[]],
+["RSG·Rrrr","陈瑞喆","","突击位","","生日及统计暂未收录",[]],
+
+/* RW */
+["RW·Oldlove","许子华","2004-12-27","指挥位","","巅峰赛季2025—2026；3赛季；78局；场均淘汰0.6923；Z分第152名（-0.6576）",[]],
+["RW·zx1","严水相超","2007-10-10","突击位","","巅峰赛季2026；2赛季；177局；场均淘汰0.6780；Z分第151名（-0.6491）",[]],
+["RW·J1nx","王卿柱","2007-09-18","突击位","","巅峰赛季2026；2赛季；179局；场均淘汰0.8212；Z分第110名（-0.2302）",[]],
+["RW·HD","周佳宝","2007-10-31","突击位","","巅峰赛季2026；1赛季；81局；场均淘汰0.6049；Z分第170名（-0.9415）",[]],
+["RW·Jiubao","梁肇樟","2007-11-10","突击位","","巅峰赛季2026；2赛季；81局；场均淘汰0.6790；Z分第155名（-0.7012）",[]],
+
+/* STE */
+["STE·Acan","黄灿","1999-10-01","指挥位","I（资料仅提供单字母）","巅峰赛季2020—2022；9赛季；536局；场均淘汰0.9123；Z分第66名（+0.2475）",[]],
+["STE·wildcat","马雨新","2001-03-20","架枪位","","巅峰赛季2022—2024；6赛季；635局；场均淘汰1.0992；Z分第17名（+0.9976）",[]],
+["STE·zhitian","李惠泽","2004-08-20","自由位","ISFP","巅峰赛季2025—2026；4赛季；376局；场均淘汰0.7739；Z分第121名（-0.3429）",[]],
+["STE·SBaliu","陶露鹏","2004-06-17","突击位","INFJ","巅峰赛季2023—2025；6赛季；559局；场均淘汰0.9249；Z分第58名（+0.3134）",[]],
+["STE·Fengxu","仇誉恒","2005-09-28","突击位","","巅峰赛季2024—2026；6赛季；383局；场均淘汰0.9556；Z分第65名（+0.2571）",[]],
+["STE·BANXI","夏德胜","2006-04-18","突击位","","巅峰赛季2026；2赛季；52局；场均淘汰0.5192；Z分第176名（-1.1407）",[]],
+
+/* TJB */
+["TJB·OnlyS","刘洋","2002-08-14","指挥位","","巅峰赛季2023—2025；6赛季；667局；场均淘汰0.8516；Z分第85名（+0.0286）",[]],
+["TJB·Long","陈礼根","2005-05-26","突击位","","巅峰赛季2024—2026；6赛季；674局；场均淘汰0.9703；Z分第52名（+0.3874）",["2024 PEL春季赛常规赛最佳新秀","2024 PEL春季赛总决赛冠军","2026 PEL夏季赛个人MVP表现记录"],"2026年12月进入挂牌流程，挂牌不等于已完成转会。"],
+["TJB·xy","李佳兴","2006-03-04","突击位","INFP","巅峰赛季2025—2026；3赛季；282局；场均淘汰0.7872；Z分第118名（-0.3337）",[]],
+["TJB·LWE","廖海彬","2006-10-16","突击位","","巅峰赛季2026；2赛季；127局；场均淘汰0.8110；Z分第124名（-0.3502）",[]],
+["TJB·Koi","陈奕锦","","突击位","","生日及统计暂未收录",[]],
+
+/* TC */
+["TC·Tianskr","黄熠","2004-10-24","指挥位","","巅峰赛季2023—2025；6赛季；662局；场均淘汰0.7190；Z分第132名（-0.4595）",[]],
+["TC·wyy","陈琦","2000-10-23","自由位","ISFP-T","巅峰赛季2020—2022；9赛季；485局；场均淘汰1.2495；Z分第10名（+1.3124）",[]],
+["TC·ZXiaoWen","翟晓文","2003-07-27","突击位","ISFP","巅峰赛季2024—2026；6赛季；577局；场均淘汰0.8683；Z分第91名（-0.0339）",[]],
+["TC·Alan","张超群","2001-04-16","自由位","","巅峰赛季2021—2023；8赛季；553局；场均淘汰0.9711；Z分第45名（+0.4344）",[]],
+["TC·幕阳","王志明","2007-06-25","自由位","","巅峰赛季2026；2赛季；56局；场均淘汰0.6607；Z分第162名（-0.7835）",[]],
+
+/* TEC */
+["TEC·King","林以恩","1999-07-28","指挥位","","巅峰赛季2022—2024；6赛季；550局；场均淘汰0.8691；Z分第76名（+0.0845）",["2020 PMGC全球总决赛冠军（NV）","2021 PMGC全球总决赛冠军（NV）"]],
+["TEC·33Svan","钟鸿森","2000-07-30","架枪位","ESTJ","巅峰赛季2020—2022；9赛季；469局；场均淘汰0.9254；Z分第64名（+0.2573）",["2020 PMGC全球总决赛亚军（4AM）"],"按你提供的信息保留在役记录，不标记为退役。"],
+["TEC·dong","蔡冬冬","2005-12-24","突击位","INF/INFP/ENFJ-T","巅峰赛季2024—2026；6赛季；640局；场均淘汰1.0328；Z分第42名（+0.5903）",[],"MBTI资料存在多个版本，暂按原始资料并列保留。"],
+["TEC·QC","徐嘉俊","2001-10-26","自由位","","职业统计暂未收录",[]],
+["TEC·Luffy","吴炎泽","2007-02-10","突击位","","巅峰赛季2025—2026；4赛季；396局；场均淘汰0.9697；Z分第56名（+0.3354）",[]],
+
+/* Tianba */
+["Tianba·Eagle","陈世杰","2001-02-08","指挥位","I（资料仅提供单字母）","巅峰赛季2021—2023；8赛季；638局；场均淘汰1.1050；Z分第19名（+0.9548）",["2026 PEL春季赛总决赛击杀榜榜首"]],
+["Tianba·Qzz","张庆波","2005-08-02","自由位","","巅峰赛季2024—2026；6赛季；793局；场均淘汰1.5334；Z分第1名（+2.3029）",["2024 PEL春季赛总决赛FMVP","2024 PEL年度最佳阵容","2024 EWC和平精英项目季军","2026 PMC S2、S3冠军","2026 PEL巅峰挑战赛总决赛冠军","2026微博竞燃之夜年度瞩目电竞选手"]],
+["Tianba·MiLu","王博","2005-10-06","突击位","ENFJ-T","巅峰赛季2024—2026；6赛季；797局；场均淘汰1.1606；Z分第18名（+0.9945）",[]],
+["Tianba·shallow","王程锦","2004-01-10","突击位","INFP","职业统计暂未收录",[]],
+["Tianba·Aching","陈功达","2006-10-20","突击位","I（资料仅提供单字母）","巅峰赛季2025—2026；4赛季；558局；场均淘汰1.0179；Z分第43名（+0.4780）",[]],
+
+/* TT */
+["TT·Jimmy","徐俊俊","1998-01-13","指挥位","","巅峰赛季2020—2022；9赛季；589局；场均淘汰0.8608；Z分第75名（+0.1046）",["2020 PMGC全球总决赛冠军（NV）","2021 PMGC全球总决赛冠军（NV）"]],
+["TT·SiTing","颜由旺","2006-03-29","突击位","","巅峰赛季2024—2026；6赛季；719局；场均淘汰1.0737；Z分第32名（+0.7277）",[]],
+["TT·BeiMo","赵云鹏","2006-03-15","自由位","","职业统计暂未收录",[]],
+["TT·Xing","韩兴","2004-08-19","架枪位","","巅峰赛季2024—2026；6赛季；842局；场均淘汰1.4739；Z分第4名（+2.0621）",["2025 PEL春季赛冠军（TT）","2025 PEL春季赛总决赛FMVP","2025 PEL春季赛常规赛MVP"]],
+["TT·AJay","曹文杰","2003-06-13","自由位","","巅峰赛季2022—2024；6赛季；629局；场均淘汰1.2083；Z分第8名（+1.4243）",["2022 PEL夏季赛FMVP（RW）"]],
+["TT·awake","赵奥博","2007-08-08","突击位","","巅峰赛季2025—2026；3赛季；229局；场均淘汰0.9039；Z分第88名（+0.0110）",[]],
+["TT·water","辛林晟","","突击位","","生日及统计暂未收录",[]],
+
+/* VS */
+["VS·LoongSkr","洪永松","2005-10-20","指挥位","","巅峰赛季2024—2026；6赛季；365局；场均淘汰0.7315；Z分第129名（-0.4104）",[]],
+["VS·木良","毕祥亨","2006-04-19","架枪位","","巅峰赛季2026；2赛季；108局；场均淘汰1.1296；Z分第33名（+0.7018）",[]],
+["VS·Luv","郑星","2006-04-13","突击位","","职业统计暂未收录",[]],
+["VS·haohao","王昊宇","2005-10-07","突击位","","巅峰赛季2025—2026；4赛季；125局；场均淘汰0.5600；Z分第172名（-1.0019）",[]],
+["VS·lean","彭振伟","2005-07-11","自由位","","巅峰赛季2024—2026；6赛季；247局；场均淘汰0.6235；Z分第165名（-0.8151）",[]],
+
+/* WBG */
+["WBG·Suk","冯姝杰","1998-10-22","指挥位","ISTJ","巅峰赛季2020—2022；9赛季；450局；场均淘汰1.2133；Z分第14名（+1.1751）",["2020 PEL S3 FMVP","2021 PEL S4 FMVP"]],
+["WBG·SuKi","万全军","2003-11-08","突击位","","巅峰赛季2022—2024；6赛季；725局；场均淘汰1.2497；Z分第7名（+1.5719）",["2021 PEL S1周冠两次","2021 PEL S1最佳突击手","2021 PEL S2第三周周冠、总决赛季军","2021 PEL S4总决赛季军","2022 PEL夏季赛周冠两次、总决赛季军","2023 PEL夏季赛总冠军","2024 PEL春季赛第二周周冠、常规赛最佳突击位","2024 PEL秋季赛第五周周冠、年度最佳突击位"]],
+["WBG·33z","林志超","2002-03-14","自由位","","巅峰赛季2024—2026；6赛季；809局；场均淘汰1.1261；Z分第26名（+0.8478）",[]],
+["WBG·BAY","白甲木","2005-11-19","突击位","","巅峰赛季2024—2026；6赛季；664局；场均淘汰0.9367；Z分第63名（+0.2576）",[]],
+["WBG·XinN","肖泽辛","2005-05-07","突击位","","巅峰赛季2026；2赛季；55局；场均淘汰0.5273；Z分第175名（-1.1328）",[]]
+
+];
+
+/* 将资料表转换成 playerProfiles 对象 */
+for(var pr=0;pr<profileRows.length;pr++){
+    var row=profileRows[pr];
+    playerProfiles[row[0]]=makePlayerProfile(
+        row[1],row[2],row[3],row[4],row[5],row[6],row[7]
+    );
 }
 
-function toggleAcc(pid){
-  var el = document.getElementById(pid);
-  if(el.style.display === 'none'){ el.style.display = 'block'; }
-  else{ el.style.display = 'none'; }
+/* ================= 页面功能 ================= */
+
+/* 默认选中第一家俱乐部 */
+var selectedTeam=Object.keys(teams)[0];
+var searchKeyword="";
+var selectedRole="全部位置";
+var selectedStatus="全部状态";
+
+function getAllPlayers(){
+    var result=[];
+    for(var teamId in teams){
+        if(!teams.hasOwnProperty(teamId)){continue;}
+        var team=teams[teamId];
+        for(var i=0;i<team.players.length;i++){
+            var p=team.players[i];
+            var profile=playerProfiles[p[1]]||{};
+            result.push({
+                teamId:teamId,
+                teamName:team.full,
+                name:p[0],
+                id:p[1],
+                home:p[2],
+                role:p[3],
+                index:i,
+                status:profile.status||"待核实"
+            });
+        }
+    }
+    return result;
 }
 
-renderList();
-var firstId = '';
-for(var k in teams){ if(teams.hasOwnProperty(k)){ firstId = k; break; } }
-selectTeam(firstId);
+function getPlayerPhoto(teamId,index){
+    return "tupian/players/"+teamId+"_"+(index+1)+".jpg";
+}
+
+function getInitials(name){
+    if(!name){return "PEL";}
+    return name.length>4?name.substring(0,2):name;
+}
+
+/* 只生成俱乐部按钮，不再显示“全部战队” */
+function renderTeamButtons(){
+    var box=document.getElementById("clubList");
+    box.innerHTML="";
+
+    for(var teamId in teams){
+        if(!teams.hasOwnProperty(teamId)){continue;}
+
+        (function(id){
+            var button=document.createElement("button");
+            button.type="button";
+            button.className="player-team-button";
+
+            if(selectedTeam===id){
+                button.className+=" active";
+            }
+
+            var img=document.createElement("img");
+            img.className="player-team-logo";
+            img.src="tupian/logo_"+id+".jpg";
+            img.alt=id;
+
+            img.onerror=function(){
+                var fallback=document.createElement("span");
+                fallback.className="player-team-fallback";
+                fallback.textContent=id.toUpperCase();
+                if(img.parentNode){
+                    img.parentNode.replaceChild(fallback,img);
+                }
+            };
+
+            var name=document.createElement("span");
+            name.textContent=id.toUpperCase();
+
+            button.appendChild(img);
+            button.appendChild(name);
+
+            button.onclick=function(){
+                selectedTeam=id;
+                renderTeamButtons();
+                renderPlayerCards();
+            };
+
+            box.appendChild(button);
+        })(teamId);
+    }
+}
+
+function createPlayerCard(player){
+    var card=document.createElement("article");
+    card.className="player-card";
+    card.tabIndex=0;
+
+    var photoArea=document.createElement("div");
+    photoArea.className="player-photo-area";
+
+    var placeholder=document.createElement("div");
+    placeholder.className="player-photo-placeholder";
+
+    var mark=document.createElement("div");
+    mark.className="placeholder-mark";
+    mark.textContent=getInitials(player.name);
+
+    var placeholderText=document.createElement("div");
+    placeholderText.className="placeholder-text";
+    placeholderText.textContent="PEL PLAYER";
+
+    placeholder.appendChild(mark);
+    placeholder.appendChild(placeholderText);
+    photoArea.appendChild(placeholder);
+
+    var img=document.createElement("img");
+    img.className="player-photo";
+    img.src=getPlayerPhoto(player.teamId,player.index);
+    img.alt=player.name;
+
+    img.onload=function(){
+        if(placeholder.parentNode){
+            placeholder.parentNode.removeChild(placeholder);
+        }
+    };
+    img.onerror=function(){
+        if(img.parentNode){
+            img.parentNode.removeChild(img);
+        }
+    };
+
+    photoArea.appendChild(img);
+
+    var info=document.createElement("div");
+    info.className="player-card-info";
+
+    var name=document.createElement("div");
+    name.className="player-card-name";
+    name.textContent=player.name;
+
+    var gameId=document.createElement("div");
+    gameId.className="player-card-id";
+    gameId.textContent=player.id;
+
+    var bottom=document.createElement("div");
+    bottom.className="player-card-bottom";
+
+    var teamName=document.createElement("span");
+    teamName.className="player-card-team";
+    teamName.textContent=player.teamId.toUpperCase();
+
+    var role=document.createElement("span");
+    role.className="player-role-tag";
+    role.textContent=player.role;
+
+    bottom.appendChild(teamName);
+    bottom.appendChild(role);
+
+    info.appendChild(name);
+    info.appendChild(gameId);
+    info.appendChild(bottom);
+
+    if(player.status&&player.status!=="待核实"){
+        var statusTag=document.createElement("div");
+        statusTag.className="player-status-tag";
+        statusTag.textContent=player.status;
+        info.appendChild(statusTag);
+    }
+
+    card.appendChild(photoArea);
+    card.appendChild(info);
+
+    card.onclick=function(){
+        openPlayerProfile(player);
+    };
+
+    card.onkeydown=function(event){
+        if(event.key==="Enter"||event.key===" "){
+            event.preventDefault();
+            openPlayerProfile(player);
+        }
+    };
+
+    return card;
+}
+
+function renderPlayerCards(){
+    var grid=document.getElementById("playersGrid");
+    var empty=document.getElementById("playersEmpty");
+    var all=getAllPlayers();
+    var filtered=[];
+
+    for(var i=0;i<all.length;i++){
+        var p=all[i];
+
+        if(selectedTeam!=="all"&&p.teamId!==selectedTeam){
+            continue;
+        }
+
+        if(selectedRole!=="全部位置"&&p.role!==selectedRole){
+            continue;
+        }
+
+        if(selectedStatus==="挂牌"&&p.status.indexOf("挂牌")===-1){
+            continue;
+        }
+
+        if(selectedStatus==="待核实"&&p.status.indexOf("待核实")===-1){
+            continue;
+        }
+
+        var keyword=searchKeyword.toLowerCase();
+        var searchText=(p.name+" "+p.id+" "+p.teamId+" "+p.teamName).toLowerCase();
+
+        if(keyword&&searchText.indexOf(keyword)===-1){
+            continue;
+        }
+
+        filtered.push(p);
+    }
+
+    grid.innerHTML="";
+
+    for(var j=0;j<filtered.length;j++){
+        grid.appendChild(createPlayerCard(filtered[j]));
+    }
+
+    empty.style.display=filtered.length===0?"block":"none";
+
+    document.getElementById("playerCount").textContent=all.length;
+    document.getElementById("teamCount").textContent=Object.keys(teams).length;
+    document.getElementById("currentTeamCount").textContent="当前显示 "+filtered.length+" 位选手";
+
+    if(selectedTeam==="all"){
+        document.getElementById("currentTeamName").textContent="全部战队";
+    }else{
+        document.getElementById("currentTeamName").textContent=teams[selectedTeam].full;
+    }
+}
+
+/* ================= 弹窗档案 ================= */
+
+function setProfileText(id,value){
+    var el=document.getElementById(id);
+    if(!el){return;}
+    el.textContent=value&&value.length?value:"暂无公开资料";
+}
+
+function openPlayerProfile(player){
+    var profile=playerProfiles[player.id]||{};
+
+    document.getElementById("modalTeam").textContent=player.teamName;
+    document.getElementById("modalPlayerName").textContent=player.name;
+    document.getElementById("modalPlayerId").textContent=player.id;
+    document.getElementById("modalRole").textContent=player.role;
+
+    var photo=document.getElementById("modalPhoto");
+    photo.src=getPlayerPhoto(player.teamId,player.index);
+    photo.onerror=function(){
+        photo.onerror=null;
+        photo.src="tupian/1.jpg";
+    };
+
+    setProfileText("profileRealName",profile.realName);
+    setProfileText("profileBirthday",profile.birthday);
+    setProfileText("profileHometown",profile.hometown||player.home);
+    setProfileText("profileRole",player.role);
+    setProfileText("profileMbti",profile.mbti);
+    setProfileText("profileCareer",profile.career);
+    setProfileText("profileTime",profile.activeTime);
+    setProfileText("profileStatus",profile.status||"待核实");
+    setProfileText("profileSource",profile.source);
+
+    var honors=document.getElementById("profileHonors");
+
+    if(profile.honors&&profile.honors.length){
+        honors.textContent="";
+        for(var i=0;i<profile.honors.length;i++){
+            honors.textContent+="· "+profile.honors[i]+"\n";
+        }
+    }else{
+        honors.textContent="暂无公开资料";
+    }
+
+    var social=document.getElementById("profileSocial");
+    social.innerHTML="";
+
+    if(profile.weibo||profile.douyin||profile.xiaohongshu){
+        addSocialLink(social,"微博",profile.weibo);
+        addSocialLink(social,"抖音",profile.douyin);
+        addSocialLink(social,"小红书",profile.xiaohongshu);
+    }else{
+        var noSocial=document.createElement("span");
+        noSocial.textContent="暂无已核实的个人主页";
+        social.appendChild(noSocial);
+    }
+
+    document.getElementById("playerModal").classList.add("show");
+    document.body.style.overflow="hidden";
+}
+
+function addSocialLink(box,name,url){
+    if(!url){return;}
+
+    var a=document.createElement("a");
+    a.href=url;
+    a.target="_blank";
+    a.rel="noopener noreferrer";
+    a.textContent=name;
+    box.appendChild(a);
+}
+
+function closePlayerProfile(){
+    document.getElementById("playerModal").classList.remove("show");
+    document.body.style.overflow="";
+}
+
+/* ================= 事件绑定 ================= */
+
+document.getElementById("playerSearch").oninput=function(){
+    searchKeyword=this.value.replace(/^\s+|\s+$/g,"");
+    renderPlayerCards();
+};
+
+document.getElementById("roleFilter").onchange=function(){
+    selectedRole=this.value;
+    renderPlayerCards();
+};
+
+document.getElementById("statusFilter").onchange=function(){
+    selectedStatus=this.value;
+    renderPlayerCards();
+};
+
+document.getElementById("modalClose").onclick=closePlayerProfile;
+document.getElementById("modalMask").onclick=closePlayerProfile;
+
+document.addEventListener("keydown",function(event){
+    if(event.key==="Escape"){
+        closePlayerProfile();
+    }
+});
+
+/* ================= 导航交互 ================= */
+
+var navbar=document.getElementById("navbar");
+
+window.addEventListener("scroll",function(){
+    if(window.scrollY>30){
+        navbar.classList.add("scrolled");
+    }else{
+        navbar.classList.remove("scrolled");
+    }
+});
+
+var menuCheck=document.getElementById("menu-check");
+var navLinks=document.querySelectorAll(".nav-a a");
+
+for(var n=0;n<navLinks.length;n++){
+    navLinks[n].onclick=function(){
+        menuCheck.checked=false;
+    };
+}
+
+/* ================= 初始化 ================= */
+
+renderTeamButtons();
+renderPlayerCards();
+
 </script>
 
 </body>
 </html>
-

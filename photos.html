@@ -1,240 +1,1147 @@
+
 <!DOCTYPE html>
-<html lang="en">
- <head>
-  <meta charset="UTF-8">
-  <meta name="Generator" content="EditPlus®">
-  <meta name="Author" content="">
-  <meta name="Keywords" content="">
-  <meta name="Description" content="">
-  <style>
-*{ margin:0; padding:0; box-sizing:border-box; }
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="Author" content="麻攻">
+<meta name="Description" content="PEL和平精英职业联赛比赛照片、赛季相册及粉丝留言板">
+<title>比赛照片 · PEL LOVE AND PEACE</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+:root{
+    --gold:#f4c85a;
+    --gold2:#c99a3a;
+}
+
 body{
-  background-color:#000000;
-  color:#f4c85a;
-  background-image:url("tupian/1.jpg");
-  background-size:cover;
-  background-position:center top;
-  background-attachment:fixed;
-  background-repeat:no-repeat;
-  font-family:"黑体","Microsoft YaHei",sans-serif;
+    background:#080705 url("tupian/1.jpg") center top / cover fixed no-repeat;
+    color:#f4e5bd;
+    font-family:"Microsoft YaHei",Arial,sans-serif;
+    overflow-x:hidden;
+    min-height:100vh;
 }
 
-/* 顶部导航栏（最开始那一栏） */
+a{text-decoration:none;}
+
+/* ================= 导航栏 ================= */
 .daohang{
-  background-color:#14100a;
-  height:75px;
-  line-height:75px;
-  border-bottom:3px solid;
-  border-image:linear-gradient(135deg,#5a3d0e,#c99a3a,#fff6d8,#f4c85a,#8a6516,#c99a3a,#fff6d8) 1;
+    width:100%;
+    height:86px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(8,7,5,0.35);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    transition:0.3s;
 }
-.box{ width:92%; max-width:1100px; margin:0 auto; }
-.logo{ float:left; height:75px; line-height:75px; }
-.logo img{ height:120px; vertical-align:middle; border:none; }
-.nav-a{ float:right; line-height:75px; }
+
+.daohang.scrolled{
+    background:rgba(8,7,5,0.88);
+    border-bottom:1px solid rgba(255,255,255,0.13);
+}
+
+.nav-layout{
+    width:94%;
+    max-width:1500px;
+    height:100%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:180px 1fr 180px;
+    align-items:center;
+}
+
+.logo{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:flex-start;
+    width:fit-content;
+    padding:7px 13px;
+    border-left:2px solid rgba(244,200,90,0.8);
+}
+
+.logo-main{
+    font-family:Arial,sans-serif;
+    font-size:34px;
+    font-weight:900;
+    line-height:1;
+    letter-spacing:5px;
+    background:linear-gradient(135deg,#fff8dc 5%,#f4d98e 35%,#c99a3a 65%,#fff0bd 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    filter:drop-shadow(0 2px 7px rgba(244,200,90,0.3));
+}
+
+.logo-sub{
+    margin-top:5px;
+    color:rgba(238,220,177,0.72);
+    font-size:8px;
+    letter-spacing:2px;
+    white-space:nowrap;
+}
+
+.nav-center{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.nav-a{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    padding:7px;
+    border-radius:50px;
+    background:linear-gradient(135deg,rgba(255,255,255,0.14),rgba(255,255,255,0.045));
+    border:1px solid rgba(255,255,255,0.22);
+    box-shadow:inset 0 1px 2px rgba(255,255,255,0.23),0 8px 30px rgba(0,0,0,0.3);
+    backdrop-filter:blur(25px);
+    -webkit-backdrop-filter:blur(25px);
+}
+
 .nav-a a{
-  color:#f4c85a; text-decoration:none; font-size:17px; font-weight:bold;
-  letter-spacing:2px; margin-left:26px; text-shadow:0 0 6px rgba(244,200,90,0.4);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    color:#eee8d6;
+    font-size:13px;
+    padding:12px 17px;
+    border-radius:30px;
+    white-space:nowrap;
+    transition:0.3s;
 }
+
 .nav-a a:hover{
-  color:#ffffff; text-decoration:none;
-  text-shadow:0 0 8px #f4c85a, 0 0 18px #c99a3a, 0 0 32px #8a6516;
+    color:#fff;
+    background:rgba(244,200,90,0.17);
+    box-shadow:0 0 16px rgba(244,200,90,0.22);
 }
-.nav-a a.active{ color:#fff6d8; }
 
-.wrap{ width:96%; max-width:1100px; margin:30px auto 60px; }
-.sec-title{ text-align:center; color:#f4c85a; font-size:34px; text-shadow:0 0 8px #c99a3a; margin:24px 0 18px; }
+.nav-a a.active{
+    color:#211707;
+    font-weight:bold;
+    background:linear-gradient(135deg,#fff3c2,#f4c85a,#c99a3a);
+    box-shadow:0 0 15px rgba(244,200,90,0.25);
+}
 
-/* 上方横排赛季名字（点击跳转显示对应年份的照片） */
+.nav-right{
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+}
+
+.nav-right span{
+    color:rgba(238,220,177,0.55);
+    font-size:10px;
+    letter-spacing:2px;
+}
+
+.menu-check{display:none;}
+
+.menu-button{
+    display:none;
+    width:43px;
+    height:43px;
+    border:1px solid rgba(255,255,255,0.25);
+    border-radius:50%;
+    cursor:pointer;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:5px;
+    background:rgba(255,255,255,0.1);
+}
+
+.menu-button span{
+    width:18px;
+    height:2px;
+    background:#f4c85a;
+}
+
+/* ================= 页面主体 ================= */
+.wrap{
+    width:94%;
+    max-width:1320px;
+    margin:0 auto;
+    padding-top:45px;
+    padding-bottom:60px;
+}
+
+.sec-title{
+    text-align:center;
+    color:#f4d98e;
+    font-size:36px;
+    font-weight:700;
+    letter-spacing:7px;
+    margin:45px 0 0;
+    line-height:1.5;
+    text-shadow:0 0 18px rgba(201,154,58,0.6);
+}
+
+.sec-subtitle{
+    text-align:center;
+    color:#aaa18e;
+    font-size:13px;
+    letter-spacing:4px;
+    margin-top:5px;
+    margin-bottom:0;
+    line-height:1.8;
+}
+
+.gold-line{
+    width:90px;
+    height:3px;
+    margin:14px auto 30px;
+    background:linear-gradient(90deg,transparent,#fff0b0,#c99a3a,transparent);
+    box-shadow:0 0 12px rgba(244,200,90,0.35);
+}
+
+/* ================= 液态玻璃 ================= */
+.glass{
+    position:relative;
+    border:1px solid rgba(255,255,255,0.23);
+    border-radius:25px;
+    background:linear-gradient(135deg,rgba(255,255,255,0.13),rgba(255,255,255,0.045) 48%,rgba(201,154,58,0.08));
+    backdrop-filter:blur(25px);
+    -webkit-backdrop-filter:blur(25px);
+    box-shadow:inset 0 1px 2px rgba(255,255,255,0.25),0 18px 50px rgba(0,0,0,0.38),0 0 30px rgba(201,154,58,0.08);
+    overflow:hidden;
+}
+
+.glass:before{
+    content:"";
+    position:absolute;
+    left:8%;
+    top:0;
+    width:84%;
+    height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,0.65),transparent);
+    pointer-events:none;
+}
+
+/* ================= 赛季选择 ================= */
 .tabs{
-  text-align:center;
-  margin:10px 0 28px;
+    text-align:center;
+    margin:10px 0 30px;
+    padding:22px 18px;
 }
+
 .tabs a{
-  display:inline-block;
-  padding:11px 20px; margin:6px 6px;
-  color:#f4c85a; text-decoration:none; font-size:17px; font-weight:bold; letter-spacing:1px;
-  border:2px solid rgba(201,154,58,0.5); background:rgba(20,15,5,0.8);
+    display:inline-block;
+    padding:11px 18px;
+    margin:6px 5px;
+    color:#eee5d2;
+    font-size:14px;
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:30px;
+    background:rgba(255,255,255,0.07);
+    transition:0.3s;
 }
-.tabs a:hover{ background:rgba(201,154,58,0.18); color:#fff; border-color:#f4c85a; }
 
-/* 照片先隐藏；点哪个赛季名字，就显示哪一组 */
-.photo-block{ display:none; }
-.photo-block:target{ display:block; margin-bottom:30px; }
+.tabs a:hover{
+    color:#211707;
+    background:linear-gradient(135deg,#fff3c2,#f4c85a,#c99a3a);
+    border-color:#f4c85a;
+    box-shadow:0 0 18px rgba(244,200,90,0.3);
+    transform:translateY(-3px);
+}
 
-.group-title{ color:#f4c85a; font-size:22px; font-weight:bold; letter-spacing:2px; text-shadow:0 0 8px #c99a3a; }
-.group-sub{ margin-top:6px; color:rgba(238,232,214,0.75); font-size:14px; letter-spacing:1px; }
+/* ================= 照片分组 ================= */
+.photo-block{display:none;}
 
-/* 每个年份一组，组内许多张照片一格一格排 */
+.photo-block:target{
+    display:block;
+    margin-bottom:35px;
+    padding:28px;
+    border:1px solid rgba(255,255,255,0.23);
+    border-radius:25px;
+    background:linear-gradient(135deg,rgba(255,255,255,0.13),rgba(255,255,255,0.045) 48%,rgba(201,154,58,0.08));
+    backdrop-filter:blur(25px);
+    -webkit-backdrop-filter:blur(25px);
+    box-shadow:inset 0 1px 2px rgba(255,255,255,0.25),0 18px 50px rgba(0,0,0,0.38),0 0 30px rgba(201,154,58,0.08);
+}
+
+.group-title{
+    color:#f4d98e;
+    font-size:25px;
+    font-weight:700;
+    letter-spacing:3px;
+    text-shadow:0 0 15px rgba(201,154,58,0.5);
+}
+
+.group-sub{
+    margin-top:10px;
+    color:#aaa18e;
+    font-size:13px;
+    letter-spacing:2px;
+    line-height:1.8;
+}
+
+/* ================= 照片网格 ================= */
 .group-photos{
-  display:grid;
-  grid-template-columns:repeat(3, 1fr);
-  gap:40px;
-  margin-top:40px;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:24px;
+    margin-top:28px;
 }
-figure{
-  background:rgba(18,13,4,0.88);
-  border:2px solid #c99a3a;
-  box-shadow:0 0 12px rgba(201,154,58,0.5);
-  padding:10px;
-}
-figure img{ width:100%; aspect-ratio:1272/1920; height:400px; object-fit:cover; display:block; border:2px solid rgba(201,154,58,0.6); }
-figcaption{ margin-top:8px; color:#eee8d6; font-size:13px; letter-spacing:1px; }
 
-.hint{
-  max-width:1100px; margin:0 auto 24px; padding:14px 20px;
-  text-align:center; color:rgba(244,200,90,0.55); font-size:15px; letter-spacing:1px;
-  border:2px dashed rgba(201,154,58,0.5);
+figure{
+    position:relative;
+    padding:10px;
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:18px;
+    background:linear-gradient(135deg,rgba(255,255,255,0.12),rgba(255,255,255,0.035),rgba(201,154,58,0.08));
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    box-shadow:inset 0 1px 2px rgba(255,255,255,0.15),0 12px 30px rgba(0,0,0,0.3);
+    overflow:hidden;
+    transition:0.3s;
+}
+
+figure:hover{
+    transform:translateY(-6px);
+    border-color:rgba(244,200,90,0.65);
+    box-shadow:0 15px 35px rgba(0,0,0,0.4),0 0 20px rgba(201,154,58,0.2);
+}
+
+figure img{
+    width:100%;
+    height:360px;
+    aspect-ratio:1272/1920;
+    object-fit:cover;
+    display:block;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.18);
+    cursor:zoom-in;
+    transition:0.3s;
+}
+
+figure:hover img{filter:brightness(1.08);}
+
+figcaption{
+    margin-top:12px;
+    padding:5px 2px;
+    color:#eee5d2;
+    font-size:13px;
+    letter-spacing:1px;
+    text-align:center;
+}
+
+/* ================= 图片放大窗口 ================= */
+.viewer{
+    display:none;
+    position:fixed;
+    z-index:2000;
+    inset:0;
+    width:100%;
+    height:100%;
+    background:rgba(5,4,3,0.94);
+    justify-content:center;
+    align-items:center;
+    padding:65px 20px 90px;
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+}
+
+.viewer.show{display:flex;}
+
+.viewer-content{
+    max-width:90%;
+    max-height:100%;
+    text-align:center;
+}
+
+.viewer-content img{
+    max-width:100%;
+    max-height:76vh;
+    object-fit:contain;
+    border:2px solid rgba(244,217,142,0.8);
+    border-radius:15px;
+    box-shadow:0 0 35px rgba(201,154,58,0.3);
+}
+
+.viewer-caption{
+    color:#f4d98e;
+    margin-top:14px;
+    font-size:15px;
+    letter-spacing:2px;
+}
+
+.viewer-close{
+    position:absolute;
+    top:20px;
+    right:30px;
+    color:#f4d98e;
+    font-size:42px;
+    cursor:pointer;
+    line-height:1;
+}
+
+.viewer-close:hover{color:#fff;}
+
+.viewer-actions{
+    position:absolute;
+    bottom:25px;
+    left:0;
+    width:100%;
+    text-align:center;
+}
+
+.viewer-btn{
+    display:inline-block;
+    padding:11px 25px;
+    margin:0 7px;
+    border:1px solid rgba(255,255,255,0.25);
+    border-radius:30px;
+    background:linear-gradient(135deg,rgba(255,255,255,0.15),rgba(201,154,58,0.2));
+    color:#f4d98e;
+    font-size:14px;
+    cursor:pointer;
+    font-family:inherit;
+    backdrop-filter:blur(15px);
+    -webkit-backdrop-filter:blur(15px);
+    transition:0.25s;
+}
+
+.viewer-btn:hover{
+    color:#211707;
+    background:linear-gradient(135deg,#fff3c2,#f4c85a,#c99a3a);
+    box-shadow:0 0 18px rgba(244,200,90,0.3);
+}
+
+/* ================= 留言板 ================= */
+.message-section{
+    margin-top:45px;
+    padding:35px;
+}
+
+.message-title{
+    font-size:27px;
+    color:#f4d98e;
+    text-align:center;
+    letter-spacing:4px;
+    text-shadow:0 0 15px rgba(201,154,58,0.5);
+}
+
+.message-subtitle{
+    text-align:center;
+    color:#aaa18e;
+    font-size:12px;
+    letter-spacing:4px;
+    margin-top:8px;
+    margin-bottom:28px;
+}
+
+.message-form{
+    max-width:850px;
+    margin:0 auto;
+}
+
+.form-label{
+    display:block;
+    color:#f4d98e;
+    font-size:14px;
+    margin:16px 0 9px;
+}
+
+.message-input,
+.message-textarea{
+    width:100%;
+    padding:14px 16px;
+    border:1px solid rgba(255,255,255,0.22);
+    border-radius:13px;
+    background:rgba(0,0,0,0.25);
+    color:#fff6d8;
+    font-size:14px;
+    font-family:inherit;
+    outline:none;
+    transition:0.3s;
+}
+
+.message-input:focus,
+.message-textarea:focus{
+    border-color:#f4c85a;
+    box-shadow:0 0 15px rgba(244,200,90,0.18);
+    background:rgba(0,0,0,0.4);
+}
+
+.message-input::placeholder,
+.message-textarea::placeholder{
+    color:rgba(238,232,214,0.4);
+}
+
+.message-textarea{
+    min-height:120px;
+    resize:vertical;
+    line-height:1.8;
+}
+
+.submit-btn{
+    display:block;
+    margin:20px auto 0;
+    padding:13px 40px;
+    border:0;
+    border-radius:30px;
+    background:linear-gradient(135deg,#fff3c2,#f4c85a,#c99a3a);
+    color:#211707;
+    font-size:15px;
+    font-weight:bold;
+    letter-spacing:2px;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 5px 18px rgba(0,0,0,0.25);
+}
+
+.submit-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 0 22px rgba(244,200,90,0.35);
+}
+
+.message-count{
+    max-width:850px;
+    margin:35px auto 18px;
+    padding-bottom:13px;
+    border-bottom:1px solid rgba(255,255,255,0.18);
+    color:#f4d98e;
+    font-size:16px;
+}
+
+.message-list{
+    max-width:850px;
+    margin:0 auto;
+}
+
+.message-item{
+    padding:19px;
+    margin-bottom:14px;
+    border:1px solid rgba(255,255,255,0.18);
+    border-radius:17px;
+    background:linear-gradient(135deg,rgba(255,255,255,0.11),rgba(255,255,255,0.035),rgba(201,154,58,0.06));
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    box-shadow:inset 0 1px 2px rgba(255,255,255,0.12),0 8px 25px rgba(0,0,0,0.2);
+}
+
+.message-user{
+    color:#f4d98e;
+    font-size:15px;
+    font-weight:bold;
+}
+
+.message-time{
+    float:right;
+    color:rgba(238,232,214,0.48);
+    font-size:12px;
+    font-weight:normal;
+}
+
+.message-content{
+    color:#eee5d2;
+    font-size:14px;
+    line-height:1.9;
+    margin-top:12px;
+    white-space:pre-wrap;
+    word-break:break-word;
+}
+
+.empty-message{
+    text-align:center;
+    color:rgba(238,232,214,0.55);
+    padding:30px 0;
+    font-size:14px;
+}
+
+/* ================= 页脚 ================= */
+.footer{
+    margin-top:90px;
+    padding:45px 5% 25px;
+    background:linear-gradient(135deg,rgba(10,9,7,0.88),rgba(15,12,8,0.76));
+    border-top:1px solid rgba(255,255,255,0.18);
+    text-align:center;
+    backdrop-filter:blur(25px);
+    -webkit-backdrop-filter:blur(25px);
+}
+
+.footer h2{
+    color:#f4d98e;
+    letter-spacing:5px;
+    font-size:25px;
+    text-shadow:0 0 15px rgba(201,154,58,0.35);
+}
+
+.footer p{
+    color:#b0a58e;
+    margin-top:13px;
+    font-size:13px;
+    line-height:1.8;
+}
+
+.footer-links{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin:28px auto;
+}
+
+.footer-links a{
+    color:#e8d5a5;
+    padding:11px 22px;
+    border:1px solid rgba(255,255,255,0.22);
+    border-radius:25px;
+    background:rgba(255,255,255,0.07);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    transition:0.3s;
+}
+
+.footer-links a:hover{
+    color:#241a08;
+    background:linear-gradient(135deg,#fff1bf,#d5a744);
+    box-shadow:0 0 18px rgba(244,200,90,0.3);
+}
+
+.copyright{
+    border-top:1px solid rgba(255,255,255,0.12);
+    padding-top:20px;
+    margin-top:25px;
+    color:#827966;
+    font-size:12px;
+}
+
+/* ================= 平板适配 ================= */
+@media(max-width:1150px){
+    .nav-layout{grid-template-columns:125px 1fr 0;}
+    .nav-right{display:none;}
+    .nav-a{gap:2px;}
+    .nav-a a{padding:11px 10px;font-size:12px;}
+}
+
+/* ================= 手机适配 ================= */
+@media(max-width:760px){
+    .daohang{
+        height:75px;
+        padding:0 5%;
+    }
+
+    .nav-layout{
+        width:100%;
+        display:flex;
+        justify-content:space-between;
+    }
+
+    .logo{padding:5px 10px;}
+    .logo-main{font-size:29px;}
+    .logo-sub{font-size:7px;}
+
+    .menu-button{display:flex;}
+    .nav-center{display:block;}
+
+    .nav-a{
+        display:none;
+        position:absolute;
+        top:68px;
+        right:5%;
+        width:260px;
+        flex-direction:column;
+        align-items:stretch;
+        border-radius:20px;
+        background:rgba(15,13,9,0.96);
+        border:1px solid rgba(255,255,255,0.22);
+        padding:10px;
+    }
+
+    .nav-a a{
+        text-align:center;
+        font-size:14px;
+        padding:13px;
+    }
+
+    .menu-check:checked ~ .nav-center .nav-a{display:flex;}
+
+    .wrap{
+        padding-top:30px;
+        width:92%;
+    }
+
+    .sec-title{
+        font-size:26px;
+        letter-spacing:5px;
+        margin:35px 0 10px;
+    }
+
+    .sec-subtitle{font-size:11px;letter-spacing:2px;}
+    .gold-line{margin-bottom:24px;}
+
+    .tabs{padding:16px 10px;}
+    .tabs a{font-size:12px;padding:9px 13px;margin:5px 3px;}
+
+    .photo-block:target{padding:18px;}
+
+    .group-title{font-size:20px;}
+    .group-sub{font-size:12px;}
+
+    .group-photos{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:12px;
+        margin-top:20px;
+    }
+
+    figure{padding:7px;}
+    figure img{height:240px;}
+    figcaption{font-size:11px;}
+
+    .message-section{padding:25px 16px;}
+    .message-title{font-size:22px;letter-spacing:2px;}
+
+    .message-time{
+        float:none;
+        display:block;
+        margin-top:6px;
+    }
+
+    .viewer-content{max-width:96%;}
+    .viewer-content img{max-height:70vh;}
+
+    .footer{margin-top:65px;padding:35px 5% 22px;}
+    .footer h2{font-size:20px;letter-spacing:3px;}
+    .footer-links{gap:10px;}
+    .footer-links a{padding:9px 15px;font-size:12px;}
+}
+
+@media(max-width:420px){
+    .sec-title{font-size:23px;}
+    .group-photos{gap:9px;}
+    figure img{height:210px;}
+}
+
+@media(max-width:360px){
+    .group-photos{grid-template-columns:1fr;}
+    figure img{height:350px;}
+}
+
+/* 不支持模糊效果的浏览器 */
+@supports not (backdrop-filter:blur(10px)){
+    .daohang,.glass,.photo-block:target,figure,
+    .message-item,.footer{
+        background-color:rgba(15,12,8,0.92);
+    }
 }
 </style>
 </head>
+
 <body>
 
-  <!-- 顶部导航栏（最开始那一栏） -->
-  <div class="daohang">
-    <div class="box">
-     <div class="logo"><img src="tupian/pel.jpg" width="125" height="140" border="2" alt="PEL logo"></div>
-      <div class="nav-a">
-        <a href="intro.html" target="mainFrame">首页</a>
-		 <a href="index.html">赛事介绍</a>
-        <a href="players.html" target="mainFrame">在役选手</a>
-        <a href="knowledge.html" target="mainFrame">赛事知识</a>
-        <a href="photos.html" target="mainFrame" >比赛照片</a>
-      </div>
+<!-- ================= 导航栏 ================= -->
+<div class="daohang" id="navbar">
+    <div class="nav-layout">
+
+        <div class="logo">
+            <div class="logo-main">PEL</div>
+            <div class="logo-sub">PEACE ELITE LEAGUE</div>
+        </div>
+
+        <input type="checkbox" id="menu-check" class="menu-check">
+
+        <label for="menu-check" class="menu-button">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <div class="nav-center">
+            <nav class="nav-a">
+                <a href="home.html">首页</a>
+                <a href="intro.html">赛事介绍</a>
+                <a href="players.html">在役选手</a>
+                <a href="knowledge.html">赛事知识</a>
+                <a href="photos.html" class="active">比赛照片</a>
+                <a href="team.html">主队关系</a>
+                <a href="transfer.html">转会挂牌</a>
+            </nav>
+        </div>
+
+        <div class="nav-right">
+            <span>LOVE AND PEACE</span>
+        </div>
+
     </div>
-  </div>
+</div>
 
-  <div class="wrap">
+<!-- ================= 页面主体 ================= -->
+<main class="wrap">
+
     <h2 class="sec-title">比赛照片</h2>
+    <p class="sec-subtitle">PEL PHOTO GALLERY · 记录每一个精彩瞬间</p>
+    <div class="gold-line"></div>
 
-    <!-- 上方横排赛季名字：点击跳转到对应年份的照片 -->
-    <nav class="tabs">
-      <a href="#y21spring">2021 赛季相册</a>
-      <a href="#y21summer">2022 赛季相册</a>
-      <a href="#y21autumn">2023 赛季相册</a>
-      <a href="#y24season">2024 赛季相册</a>
-      <a href="#y24world">2025 赛季相册</a>
-      <a href="#y25autumn">2026赛季相册</a>
-      <a href="#y26world">2026 世界赛</a>
-      <a href="#y26cup">2026 刺激杯突围赛</a>
-      <a href="#y26australia">2026 澳门邀请赛</a>
-      <a href="#y26pmc">2026 PMC 巅峰挑战赛</a>
+    <!-- 赛季选择 -->
+    <nav class="tabs glass">
+        <a href="#y21spring">2021 赛季相册</a>
+        <a href="#y21summer">2022 赛季相册</a>
+        <a href="#y21autumn">2023 赛季相册</a>
+        <a href="#y24season">2024 赛季相册</a>
+        <a href="#y24world">2025 赛季相册</a>
+        <a href="#y25autumn">2026 赛季相册</a>
+        <a href="#y26world">2026 世界赛</a>
+        <a href="#y26cup">2026 刺激杯突围赛</a>
+        <a href="#y26australia">2026 澳门邀请赛</a>
+        <a href="#y26pmc">2026 PMC 巅峰挑战赛</a>
     </nav>
+
+    <!-- 2021 -->
     <section class="photo-block" id="y21spring">
-      <p class="group-title">2021 赛季相册</p>
-      <div class="group-photos">
-        <figure><img src="tupian/2021.jpg" alt="2021 春季赛照片 1"><figcaption>2021 s1 · 照片 1</figcaption></figure>
-        <figure><img src="tupian/2021.2.jpg" alt="2021 春季赛照片 2"><figcaption>2021 s2 · 照片 2</figcaption></figure>
-        <figure><img src="tupian/2021.4.jpg" alt="2021 春季赛照片 3"><figcaption>2021 s3 · 照片 3</figcaption></figure>
-		 <figure><img src="tupian/2021.5.jpg" alt="2021 春季赛照片 3"><figcaption>2021 s4 · 照片 3</figcaption></figure>
-		  <figure><img src="tupian/2021.3.jpg" alt="2021 春季赛照片 3"><figcaption>2021 超级杯 · 照片 3</figcaption></figure>
-      </div>
+        <p class="group-title">2021 赛季相册</p>
+        <div class="group-photos">
+            <figure><img src="tupian/2021.jpg" alt="2021 春季赛照片 1"><figcaption>2021 S1 · 照片 1</figcaption></figure>
+            <figure><img src="tupian/2021.2.jpg" alt="2021 春季赛照片 2"><figcaption>2021 S2 · 照片 2</figcaption></figure>
+            <figure><img src="tupian/2021.4.jpg" alt="2021 春季赛照片 3"><figcaption>2021 S3 · 照片 3</figcaption></figure>
+            <figure><img src="tupian/2021.5.jpg" alt="2021 春季赛照片 4"><figcaption>2021 S4 · 照片 4</figcaption></figure>
+            <figure><img src="tupian/2021.3.jpg" alt="2021 超级杯照片"><figcaption>2021 超级杯</figcaption></figure>
+        </div>
     </section>
 
- 
+    <!-- 2022 -->
     <section class="photo-block" id="y21summer">
-      <p class="group-title">2022 赛季相册</p>
-      <div class="group-photos">
-        <figure><img src="tupian/2022.jpg" alt="2021 夏季赛照片 1"><figcaption> 照片 1</figcaption></figure>
-        <figure><img src="tupian/2022.1.jpg" alt="2021 夏季赛照片 2"><figcaption> 照片 2</figcaption></figure>
-		   <figure><img src="tupian/2022.3.jpg" alt="2021 夏季赛照片 4"><figcaption> 照片 3</figcaption></figure>
-		      <figure><img src="tupian/2022.4.jpg" alt="2021 夏季赛照片 5"><figcaption>照片 4</figcaption></figure>
-			     <figure><img src="tupian/2022.5.jpg" alt="2021 夏季赛照片 6"><figcaption>照片 5</figcaption></figure>
-				    <figure><img src="tupian/2022.6.jpg" alt="2021 夏季赛照片 7"><figcaption> 照片 6</figcaption></figure>
-					   <figure><img src="tupian/2022.7.jpg" alt="2021 夏季赛照片 8"><figcaption>照片 7</figcaption></figure>
-					      <figure><img src="tupian/2022.8.jpg" alt="2021 夏季赛照片 9"><figcaption>照片 8</figcaption></figure>
-						     <figure><img src="tupian/2022.9.jpg" alt="2021 夏季赛照片 10"><figcaption> 照片 9</figcaption></figure>
-							    <figure><img src="tupian/2022.10.jpg" alt="2021 夏季赛照片 11"><figcaption> 照片 10</figcaption></figure>
-      </div>
+        <p class="group-title">2022 赛季相册</p>
+        <div class="group-photos">
+            <figure><img src="tupian/2022.jpg" alt="2022 赛季照片 1"><figcaption>照片 1</figcaption></figure>
+            <figure><img src="tupian/2022.1.jpg" alt="2022 赛季照片 2"><figcaption>照片 2</figcaption></figure>
+            <figure><img src="tupian/2022.3.jpg" alt="2022 赛季照片 3"><figcaption>照片 3</figcaption></figure>
+            <figure><img src="tupian/2022.4.jpg" alt="2022 赛季照片 4"><figcaption>照片 4</figcaption></figure>
+            <figure><img src="tupian/2022.5.jpg" alt="2022 赛季照片 5"><figcaption>照片 5</figcaption></figure>
+            <figure><img src="tupian/2022.6.jpg" alt="2022 赛季照片 6"><figcaption>照片 6</figcaption></figure>
+            <figure><img src="tupian/2022.7.jpg" alt="2022 赛季照片 7"><figcaption>照片 7</figcaption></figure>
+            <figure><img src="tupian/2022.8.jpg" alt="2022 赛季照片 8"><figcaption>照片 8</figcaption></figure>
+            <figure><img src="tupian/2022.9.jpg" alt="2022 赛季照片 9"><figcaption>照片 9</figcaption></figure>
+            <figure><img src="tupian/2022.10.jpg" alt="2022 赛季照片 10"><figcaption>照片 10</figcaption></figure>
+        </div>
     </section>
 
-
+    <!-- 2023 -->
     <section class="photo-block" id="y21autumn">
-      <p class="group-title">2023 赛季相册</p>
-
-      <div class="group-photos">
-        <figure><img src="tupian/2023.jpg" alt="2021 秋季赛照片 1"><figcaption 照片 1</figcaption></figure>
-        <figure><img src="tupian/2023.2.jpg" alt="2021 秋季赛照片 2"><figcaption> 照片 2</figcaption></figure>
-        <figure><img src="tupian/2023.3.jpg" alt="2021 秋季赛照片 3"><figcaption> 照片 3</figcaption></figure>
-		<figure><img src="tupian/2023.4.jpg" alt="2021 秋季赛照片 4"><figcaption> 照片 4</figcaption></figure>
-		<figure><img src="tupian/2023.5.jpg" alt="2021 秋季赛照片 3"><figcaption> 照片 5</figcaption></figure>
-      </div>
+        <p class="group-title">2023 赛季相册</p>
+        <div class="group-photos">
+            <figure><img src="tupian/2023.jpg" alt="2023 赛季照片 1"><figcaption>照片 1</figcaption></figure>
+            <figure><img src="tupian/2023.2.jpg" alt="2023 赛季照片 2"><figcaption>照片 2</figcaption></figure>
+            <figure><img src="tupian/2023.3.jpg" alt="2023 赛季照片 3"><figcaption>照片 3</figcaption></figure>
+            <figure><img src="tupian/2023.4.jpg" alt="2023 赛季照片 4"><figcaption>照片 4</figcaption></figure>
+            <figure><img src="tupian/2023.5.jpg" alt="2023 赛季照片 5"><figcaption>照片 5</figcaption></figure>
+        </div>
     </section>
 
+    <!-- 2024 -->
     <section class="photo-block" id="y24season">
-      <p class="group-title">2024 赛季专属相册</p>
-  
-      <div class="group-photos">
-        <figure><img src="tupian/2024.jpg" alt="2024 赛季相册照片 1"><figcaption>2024 赛季相册 · 照片 1</figcaption></figure>
-        <figure><img src="tupian/2024.2.jpg" alt="2024 赛季相册照片 2"><figcaption>2024 赛季相册 · 照片 2</figcaption></figure>
-        <figure><img src="tupian/2024.3.jpg" alt="2024 赛季相册照片 3"><figcaption>2024 赛季相册 · 照片 3</figcaption></figure>
-		 <figure><img src="tupian/2024.4.jpg" alt="2024 赛季相册照片 3"><figcaption>2024 赛季相册 · 照片 4</figcaption></figure>
-		  <figure><img src="tupian/2024.5.jpg" alt="2024 赛季相册照片 3"><figcaption>2024 赛季相册 · 照片 5</figcaption></figure>
-		   <figure><img src="tupian/2024.6.jpg" alt="2024 赛季相册照片 3"><figcaption>2024 赛季相册 · 照片 6</figcaption></figure>
-      </div>
+        <p class="group-title">2024 赛季专属相册</p>
+        <div class="group-photos">
+            <figure><img src="tupian/2024.jpg" alt="2024 赛季照片 1"><figcaption>照片 1</figcaption></figure>
+            <figure><img src="tupian/2024.2.jpg" alt="2024 赛季照片 2"><figcaption>照片 2</figcaption></figure>
+            <figure><img src="tupian/2024.3.jpg" alt="2024 赛季照片 3"><figcaption>照片 3</figcaption></figure>
+            <figure><img src="tupian/2024.4.jpg" alt="2024 赛季照片 4"><figcaption>照片 4</figcaption></figure>
+            <figure><img src="tupian/2024.5.jpg" alt="2024 赛季照片 5"><figcaption>照片 5</figcaption></figure>
+            <figure><img src="tupian/2024.6.jpg" alt="2024 赛季照片 6"><figcaption>照片 6</figcaption></figure>
+        </div>
     </section>
 
-   
+    <!-- 2025 -->
     <section class="photo-block" id="y24world">
-      <p class="group-title">2025 赛季相册</p>
-      <div class="group-photos">
-        <figure><img src="tupian/2025.jpg" alt="2024 全球总决赛照片 1"><figcaption>照片 1</figcaption></figure>
-        <figure><img src="tupian/2025.2.jpg" alt="2024 全球总决赛照片 2"><figcaption> 照片 2</figcaption></figure>
-        <figure><img src="tupian/2025.3.jpg" alt="2024 全球总决赛照片 3"><figcaption> 照片 3</figcaption></figure>
-		<figure><img src="tupian/2025.4.jpg" alt="2024 全球总决赛照片 3"><figcaption> 照片 4</figcaption></figure>
-		<figure><img src="tupian/2025.6.jpg" alt="2024 全球总决赛照片 3"><figcaption> 照片 5</figcaption></figure>
-      </div>
+        <p class="group-title">2025 赛季相册</p>
+        <div class="group-photos">
+            <figure><img src="tupian/2025.jpg" alt="2025 赛季照片 1"><figcaption>照片 1</figcaption></figure>
+            <figure><img src="tupian/2025.2.jpg" alt="2025 赛季照片 2"><figcaption>照片 2</figcaption></figure>
+            <figure><img src="tupian/2025.3.jpg" alt="2025 赛季照片 3"><figcaption>照片 3</figcaption></figure>
+            <figure><img src="tupian/2025.4.jpg" alt="2025 赛季照片 4"><figcaption>照片 4</figcaption></figure>
+            <figure><img src="tupian/2025.6.jpg" alt="2025 赛季照片 5"><figcaption>照片 5</figcaption></figure>
+        </div>
     </section>
 
-   
+    <!-- 2026 -->
     <section class="photo-block" id="y25autumn">
-      <p class="group-title">2026 赛季相册</p>
-      <div class="group-photos">
-        <figure><img src="tupian/2026.jpg" alt="2025 秋季赛总决赛照片 1"><figcaption> 照片 1</figcaption></figure>
-        <figure><img src="tupian/2026.2.jpg" alt="2025 秋季赛总决赛照片 2"><figcaption>照片 2</figcaption></figure>
-        <figure><img src="tupian/2026.3.jpg" alt="2025 秋季赛总决赛照片 3"><figcaption>照片 3</figcaption></figure>
-		 <figure><img src="tupian/2026.4.jpg" alt="2025 秋季赛总决赛照片 3"><figcaption> 照片 4</figcaption></figure>
-      </div>
+        <p class="group-title">2026 赛季相册</p>
+        <div class="group-photos">
+            <figure><img src="tupian/2026.jpg" alt="2026 赛季照片 1"><figcaption>照片 1</figcaption></figure>
+            <figure><img src="tupian/2026.2.jpg" alt="2026 赛季照片 2"><figcaption>照片 2</figcaption></figure>
+            <figure><img src="tupian/2026.3.jpg" alt="2026 赛季照片 3"><figcaption>照片 3</figcaption></figure>
+            <figure><img src="tupian/2026.4.jpg" alt="2026 赛季照片 4"><figcaption>照片 4</figcaption></figure>
+        </div>
     </section>
 
-  
+    <!-- 2026 世界赛 -->
     <section class="photo-block" id="y26world">
-      <p class="group-title">2026 世界赛</p>
-      <div class="group-photos">
-        <figure><img src="tupian/2026.5.jpg" alt="2026 世界赛照片 1"><figcaption>2026 世界赛 · 照片 1</figcaption></figure>
-      </div>
+        <p class="group-title">2026 世界赛</p>
+        <div class="group-photos">
+            <figure><img src="tupian/2026.5.jpg" alt="2026 世界赛照片 1"><figcaption>2026 世界赛 · 照片 1</figcaption></figure>
+        </div>
     </section>
 
-    
+    <!-- 刺激杯 -->
     <section class="photo-block" id="y26cup">
-      <p class="group-title">2026 和平精英刺激杯突围赛</p>
-
-      <div class="group-photos">
-        <figure><img src="tupian/2026.6.jpg" alt="2026 刺激杯突围赛照片 1"><figcaption>2026 刺激杯突围赛 · 照片 1</figcaption></figure>
-       
-      </div>
+        <p class="group-title">2026 和平精英刺激杯突围赛</p>
+        <div class="group-photos">
+            <figure><img src="tupian/2026.6.jpg" alt="2026 刺激杯突围赛照片 1"><figcaption>2026 刺激杯突围赛 · 照片 1</figcaption></figure>
+        </div>
     </section>
 
-    <!-- 2026 和平精英澳门邀请赛（PMMI） -->
+    <!-- 澳门邀请赛 -->
     <section class="photo-block" id="y26australia">
-      <p class="group-title">2026 和平精英澳门邀请赛（PMMI）</p>
-      <p class="group-sub">主题「与世界一决高下」· 6.29–7.5 中国澳门 · 与世界赛同组</p>
-      <div class="group-photos">
-        <figure><img src="tupian/2026.7.jpg" alt="2026 澳门邀请赛照片 1"><figcaption>2026 澳门邀请赛 · 照片 1</figcaption></figure>
-  
-      </div>
+        <p class="group-title">2026 和平精英澳门邀请赛（PMMI）</p>
+        <p class="group-sub">主题「与世界一决高下」· 6.29–7.5 中国澳门</p>
+        <div class="group-photos">
+            <figure><img src="tupian/2026.7.jpg" alt="2026 澳门邀请赛照片 1"><figcaption>2026 澳门邀请赛 · 照片 1</figcaption></figure>
+        </div>
     </section>
 
-    <!-- 2026 PMC 巅峰挑战赛总决赛 -->
+    <!-- PMC -->
     <section class="photo-block" id="y26pmc">
-      <p class="group-title">2026 PMC 巅峰挑战赛总决赛</p>
-    
-      <div class="group-photos">
-        <figure><img src="tupian/2026.8.jpg" alt="2026 PMC 巅峰挑战赛照片 1"><figcaption>2026 PMC 巅峰挑战赛 · 照片 1</figcaption></figure>
-        
-      </div>
+        <p class="group-title">2026 PMC 巅峰挑战赛总决赛</p>
+        <div class="group-photos">
+            <figure><img src="tupian/2026.8.jpg" alt="2026 PMC 巅峰挑战赛照片 1"><figcaption>2026 PMC 巅峰挑战赛 · 照片 1</figcaption></figure>
+        </div>
     </section>
 
-  </div>
+    <!-- 留言板 -->
+    <section class="glass message-section">
+        <h2 class="message-title">PEL 粉丝留言板</h2>
+        <p class="message-subtitle">PEL FAN MESSAGE BOARD</p>
+
+        <div class="message-form">
+            <label class="form-label" for="userName">你的昵称</label>
+            <input class="message-input" type="text" id="userName"
+                   maxlength="20" placeholder="请输入昵称（最多20个字）">
+
+            <label class="form-label" for="userMessage">留下你的评论</label>
+            <textarea class="message-textarea" id="userMessage"
+                      maxlength="500" placeholder="分享你喜欢的比赛、选手或难忘瞬间吧……"></textarea>
+
+            <button class="submit-btn" type="button" onclick="addMessage()">发布留言</button>
+        </div>
+
+        <div class="message-count" id="messageCount">全部留言（0）</div>
+        <div class="message-list" id="messageList">
+            <div class="empty-message">还没有留言，来留下第一条评论吧！</div>
+        </div>
+    </section>
+
+</main>
+
+<!-- ================= 图片放大窗口 ================= -->
+<div class="viewer" id="photoViewer" onclick="closeViewer(event)">
+    <span class="viewer-close" onclick="hideViewer()">&times;</span>
+
+    <div class="viewer-content">
+        <img id="largePhoto" src="" alt="比赛照片放大预览">
+        <p class="viewer-caption" id="largeCaption"></p>
+    </div>
+
+    <div class="viewer-actions">
+        <a href="#" class="viewer-btn" id="savePhoto" download>保存照片</a>
+        <button class="viewer-btn" type="button" onclick="hideViewer()">关闭预览</button>
+    </div>
+</div>
+
+<!-- ================= 页脚 ================= -->
+<footer class="footer">
+    <h2>PEL LOVE AND PEACE</h2>
+    <p>记录每一份热爱，记录每一个冠军瞬间。</p>
+
+    <div class="footer-links">
+        <a href="https://www.baidu.com/s?wd=PEL和平精英职业联赛" target="_blank" rel="noopener noreferrer">PEL赛事资讯</a>
+        <a href="https://weibo.com/" target="_blank" rel="noopener noreferrer">微博</a>
+        <a href="https://gp.qq.com/" target="_blank" rel="noopener noreferrer">和平精英官网</a>
+        <a href="https://www.bilibili.com/" target="_blank" rel="noopener noreferrer">赛事视频</a>
+    </div>
+
+    <div class="copyright">
+        <p>本网站为个人交流学习记录网站，非PEL官方站点。</p>
+        <p>图片版权归原作者及相关赛事主办方所有。</p>
+        <p>© 2026 PEL记录 · Love and Peace</p>
+    </div>
+</footer>
+
+<script>
+/* ================= 导航栏交互 ================= */
+var navbar=document.getElementById("navbar");
+
+window.addEventListener("scroll",function(){
+    if(window.scrollY>30){
+        navbar.classList.add("scrolled");
+    }else{
+        navbar.classList.remove("scrolled");
+    }
+});
+
+/* 手机端点击菜单后收起 */
+var menuCheck=document.getElementById("menu-check");
+var navLinks=document.querySelectorAll(".nav-a a");
+
+for(var n=0;n<navLinks.length;n++){
+    navLinks[n].onclick=function(){
+        menuCheck.checked=false;
+    };
+}
+
+/* ================= 图片放大与保存 ================= */
+var viewer=document.getElementById("photoViewer");
+var largePhoto=document.getElementById("largePhoto");
+var largeCaption=document.getElementById("largeCaption");
+var savePhoto=document.getElementById("savePhoto");
+
+var photos=document.getElementsByClassName("group-photos");
+
+for(var i=0;i<photos.length;i++){
+    var imgs=photos[i].getElementsByTagName("img");
+
+    for(var j=0;j<imgs.length;j++){
+        imgs[j].onclick=function(){
+            largePhoto.src=this.src;
+
+            var caption=this.parentNode.getElementsByTagName("figcaption")[0];
+            largeCaption.textContent=caption?caption.textContent:this.alt;
+
+            savePhoto.href=this.src;
+            savePhoto.download=this.src.substring(this.src.lastIndexOf("/")+1);
+
+            viewer.className="viewer show";
+            document.body.style.overflow="hidden";
+        };
+    }
+}
+
+function hideViewer(){
+    viewer.className="viewer";
+    largePhoto.src="";
+    document.body.style.overflow="";
+}
+
+function closeViewer(event){
+    if(event.target===viewer){
+        hideViewer();
+    }
+}
+
+document.addEventListener("keydown",function(event){
+    if(event.key==="Escape"||event.keyCode===27){
+        hideViewer();
+    }
+});
+
+/* ================= 留言板：浏览器本地存储 ================= */
+var storageKey="PEL_PHOTO_MESSAGES";
+
+function getMessages(){
+    var data=localStorage.getItem(storageKey);
+
+    if(!data){return [];}
+
+    try{
+        var messages=JSON.parse(data);
+        return Array.isArray(messages)?messages:[];
+    }catch(e){
+        return [];
+    }
+}
+
+function addMessage(){
+    var nameInput=document.getElementById("userName");
+    var messageInput=document.getElementById("userMessage");
+
+    var name=nameInput.value.replace(/^\s+|\s+$/g,"");
+    var content=messageInput.value.replace(/^\s+|\s+$/g,"");
+
+    if(name===""){
+        alert("请先输入你的昵称！");
+        nameInput.focus();
+        return;
+    }
+
+    if(content===""){
+        alert("请输入留言内容！");
+        messageInput.focus();
+        return;
+    }
+
+    var messages=getMessages();
+
+    var newMessage={
+        name:name,
+        content:content,
+        time:new Date().toLocaleString()
+    };
+
+    messages.unshift(newMessage);
+
+    try{
+        localStorage.setItem(storageKey,JSON.stringify(messages));
+    }catch(e){
+        alert("留言保存失败，请检查浏览器存储空间或隐私设置。");
+        return;
+    }
+
+    nameInput.value="";
+    messageInput.value="";
+
+    renderMessages();
+    alert("留言发布成功！");
+}
+
+function renderMessages(){
+    var messages=getMessages();
+    var list=document.getElementById("messageList");
+    var count=document.getElementById("messageCount");
+
+    count.textContent="全部留言（"+messages.length+"）";
+
+    if(messages.length===0){
+        list.innerHTML='<div class="empty-message">还没有留言，来留下第一条评论吧！</div>';
+        return;
+    }
+
+    list.innerHTML="";
+
+    for(var i=0;i<messages.length;i++){
+        var item=document.createElement("div");
+        item.className="message-item";
+
+        var user=document.createElement("div");
+        user.className="message-user";
+        user.appendChild(document.createTextNode(messages[i].name));
+
+        var time=document.createElement("span");
+        time.className="message-time";
+        time.appendChild(document.createTextNode(messages[i].time));
+
+        user.appendChild(time);
+
+        var content=document.createElement("div");
+        content.className="message-content";
+        content.appendChild(document.createTextNode(messages[i].content));
+
+        item.appendChild(user);
+        item.appendChild(content);
+        list.appendChild(item);
+    }
+}
+
+/* 页面打开时读取已有留言 */
+renderMessages();
+
+/* 没有选择赛季时，默认显示第一组 */
+function showDefaultAlbum(){
+    if(!window.location.hash){
+        window.location.hash="y21spring";
+    }
+}
+
+showDefaultAlbum();
+</script>
 
 </body>
 </html>

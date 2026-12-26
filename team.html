@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="Author" content="麻攻">
+<meta name="Description" content="PEL和平精英职业联赛主队选择及选手关系收集">
+<title>PEL主队关系 · PEL LOVE AND PEACE</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+    background:#080907 url("tupian/1.jpg") center top/cover fixed no-repeat;
+    color:#f4e5bd;
+    font-family:"Microsoft YaHei",Arial,sans-serif;
+    overflow-x:hidden;min-height:100vh;
+}
+body:before{
+    content:"";position:fixed;inset:0;z-index:-1;
+    background:linear-gradient(180deg,rgba(5,6,5,.55),rgba(5,6,5,.88));
+    pointer-events:none;
+}
+a{text-decoration:none;}
+button,input{font-family:inherit;}
+:root{
+    --gold:#f2cc76;--gold2:#c99a3a;--gold3:#fff0c1;
+    --text:#f7edda;--muted:rgba(255,255,255,.48);
+}
+.daohang{
+    width:100%;height:78px;position:sticky;top:0;z-index:1000;
+    background:rgba(8,9,7,.55);
+    border-bottom:1px solid rgba(242,204,118,.13);
+    backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+    transition:.3s;
+}
+.daohang.scrolled{
+    background:rgba(8,9,7,.94);
+    border-bottom-color:rgba(242,204,118,.3);
+    box-shadow:0 8px 30px rgba(0,0,0,.25);
+}
+.nav-layout{
+    width:94%;max-width:1450px;height:100%;margin:auto;
+    display:grid;grid-template-columns:180px 1fr 180px;align-items:center;
+}
+.logo{
+    display:flex;flex-direction:column;justify-content:center;
+    align-items:flex-start;width:fit-content;padding:6px 13px;
+    border-left:2px solid var(--gold);
+}
+.logo-main{
+    font-family:Arial,sans-serif;font-size:33px;font-weight:900;
+    line-height:1;letter-spacing:5px;
+    background:linear-gradient(135deg,#fff8dc,#f4d98e 35%,#c99a3a 70%,#fff0bd);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.logo-sub{margin-top:5px;color:rgba(238,220,177,.65);font-size:8px;letter-spacing:2px;white-space:nowrap;}
+.nav-center{display:flex;justify-content:center;align-items:center;}
+.nav-a{
+    display:flex;align-items:center;justify-content:center;gap:4px;
+    padding:6px;border-radius:40px;background:rgba(255,255,255,.055);
+    border:1px solid rgba(255,255,255,.13);
+}
+.nav-a a{
+    display:inline-flex;align-items:center;justify-content:center;
+    color:rgba(255,255,255,.72);font-size:13px;
+    padding:11px 13px;border-radius:30px;white-space:nowrap;transition:.25s;
+}
+.nav-a a:hover{color:var(--gold3);background:rgba(242,204,118,.1);}
+.nav-a a.active{
+    color:#241a08;font-weight:bold;
+    background:linear-gradient(135deg,#fff3c9,#f2cc76,#bd8d32);
+    box-shadow:0 3px 15px rgba(201,154,58,.25);
+}
+.nav-right{display:flex;justify-content:flex-end;align-items:center;}
+.nav-right span{color:rgba(238,220,177,.45);font-size:10px;letter-spacing:2px;}
+.menu-check{display:none;}
+.menu-button{
+    display:none;width:42px;height:42px;border:1px solid rgba(242,204,118,.2);
+    border-radius:50%;cursor:pointer;align-items:center;justify-content:center;
+    flex-direction:column;gap:5px;background:rgba(255,255,255,.06);
+}
+.menu-button span{width:17px;height:2px;background:var(--gold);}
+.wrap{width:93%;max-width:1320px;margin:0 auto;padding:55px 0 70px;}
+.hero{position:relative;text-align:center;padding:35px 15px 38px;margin-bottom:30px;}
+.hero:before,.hero:after{
+    content:"";position:absolute;top:50%;width:18%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(242,204,118,.45));
+}
+.hero:before{left:0;}
+.hero:after{right:0;transform:rotate(180deg);}
+.hero-tag{color:var(--gold);font-size:10px;letter-spacing:5px;margin-bottom:15px;}
+.sec-title{
+    color:var(--gold3);font-size:43px;font-weight:800;
+    letter-spacing:12px;line-height:1.5;text-shadow:0 0 30px rgba(201,154,58,.35);
+}
+.gold-line{
+    width:110px;height:2px;margin:15px auto 18px;
+    background:linear-gradient(90deg,transparent,#fff0b0,#c99a3a,transparent);
+}
+.sec-subtitle{color:rgba(244,217,142,.65);font-size:11px;letter-spacing:5px;line-height:1.8;}
+.hero-note{color:rgba(255,255,255,.5);font-size:12px;margin-top:15px;line-height:2;}
+.stats{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:15px;margin:0 auto 32px;max-width:780px;
+}
+.stat-box{
+    position:relative;overflow:hidden;text-align:center;padding:20px 15px;
+    border-radius:16px;border:1px solid rgba(242,204,118,.18);
+    background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
+    backdrop-filter:blur(15px);
+}
+.stat-box:after{
+    content:"";position:absolute;left:25%;right:25%;bottom:0;height:2px;
+    background:linear-gradient(90deg,transparent,var(--gold2),transparent);
+}
+.stat-number{display:block;color:var(--gold3);font-size:30px;font-weight:800;line-height:1.2;}
+.stat-label{display:block;color:rgba(255,255,255,.48);font-size:10px;letter-spacing:2px;margin-top:8px;}
+.glass{
+    border:1px solid rgba(242,204,118,.17);border-radius:20px;
+    background:linear-gradient(145deg,rgba(29,27,21,.82),rgba(13,14,11,.75));
+    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    box-shadow:0 18px 55px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.07);
+}
+.panel{padding:27px;margin-bottom:25px;}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:10px;}
+.panel-title{color:var(--gold3);font-size:15px;font-weight:bold;letter-spacing:2px;}
+.panel-index{color:rgba(242,204,118,.4);font-size:11px;letter-spacing:2px;}
+.panel-desc{color:rgba(255,255,255,.46);font-size:12px;line-height:1.9;margin-bottom:23px;}
+.team-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px;}
+.team-card{
+    position:relative;min-width:0;overflow:hidden;padding:19px 9px 16px;
+    text-align:center;border:1px solid rgba(255,255,255,.105);border-radius:15px;
+    background:linear-gradient(150deg,rgba(255,255,255,.075),rgba(255,255,255,.018));
+    cursor:pointer;transition:all .28s ease;
+}
+.team-card:hover{
+    transform:translateY(-5px);border-color:rgba(242,204,118,.5);
+    background:linear-gradient(145deg,rgba(201,154,58,.15),rgba(255,255,255,.035));
+}
+.team-card.active{
+    border-color:var(--gold);
+    background:linear-gradient(145deg,rgba(201,154,58,.23),rgba(201,154,58,.07));
+    box-shadow:0 0 25px rgba(201,154,58,.16),inset 0 -3px var(--gold);
+}
+.team-card.active:after{
+    content:"SELECTED";position:absolute;top:7px;right:7px;
+    color:#f7d991;font-size:7px;letter-spacing:1px;
+}
+.team-logo{
+    width:67px;height:67px;margin:0 auto 12px;display:flex;
+    align-items:center;justify-content:center;border-radius:17px;
+    border:1px solid rgba(242,204,118,.28);
+    background:radial-gradient(circle,rgba(201,154,58,.22),rgba(5,6,5,.9));
+    color:var(--gold3);font-size:16px;font-weight:bold;overflow:hidden;
+}
+.team-logo img{width:100%;height:100%;object-fit:contain;padding:3px;}
+.team-cn{color:#fff0c1;font-size:12px;font-weight:bold;line-height:1.6;min-height:20px;}
+.team-en{color:rgba(244,217,142,.55);font-size:10px;letter-spacing:1px;margin-top:5px;word-break:break-word;}
+.team-card.active .team-en{color:var(--gold);}
+.team-toggle-wrap{display:flex;justify-content:flex-end;margin-top:17px;}
+.team-toggle{
+    padding:9px 19px;border-radius:22px;border:1px solid rgba(242,204,118,.3);
+    color:var(--gold);background:rgba(201,154,58,.08);font-size:12px;
+    cursor:pointer;transition:.2s;
+}
+.team-toggle:hover{background:rgba(201,154,58,.22);}
+.selected-team{
+    display:none;position:relative;overflow:hidden;padding:24px 28px;
+    margin:25px 0;align-items:center;gap:20px;
+}
+.selected-team.show{display:flex;}
+.selected-team:after{
+    content:"";position:absolute;right:-40px;top:-100px;width:260px;height:260px;
+    border-radius:50%;border:1px solid rgba(242,204,118,.09);
+}
+.selected-team-logo{
+    width:78px;height:78px;flex:none;border-radius:18px;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--gold3);font-size:18px;font-weight:bold;
+    border:1px solid rgba(242,204,118,.4);
+    background:radial-gradient(circle,rgba(201,154,58,.3),rgba(5,6,5,.95));
+    overflow:hidden;
+}
+.selected-team-logo img{width:100%;height:100%;object-fit:contain;padding:5px;}
+.selected-team-info{min-width:0;position:relative;z-index:1;}
+.selected-team-info h2{color:var(--gold3);font-size:24px;letter-spacing:3px;}
+.selected-team-info p{color:rgba(255,255,255,.48);font-size:10px;margin-top:8px;letter-spacing:2px;}
+.selected-label{display:inline-block;color:var(--gold);font-size:9px;letter-spacing:2px;margin-bottom:7px;}
+.player-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;}
+.player-card{
+    min-width:0;padding:20px 10px 17px;text-align:center;
+    border:1px solid rgba(255,255,255,.12);border-radius:16px;
+    background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));
+    cursor:pointer;transition:all .25s;
+}
+.player-card:hover{
+    transform:translateY(-5px);border-color:rgba(242,204,118,.55);
+    background:rgba(201,154,58,.1);
+}
+.player-avatar{
+    width:82px;height:82px;margin:0 auto 13px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--gold3);font-size:23px;font-weight:bold;
+    border:2px solid rgba(242,204,118,.42);
+    background:radial-gradient(circle,rgba(201,154,58,.3),rgba(5,6,5,.95));
+    overflow:hidden;
+}
+.player-avatar img{width:100%;height:100%;object-fit:contain;background:rgba(0,0,0,.18);}
+.player-name{color:#fff1c1;font-size:15px;font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.player-id{color:rgba(255,255,255,.43);font-size:10px;margin-top:7px;overflow-wrap:anywhere;}
+.player-hint{
+    display:inline-block;color:#d5b86e;font-size:9px;margin-top:12px;
+    padding:5px 12px;border-radius:20px;border:1px solid rgba(242,204,118,.2);
+    background:rgba(201,154,58,.07);
+}
+.no-team{padding:50px 20px;text-align:center;color:rgba(255,255,255,.5);font-size:14px;line-height:2;}
+.records-heading{
+    display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:10px;margin:45px 2px 18px;
+}
+.records-heading h2{color:var(--gold3);font-size:21px;letter-spacing:3px;}
+.records-heading span{color:rgba(255,255,255,.45);font-size:11px;}
+.record-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;}
+.record-card{
+    padding:20px;border-radius:17px;border:1px solid rgba(242,204,118,.15);
+    background:linear-gradient(145deg,rgba(30,28,22,.86),rgba(12,13,10,.78));
+    position:relative;overflow:hidden;transition:.25s;
+}
+.record-card:hover{border-color:rgba(242,204,118,.35);transform:translateY(-2px);}
+.record-top{display:flex;align-items:center;gap:13px;margin-bottom:16px;}
+.record-avatar{
+    width:48px;height:48px;flex:none;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;color:var(--gold3);
+    font-weight:bold;border:1px solid rgba(242,204,118,.4);background:rgba(201,154,58,.18);
+}
+.record-player{color:#fff1c1;font-size:16px;font-weight:bold;}
+.record-team{color:rgba(244,217,142,.58);font-size:10px;margin-top:5px;letter-spacing:1px;}
+.record-info{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.record-field{padding:13px;border-radius:11px;border:1px solid rgba(255,255,255,.09);background:rgba(0,0,0,.2);}
+.record-label{color:rgba(255,255,255,.4);font-size:10px;margin-bottom:7px;}
+.record-value{color:var(--gold3);font-size:14px;line-height:1.6;word-break:break-word;}
+.record-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:15px;}
+.small-btn{
+    padding:7px 15px;border-radius:20px;border:1px solid rgba(242,204,118,.3);
+    background:rgba(201,154,58,.08);color:var(--gold);font-size:11px;cursor:pointer;
+}
+.small-btn:hover{background:rgba(201,154,58,.25);}
+.record-empty{
+    grid-column:1/-1;padding:48px 20px;text-align:center;
+    color:rgba(255,255,255,.45);font-size:13px;line-height:2;
+}
+.status-line{
+    text-align:center;color:rgba(255,255,255,.45);font-size:11px;
+    line-height:1.8;margin:0 0 16px;
+}
+.status-line.error{color:#e7a5a0;}
+.modal{
+    display:none;position:fixed;inset:0;z-index:3000;
+    align-items:center;justify-content:center;padding:15px;
+}
+.modal.show{display:flex;}
+.modal-mask{position:absolute;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(10px);}
+.modal-panel{
+    position:relative;z-index:1;width:100%;max-width:510px;max-height:90vh;
+    overflow-y:auto;padding:30px;border-radius:22px;
+    border:1px solid rgba(242,204,118,.35);
+    background:linear-gradient(145deg,#211e16,#0d0e0b);
+    box-shadow:0 25px 90px rgba(0,0,0,.7);
+}
+.modal-close{
+    position:absolute;right:15px;top:13px;width:35px;height:35px;
+    border:1px solid rgba(255,255,255,.17);border-radius:50%;
+    color:var(--gold);background:rgba(255,255,255,.06);font-size:22px;cursor:pointer;
+}
+.modal-player{display:flex;align-items:center;gap:16px;padding:5px 35px 22px 0;}
+.modal-avatar{
+    width:75px;height:75px;flex:none;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    border:2px solid rgba(242,204,118,.5);
+    background:radial-gradient(circle,rgba(201,154,58,.35),rgba(5,6,5,.95));
+    color:var(--gold3);font-size:22px;font-weight:bold;
+}
+.modal-team-name{color:var(--gold);font-size:10px;letter-spacing:2px;}
+.modal-player-name{color:#fff1c1;font-size:23px;margin-top:8px;}
+.modal-player-id{color:rgba(255,255,255,.4);font-size:10px;margin-top:6px;word-break:break-all;}
+.form-title{color:var(--gold3);font-size:13px;letter-spacing:2px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:16px;}
+.form-label{display:block;color:rgba(255,255,255,.65);font-size:12px;margin:16px 0 8px;}
+.form-input{
+    width:100%;height:47px;padding:0 14px;border:1px solid rgba(255,255,255,.17);
+    border-radius:10px;outline:none;background:rgba(255,255,255,.055);
+    color:#fff1c1;font-size:14px;
+}
+.form-input::placeholder{color:rgba(255,255,255,.28);}
+.form-input:focus{border-color:var(--gold2);box-shadow:0 0 14px rgba(242,204,118,.1);}
+.form-tip{color:rgba(255,255,255,.4);font-size:10px;line-height:1.8;margin-top:13px;}
+.form-buttons{display:flex;gap:10px;margin-top:23px;}
+.main-btn{
+    flex:1;height:46px;border:0;border-radius:25px;
+    background:linear-gradient(135deg,#fff1bf,#d5a744);
+    color:#241a08;font-size:13px;font-weight:bold;cursor:pointer;
+}
+.main-btn:disabled{opacity:.55;cursor:wait;}
+.cancel-btn{
+    width:100px;height:46px;border-radius:25px;
+    border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.06);color:#eee2c5;cursor:pointer;
+}
+.footer{
+    margin-top:80px;padding:45px 5% 25px;
+    background:linear-gradient(135deg,rgba(8,9,7,.96),rgba(15,13,9,.9));
+    border-top:1px solid rgba(242,204,118,.18);text-align:center;backdrop-filter:blur(20px);
+}
+.footer h2{color:var(--gold3);letter-spacing:5px;font-size:24px;}
+.footer p{color:#a99f89;margin-top:13px;font-size:12px;line-height:1.9;}
+.footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:27px auto;}
+.footer-links a{
+    color:#e8d5a5;padding:10px 20px;border:1px solid rgba(242,204,118,.2);
+    border-radius:25px;background:rgba(255,255,255,.045);font-size:12px;
+}
+.footer-links a:hover{color:#241a08;background:linear-gradient(135deg,#fff1bf,#d5a744);}
+.copyright{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;margin-top:25px;color:#827966;font-size:11px;}
+@media(max-width:1150px){
+    .nav-layout{grid-template-columns:125px 1fr 0;}
+    .nav-right{display:none;}
+    .nav-a{gap:2px;}
+    .nav-a a{padding:10px 9px;font-size:12px;}
+    .team-grid{grid-template-columns:repeat(5,minmax(0,1fr));}
+}
+@media(max-width:900px){
+    .team-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+    .player-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+}
+@media(max-width:760px){
+    .daohang{height:70px;padding:0 5%;}
+    .nav-layout{width:100%;display:flex;justify-content:space-between;}
+    .logo{padding:5px 10px;}
+    .logo-main{font-size:28px;}
+    .logo-sub{font-size:7px;}
+    .menu-button{display:flex;}
+    .nav-center{display:block;}
+    .nav-a{
+        display:none;position:absolute;top:64px;right:5%;width:255px;
+        flex-direction:column;align-items:stretch;border-radius:17px;
+        background:rgba(13,14,11,.98);border:1px solid rgba(242,204,118,.22);
+        padding:10px;box-shadow:0 15px 40px rgba(0,0,0,.5);
+    }
+    .nav-a a{text-align:center;font-size:13px;padding:12px;}
+    .menu-check:checked ~ .nav-center .nav-a{display:flex;}
+    .wrap{padding-top:25px;width:92%;}
+    .hero{padding:25px 5px 30px;}
+    .hero:before,.hero:after{width:10%;}
+    .sec-title{font-size:29px;letter-spacing:6px;}
+    .hero-tag{font-size:9px;letter-spacing:3px;}
+    .sec-subtitle{font-size:9px;letter-spacing:3px;}
+    .hero-note{font-size:11px;}
+    .stats{gap:8px;margin-bottom:23px;}
+    .stat-box{padding:15px 5px;border-radius:12px;}
+    .stat-number{font-size:24px;}
+    .stat-label{font-size:8px;letter-spacing:1px;}
+    .panel{padding:17px 13px;border-radius:16px;}
+    .panel-title{font-size:12px;letter-spacing:1px;}
+    .panel-desc{font-size:10px;margin-bottom:17px;}
+    .team-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;}
+    .team-card{padding:14px 5px 12px;border-radius:12px;}
+    .team-logo{width:55px;height:55px;font-size:13px;border-radius:14px;}
+    .team-cn{font-size:11px;}
+    .team-en{font-size:9px;}
+    .selected-team{padding:17px;margin:18px 0;gap:13px;}
+    .selected-team-logo{width:60px;height:60px;font-size:14px;border-radius:14px;}
+    .selected-team-info h2{font-size:18px;letter-spacing:1px;}
+    .selected-team-info p{font-size:9px;}
+    .player-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;}
+    .player-card{padding:13px 5px;border-radius:13px;}
+    .player-avatar{width:62px;height:62px;font-size:18px;margin-bottom:10px;}
+    .player-name{font-size:13px;}
+    .player-id{font-size:8px;}
+    .player-hint{font-size:8px;padding:4px 8px;margin-top:9px;}
+    .record-list{grid-template-columns:1fr;}
+    .records-heading{margin-top:35px;}
+    .records-heading h2{font-size:17px;letter-spacing:2px;}
+    .record-card{padding:16px;}
+    .footer{margin-top:60px;padding:35px 5% 22px;}
+    .footer h2{font-size:19px;letter-spacing:3px;}
+    .footer-links{gap:8px;}
+    .footer-links a{padding:9px 13px;font-size:11px;}
+}
+@media(max-width:390px){
+    .team-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+    .player-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .record-info{grid-template-columns:1fr;}
+    .modal-panel{padding:22px 16px;}
+}
+</style>
+</head>
+
+<body>
+<div class="daohang" id="navbar">
+    <div class="nav-layout">
+        <div class="logo">
+            <div class="logo-main">PEL</div>
+            <div class="logo-sub">PEACE ELITE LEAGUE</div>
+        </div>
+        <input type="checkbox" id="menu-check" class="menu-check">
+        <label for="menu-check" class="menu-button"><span></span><span></span><span></span></label>
+        <div class="nav-center">
+            <nav class="nav-a">
+                <a href="home.html">首页</a>
+                <a href="intro.html">赛事介绍</a>
+                <a href="players.html">在役选手</a>
+                <a href="knowledge.html">赛事知识</a>
+                <a href="photos.html">比赛照片</a>
+                <a href="team.html" class="active">主队关系</a>
+                <a href="transfer.html">转会挂牌</a>
+            </nav>
+        </div>
+        <div class="nav-right"><span>LOVE AND PEACE</span></div>
+    </div>
+</div>
+
+<main class="wrap">
+    <section class="hero">
+        <div class="hero-tag">✦ THE HOME OF PASSION ✦</div>
+        <h1 class="sec-title">PEL 主队关系</h1>
+        <div class="gold-line"></div>
+        <p class="sec-subtitle">MY FAVORITE CLUB / PLAYER RELATIONSHIP</p>
+        <p class="hero-note">选择你支持的战队，记录选手之间的心肝与好友关系。<br>每一份热爱，都值得被认真收藏。</p>
+    </section>
+
+    <section class="stats">
+        <div class="stat-box"><span class="stat-number" id="teamCount">22</span><span class="stat-label">CLUBS / 战队数量</span></div>
+        <div class="stat-box"><span class="stat-number" id="recordCount">0</span><span class="stat-label">RECORDS / 关系记录</span></div>
+        <div class="stat-box"><span class="stat-number" id="favoriteCount">0</span><span class="stat-label">FAVORITE / 我的主队</span></div>
+    </section>
+
+    <section class="glass panel">
+        <div class="panel-head">
+            <div class="panel-title">01 / CLUB SELECTION · 选择你的主队</div>
+            <div class="panel-index">PEL CLUBS</div>
+        </div>
+        <p class="panel-desc">点击战队徽标选择你的主队。默认展示前 6 支战队，展开后可以查看全部 22 支战队。</p>
+        <div class="team-grid" id="teamGrid"></div>
+        <div class="team-toggle-wrap">
+            <button type="button" class="team-toggle" id="teamToggle">点击展开全部战队 ↓</button>
+        </div>
+    </section>
+
+    <section class="glass selected-team" id="selectedTeam">
+        <div class="selected-team-logo" id="selectedTeamLogo">PEL</div>
+        <div class="selected-team-info">
+            <div class="selected-label">✦ MY FAVORITE CLUB</div>
+            <h2 id="selectedTeamName">请选择战队</h2>
+            <p id="selectedTeamEnglish">SELECT YOUR FAVORITE CLUB</p>
+        </div>
+    </section>
+
+    <section class="glass panel" id="playerSection" style="display:none;">
+        <div class="panel-head">
+            <div class="panel-title">02 / PLAYER SELECTION · 选择选手</div>
+            <div class="panel-index">PLAYERS</div>
+        </div>
+        <p class="panel-desc">点击选手头像，填写这位选手的心肝和好友姓名。提交后，所有访问网站的人都可以看到这条关系。</p>
+        <div class="player-grid" id="playerGrid"></div>
+    </section>
+
+    <div class="records-heading">
+        <h2>03 / PLAYER RELATIONSHIPS</h2>
+        <span id="recordSummary">全站共享选手关系</span>
+    </div>
+    <div class="status-line" id="databaseStatus">正在连接关系数据库……</div>
+    <section class="record-list" id="recordList"></section>
+</main>
+
+<div class="modal" id="relationModal">
+    <div class="modal-mask" id="modalMask"></div>
+    <div class="modal-panel">
+        <button class="modal-close" id="modalClose" type="button">×</button>
+        <div class="modal-player">
+            <div class="modal-avatar" id="modalAvatar">PEL</div>
+            <div>
+                <div class="modal-team-name" id="modalTeamName">PEL CLUB</div>
+                <div class="modal-player-name" id="modalPlayerName">选手姓名</div>
+                <div class="modal-player-id" id="modalPlayerId">PLAYER ID</div>
+            </div>
+        </div>
+        <div class="form-title">PLAYER RELATIONSHIP / 填写该选手的关系</div>
+
+        <label class="form-label" for="heartName">该选手的心肝</label>
+        <input class="form-input" id="heartName" type="text" maxlength="30" placeholder="请输入这位选手的心肝姓名">
+
+        <label class="form-label" for="friendName">该选手的好友</label>
+        <input class="form-input" id="friendName" type="text" maxlength="30" placeholder="请输入这位选手的好友姓名">
+
+        <p class="form-tip">
+            这里填写的是这位 PEL 选手对应的心肝和好友，不是填写者自己的关系。<br>
+            保存后会上传到共享数据库，其他访客也能看到。任何访客都可以修改这条记录，请认真填写。
+        </p>
+        <div class="form-buttons">
+            <button class="cancel-btn" id="cancelButton" type="button">取消</button>
+            <button class="main-btn" id="saveButton" type="button">保存并共享</button>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <h2>PEL LOVE AND PEACE</h2>
+    <p>记录每一份热爱，记录每一个冠军瞬间。</p>
+    <div class="footer-links">
+        <a href="https://www.baidu.com/s?wd=PEL和平精英职业联赛" target="_blank" rel="noopener noreferrer">PEL赛事资讯</a>
+        <a href="https://weibo.com/" target="_blank" rel="noopener noreferrer">微博</a>
+        <a href="https://gp.qq.com/" target="_blank" rel="noopener noreferrer">和平精英官网</a>
+        <a href="https://www.bilibili.com/" target="_blank" rel="noopener noreferrer">赛事视频</a>
+    </div>
+    <div class="copyright">
+        <p>本网站为个人交流学习记录网站，非PEL官方站点。</p>
+        <p>图片版权归原作者及相关赛事主办方所有。</p>
+        <p>© 2026 PEL记录 · Love and Peace</p>
+    </div>
+</footer>
+
+<script>
+/* ================= Supabase 配置 ================= */
+var SUPABASE_URL = "https://etqywdbsrfzkvlnibskh.supabase.co";
+var SUPABASE_KEY = "sb_publishable_WdHL5an-nvBfq2l2kt5cjQ_ldYxcI2N";
+var TABLE_URL = SUPABASE_URL + "/rest/v1/player_relationships";
+
+/* ================= 2026战队及选手名单 ================= */
+var teams = [
+{id:"4am",cn:"深圳4AM",en:"4AM",players:[["小锁","4AM·littleS"],["神森森","4AM·SSS"],["任","4AM·Ren"],["野桃","4AM·xxTao"],["mingskr","4AM·mingskr"]]},
+{id:"act",cn:"广东ACT",en:"ACT",players:[["殇璃","ACT·Sad"],["星尘","ACT·Xingc"],["心意","ACT·XINYI"],["DGZ","ACT·DGZ"],["叶柒","ACT·leaf"]]},
+{id:"ag",cn:"成都AG",en:"AG",players:[["子枫","AG·Maple"],["WuGod","AG·WuGod"],["仙崽","AG·XZZ"],["晚吟","AG·wy"],["司马光","AG·AGuang"],["空袭","AG·kxi"],["三七","AG·sq"],["领域","AG·Lyu"],["花花","AG·FlowerH"]]},
+{id:"crab",cn:"CRAB俱乐部",en:"CRAB",players:[["princess","Crab·princess"],["676","Crab·676"],["北斋","Crab·BBZ"],["98k","Crab·Kchuan"],["神辞","Crab·SC"]]},
+{id:"etk",cn:"ETK俱乐部",en:"ETK",players:[["李星云","ETK·lixinyun"],["与扬","ETK·Yang1"],["小C","ETK·C"],["Justin","ETK·Justin"],["心欣","ETK·FeiYaF"]]},
+{id:"hhg",cn:"青岛好汉",en:"HHG",players:[["诚C","HHG·cc"],["狼影","HHG·shadow"],["格子","HHG·Gz"],["微笑","HHG·Smile"],["小雾","HHG·XW"]]},
+{id:"jdg",cn:"北京JDG",en:"JDG",players:[["导师","JDG·Daoshi"],["Paraboy","JDG·Paraboy"],["梦杨","JDG·DreamY"],["江肖忍","JDG·Jiang"],["龙崽","JDG·Loongz"]]},
+{id:"kone",cn:"无锡KONE",en:"KONE",players:[["passion","KONE·passion"],["luck","KONE·luck"],["哲Z","KONE·zhez"],["苏楠","KONE·SuNan"],["小志Xz1","KONE·Xz1"],["Xin6","KONE·Xin6"],["欣阳","KONE·Xyang"]]},
+{id:"ksg",cn:"杭州KSG",en:"KSG",players:[["天宇","KSG·TianYu"],["吒宝","KSG·ZBoy"],["北鸢","KSG·BeiYuan"],["踢馆","KSG·TiGuan"],["枪神","KSG·crackshot"],["沫竹","KSG·Bamboo"]]},
+{id:"lgd",cn:"杭州LGD",en:"LGD",players:[["天","LGD·Tian"],["仔仔","LGD·zz"],["龙碧霞","LGD·RuruTia"],["花傲天","LGD·Flora"],["为歌","LGD·WeiGe"],["猫猫","LGD·MvM"],["阿福","LGD·Afu"],["凌杀","LGD·LingS"]]},
+{id:"ltg",cn:"南京LTG",en:"LTG",players:[["凌儿","LTG·Ling2"],["Remember","LTG·Remember"],["魏无羡","LTG·Wwx"],["安颜","LTG·Anyan"],["磊仔","LTG·Rock"]]},
+{id:"nv",cn:"福州NOVA",en:"NOVA",players:[["77H","NV·77H"],["盒酱","NV·Sauce"],["Ruoxu","NV·Ruoxu"],["Ydd","NV·Ydd"],["夏","NV·Summer"]]},
+{id:"rsg",cn:"浙江RSG",en:"RSG",players:[["染尘","RSG·RanChen"],["无痕","RSG·Trace"],["闪电","RSG·Lightning"],["Order","RSG·Order"],["瑞RR","RSG·Rrrr"],["挽风","RSG·WanF"]]},
+{id:"rw",cn:"RW俱乐部",en:"RW",players:[["梓熙","RW·zx1"],["黑马","RW·J1nx"],["混沌","RW·HD"],["旧爱","RW·Oldlove"],["玖宝","RW·Jiubao"]]},
+{id:"ste",cn:"深圳STE",en:"STE",players:[["芷田","STE·zhitian"],["枫栩","STE·Fengxu"],["半兮","STE·BANXI"],["86","STE·SBaliu"],["自然灿","STE·Acan"],["野猫","STE·wildcat"]]},
+{id:"tjb",cn:"宜春童家堡",en:"TJB",players:[["锦鲤","TJB·Koi"],["白小纯","TJB·Long"],["星Y","TJB·xy"],["OnlyS","TJB·OnlyS"],["利威尔","TJB·LWE"]]},
+{id:"tc",cn:"广州TC",en:"TC",players:[["wyy","TC·wyy"],["幕阳","TC·幕阳"],["ZXiaoWen","TC·ZXiaoWen"],["Alan","TC·Alan"],["Tian","TC·Tianskr"]]},
+{id:"tec",cn:"湖南TEC",en:"TEC",players:[["King","TEC·King"],["咚咚","TEC·dong"],["易枫","TEC·YiFeng"],["qc","TEC·QC"],["路飞","TEC·Luffy"],["33Svan","TEC·33Svan"]]},
+{id:"tt",cn:"广州TT",en:"TT",players:[["Jimmy","TT·Jimmy"],["阿杰","TT·AJay"],["北陌","TT·BeiMo"],["派大兴","TT·Xing"],["清醒","TT·awake"],["秋水","TT·water"],["思婷","TT·SiTing"]]},
+{id:"tianba",cn:"天霸俱乐部",en:"TIANBA",players:[["麋鹿","Tianba·MiLu"],["青稚","Tianba·Qzz"],["浅唱","Tianba·shallow"],["Aching","Tianba·Aching"],["雕稳健","Tianba·Eagle"]]},
+{id:"vs",cn:"江苏VS",en:"VS",players:[["昊昊","VS·haohao"],["LoongSkr","VS·LoongSkr"],["阿清","VS·lean"],["星酱","VS·Luv"],["木艮","VS·Mugen"]]},
+{id:"wbg",cn:"北京WBG",en:"WBG",players:[["SuKi","WBG·SuKi"],["欣楠","WBG·XinN"],["BAY","WBG·BAY"],["Suk","WBG·Suk"],["珊志","WBG·33z"]]}
+];
+
+/* ================= 页面状态 ================= */
+var FAVORITE_KEY = "PEL_FAVORITE_TEAM_2026";
+var selectedTeam = "";
+var currentPlayer = null;
+var allRecords = [];
+var teamsExpanded = false;
+
+function getTeam(id){
+    return teams.find(function(t){return t.id===id;}) || null;
+}
+function getInitial(name){
+    if(!name)return "PEL";
+    return name.length>3?name.substring(0,2):name;
+}
+function setStatus(message,isError){
+    var el=document.getElementById("databaseStatus");
+    el.textContent=message;
+    el.className=isError?"status-line error":"status-line";
+}
+function loadFavorite(){
+    try{return localStorage.getItem(FAVORITE_KEY)||"";}catch(e){return "";}
+}
+function saveFavorite(id){
+    try{localStorage.setItem(FAVORITE_KEY,id);}catch(e){}
+}
+function headers(extra){
+    var h={
+        "apikey":SUPABASE_KEY,
+        "Authorization":"Bearer "+SUPABASE_KEY
+    };
+    if(extra){
+        Object.keys(extra).forEach(function(k){h[k]=extra[k];});
+    }
+    return h;
+}
+
+/* ================= 从云端读取关系 ================= */
+async function loadRecords(){
+    if(!SUPABASE_KEY || SUPABASE_KEY==="YOUR_SUPABASE_PUBLISHABLE_KEY"){
+        setStatus("请先在代码中填写 Supabase Publishable key。",true);
+        allRecords=[];
+        renderRecords();
+        updateStats();
+        return;
+    }
+
+    setStatus("正在从云端读取全站选手关系……");
+    try{
+        var response=await fetch(TABLE_URL+"?select=*&order=created_at.desc",{
+            method:"GET",
+            headers:headers()
+        });
+        if(!response.ok){
+            var errorText=await response.text();
+            throw new Error(errorText || ("HTTP "+response.status));
+        }
+        var data=await response.json();
+        allRecords=data.map(function(row){
+            var team=getTeam(row.team_id);
+            return {
+                teamId:row.team_id,
+                teamName:team?team.cn:row.team_id,
+                teamEnglish:team?team.en:row.team_id,
+                playerName:row.player_name,
+                playerId:row.player_id,
+                heartName:row.heart_name||"",
+                friendName:row.friend_name||"",
+                updatedAt:row.created_at||""
+            };
+        });
+        setStatus("云端连接成功 · 已加载 "+allRecords.length+" 条全站共享关系");
+        renderRecords();
+        updateStats();
+    }catch(error){
+        console.error("读取 Supabase 失败：",error);
+        setStatus("云端读取失败："+error.message+"。请检查数据库配置和访问策略。",true);
+        allRecords=[];
+        renderRecords();
+        updateStats();
+    }
+}
+
+/* ================= 保存到云端 ================= */
+async function saveRelation(){
+    if(!currentPlayer){
+        alert("请先选择选手。");
+        return;
+    }
+    if(!SUPABASE_KEY || SUPABASE_KEY==="YOUR_SUPABASE_PUBLISHABLE_KEY"){
+        alert("请先在代码中填写 Supabase Publishable key。");
+        return;
+    }
+
+    var heart=document.getElementById("heartName").value.trim();
+    var friend=document.getElementById("friendName").value.trim();
+
+    if(!heart&&!friend){
+        alert("请至少填写一项关系信息。");
+        return;
+    }
+
+    var saveButton=document.getElementById("saveButton");
+    saveButton.disabled=true;
+    saveButton.textContent="正在保存……";
+
+    var payload={
+        team_id:currentPlayer.teamId,
+        player_id:currentPlayer.playerId,
+        player_name:currentPlayer.playerName,
+        heart_name:heart,
+        friend_name:friend
+    };
+
+    try{
+        var response=await fetch(TABLE_URL+"?on_conflict=team_id,player_id",{
+            method:"POST",
+            headers:headers({
+                "Content-Type":"application/json",
+                "Prefer":"resolution=merge-duplicates,return=representation"
+            }),
+            body:JSON.stringify(payload)
+        });
+
+        if(!response.ok){
+            var errorText=await response.text();
+            throw new Error(errorText || ("HTTP "+response.status));
+        }
+
+        closeModal();
+        await loadRecords();
+        alert("关系已保存到云端！其他访客也可以看到这条记录。");
+    }catch(error){
+        console.error("保存 Supabase 失败：",error);
+        alert("保存失败："+error.message+"。请检查 Supabase 表结构、RLS 策略和网络连接。");
+    }finally{
+        saveButton.disabled=false;
+        saveButton.textContent="保存并共享";
+    }
+}
+
+/* ================= 战队显示 ================= */
+function renderTeams(){
+    var box=document.getElementById("teamGrid");
+    box.innerHTML="";
+
+    teams.forEach(function(team,index){
+        if(!teamsExpanded && index>=6)return;
+
+        var card=document.createElement("div");
+        card.className="team-card";
+        if(selectedTeam===team.id)card.classList.add("active");
+
+        var logo=document.createElement("div");
+        logo.className="team-logo";
+        var img=document.createElement("img");
+        img.src="tupian/logo_"+team.id+".jpg";
+        img.alt=team.en;
+        img.onerror=function(){
+            logo.textContent=team.en.substring(0,4);
+        };
+        logo.appendChild(img);
+
+        var cn=document.createElement("div");
+        cn.className="team-cn";
+        cn.textContent=team.cn;
+
+        var en=document.createElement("div");
+        en.className="team-en";
+        en.textContent=team.en;
+
+        card.appendChild(logo);
+        card.appendChild(cn);
+        card.appendChild(en);
+        card.onclick=function(){selectTeam(team.id);};
+        box.appendChild(card);
+    });
+
+    var toggle=document.getElementById("teamToggle");
+    toggle.textContent=teamsExpanded?"收起战队列表 ↑":"点击展开全部战队 ↓";
+}
+document.getElementById("teamToggle").onclick=function(){
+    teamsExpanded=!teamsExpanded;
+    renderTeams();
+};
+
+function selectTeam(id){
+    var team=getTeam(id);
+    if(!team)return;
+    selectedTeam=id;
+    saveFavorite(id);
+    renderTeams();
+    renderSelectedTeam();
+    renderPlayers();
+    document.getElementById("playerSection").style.display="block";
+    if(window.innerWidth<760){
+        setTimeout(function(){
+            document.getElementById("selectedTeam").scrollIntoView({behavior:"smooth",block:"center"});
+        },100);
+    }
+    updateStats();
+}
+
+function renderSelectedTeam(){
+    var team=getTeam(selectedTeam);
+    var box=document.getElementById("selectedTeam");
+    if(!team){box.classList.remove("show");return;}
+    box.classList.add("show");
+
+    var logo=document.getElementById("selectedTeamLogo");
+    logo.textContent="";
+    var img=new Image();
+    img.onload=function(){
+        logo.textContent="";
+        logo.appendChild(img);
+    };
+    img.onerror=function(){logo.textContent=team.en;};
+    img.src="tupian/logo_"+team.id+".jpg";
+
+    document.getElementById("selectedTeamName").textContent=team.cn;
+    document.getElementById("selectedTeamEnglish").textContent=team.en+" / SELECTED CLUB";
+}
+
+/* ================= 选手显示 ================= */
+function renderPlayers(){
+    var team=getTeam(selectedTeam);
+    var grid=document.getElementById("playerGrid");
+    grid.innerHTML="";
+    if(!team)return;
+
+    team.players.forEach(function(player,index){
+        var card=document.createElement("div");
+        card.className="player-card";
+
+        var avatar=document.createElement("div");
+        avatar.className="player-avatar";
+        var img=document.createElement("img");
+        img.src="tupian/players/"+team.id+"_"+(index+1)+".jpg";
+        img.alt=player[0];
+        img.onerror=function(){avatar.textContent=getInitial(player[0]);};
+        avatar.appendChild(img);
+
+        var name=document.createElement("div");
+        name.className="player-name";
+        name.textContent=player[0];
+
+        var gameId=document.createElement("div");
+        gameId.className="player-id";
+        gameId.textContent=player[1];
+
+        var hint=document.createElement("div");
+        hint.className="player-hint";
+        var record=allRecords.find(function(r){
+            return r.teamId===team.id&&r.playerId===player[1];
+        });
+        hint.textContent=record?"✦ 已有共享关系 · 点击查看/修改":"✦ 点击填写选手关系";
+
+        card.appendChild(avatar);
+        card.appendChild(name);
+        card.appendChild(gameId);
+        card.appendChild(hint);
+        card.onclick=function(){openRelation(team,player,index);};
+        grid.appendChild(card);
+    });
+}
+
+/* ================= 关系填写弹窗 ================= */
+function findRecord(teamId,playerId){
+    return allRecords.find(function(r){
+        return r.teamId===teamId&&r.playerId===playerId;
+    })||null;
+}
+
+function openRelation(team,player,index){
+    currentPlayer={
+        teamId:team.id,
+        teamName:team.cn,
+        teamEnglish:team.en,
+        playerName:player[0],
+        playerId:player[1],
+        index:index
+    };
+
+    var record=findRecord(team.id,player[1]);
+    document.getElementById("modalAvatar").textContent=getInitial(player[0]);
+    document.getElementById("modalTeamName").textContent=team.en;
+    document.getElementById("modalPlayerName").textContent=player[0];
+    document.getElementById("modalPlayerId").textContent=player[1];
+    document.getElementById("heartName").value=record?record.heartName:"";
+    document.getElementById("friendName").value=record?record.friendName:"";
+
+    document.getElementById("relationModal").classList.add("show");
+    document.body.style.overflow="hidden";
+    setTimeout(function(){document.getElementById("heartName").focus();},100);
+}
+
+function closeModal(){
+    document.getElementById("relationModal").classList.remove("show");
+    document.body.style.overflow="";
+    currentPlayer=null;
+}
+
+/* ================= 关系记录展示 ================= */
+function renderRecords(){
+    var box=document.getElementById("recordList");
+    box.innerHTML="";
+
+    if(allRecords.length===0){
+        var empty=document.createElement("div");
+        empty.className="record-empty glass";
+        empty.textContent="✦ 目前还没有共享关系记录。选择一支战队，点击选手头像，添加第一条关系吧。";
+        box.appendChild(empty);
+        document.getElementById("recordSummary").textContent="等待第一条全站共享记录";
+        return;
+    }
+
+    document.getElementById("recordSummary").textContent="全站共享 "+allRecords.length+" 条选手关系";
+
+    allRecords.forEach(function(record){
+        var card=document.createElement("article");
+        card.className="record-card";
+
+        var top=document.createElement("div");
+        top.className="record-top";
+
+        var avatar=document.createElement("div");
+        avatar.className="record-avatar";
+        avatar.textContent=getInitial(record.playerName);
+
+        var info=document.createElement("div");
+        var player=document.createElement("div");
+        player.className="record-player";
+        player.textContent=record.playerName;
+
+        var team=document.createElement("div");
+        team.className="record-team";
+        team.textContent=record.teamEnglish+" / "+record.teamName;
+
+        info.appendChild(player);
+        info.appendChild(team);
+        top.appendChild(avatar);
+        top.appendChild(info);
+
+        var fields=document.createElement("div");
+        fields.className="record-info";
+
+        var heart=document.createElement("div");
+        heart.className="record-field";
+        var heartLabel=document.createElement("div");
+        heartLabel.className="record-label";
+        heartLabel.textContent="该选手的心肝";
+        var heartValue=document.createElement("div");
+        heartValue.className="record-value";
+        heartValue.textContent=record.heartName||"暂未填写";
+        heart.appendChild(heartLabel);
+        heart.appendChild(heartValue);
+
+        var friend=document.createElement("div");
+        friend.className="record-field";
+        var friendLabel=document.createElement("div");
+        friendLabel.className="record-label";
+        friendLabel.textContent="该选手的好友";
+        var friendValue=document.createElement("div");
+        friendValue.className="record-value";
+        friendValue.textContent=record.friendName||"暂未填写";
+        friend.appendChild(friendLabel);
+        friend.appendChild(friendValue);
+
+        fields.appendChild(heart);
+        fields.appendChild(friend);
+
+        var actions=document.createElement("div");
+        actions.className="record-actions";
+        var edit=document.createElement("button");
+        edit.type="button";
+        edit.className="small-btn";
+        edit.textContent="修改这位选手的关系";
+
+        edit.onclick=function(){
+            var teamData=getTeam(record.teamId);
+            if(!teamData)return;
+            var playerData=null;
+            var playerIndex=0;
+            for(var j=0;j<teamData.players.length;j++){
+                if(teamData.players[j][1]===record.playerId){
+                    playerData=teamData.players[j];
+                    playerIndex=j;
+                    break;
+                }
+            }
+            if(playerData){
+                selectTeam(record.teamId);
+                openRelation(teamData,playerData,playerIndex);
+                document.getElementById("selectedTeam").scrollIntoView({behavior:"smooth",block:"center"});
+            }
+        };
+        actions.appendChild(edit);
+
+        card.appendChild(top);
+        card.appendChild(fields);
+        card.appendChild(actions);
+        box.appendChild(card);
+    });
+}
+
+/* ================= 数量统计 ================= */
+function updateStats(){
+    document.getElementById("teamCount").textContent=teams.length;
+    document.getElementById("recordCount").textContent=allRecords.length;
+    document.getElementById("favoriteCount").textContent=selectedTeam?1:0;
+}
+
+/* ================= 事件绑定 ================= */
+document.getElementById("saveButton").onclick=saveRelation;
+document.getElementById("cancelButton").onclick=closeModal;
+document.getElementById("modalClose").onclick=closeModal;
+document.getElementById("modalMask").onclick=closeModal;
+
+document.addEventListener("keydown",function(event){
+    if(event.key==="Escape")closeModal();
+});
+
+var navbar=document.getElementById("navbar");
+window.addEventListener("scroll",function(){
+    if(window.scrollY>30)navbar.classList.add("scrolled");
+    else navbar.classList.remove("scrolled");
+});
+
+var menuCheck=document.getElementById("menu-check");
+var navLinks=document.querySelectorAll(".nav-a a");
+for(var n=0;n<navLinks.length;n++){
+    navLinks[n].onclick=function(){menuCheck.checked=false;};
+}
+
+/* ================= 页面初始化 ================= */
+selectedTeam=loadFavorite();
+if(selectedTeam&&!getTeam(selectedTeam))selectedTeam="";
+
+renderTeams();
+renderSelectedTeam();
+
+if(selectedTeam){
+    renderPlayers();
+    document.getElementById("playerSection").style.display="block";
+}
+
+renderRecords();
+updateStats();
+loadRecords();
+
+/* 每隔 30 秒重新读取一次云端关系，更新其他访客提交的内容 */
+setInterval(loadRecords,30000);
+</script>
+</body>
+</html>

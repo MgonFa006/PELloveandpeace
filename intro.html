@@ -1,194 +1,913 @@
+
 <!DOCTYPE html>
-<html lang="en">
- <head>
- <meta charset="UTF-8">
-  <meta name="Generator" content="EditPlus®">
-  <meta name="Author" content="">
-  <meta name="Keywords" content="">
-  <meta name="Description" content="">
- <title>赛事介绍 · 俱乐部与选手</title>
-  <style>
-*{ margin:0; padding:0; box-sizing:border-box; }
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="Author" content="麻攻">
+<meta name="Description" content="PEL和平精英职业联赛介绍、国内外赛事及职业俱乐部选手资料">
+<title>赛事介绍 · PEL LOVE AND PEACE</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{scroll-behavior:smooth;}
+
 body{
-  background-color:#000000;
-  color:#f4c85a;
-  background-image:url("tupian/1.jpg");
-  background-size:cover;
-  background-position:center top;
-  background-attachment:fixed;
-  background-repeat:no-repeat;
+    background:#080705 url("tupian/1.jpg") center top / cover fixed no-repeat;
+    color:#f4e5bd;
+    font-family:"Microsoft YaHei",Arial,sans-serif;
+    overflow-x:hidden;
+    min-height:100vh;
 }
-@keyframes metalFlow{
-  from{ background-position:0 0, 0% 0; }
-  to  { background-position:0 0, 250% 0; }
-}
-/* 导航 */
+
+a{text-decoration:none;}
+
+/* ================= 首页原版导航栏：保持不变 ================= */
+
 .daohang{
-  background-color:#14100a;
-  height:75px; line-height:75px;
-  border-bottom:3px solid;
-  border-image:linear-gradient(135deg,#5a3d0e,#c99a3a,#fff6d8,#f4c85a,#8a6516,#c99a3a,#fff6d8) 1;
+    width:100%;
+    height:86px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(8,7,5,0.35);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    transition:0.3s;
 }
-.box{ width:92%; max-width:1100px; margin:0 auto; }
-.logo{ float:left; height:75px; line-height:75px; }
-.logo img{ height:120px; vertical-align:middle; border:none; }
-.nav-a{ float:right; }
+
+.daohang.scrolled{
+    background:rgba(8,7,5,0.88);
+    border-bottom:1px solid rgba(255,255,255,0.13);
+}
+
+.nav-layout{
+    width:94%;
+    max-width:1500px;
+    height:100%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:180px 1fr 180px;
+    align-items:center;
+}
+
+/* 文字版PEL Logo */
+
+.logo{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:flex-start;
+    width:fit-content;
+    padding:7px 13px;
+    border-left:2px solid rgba(244,200,90,0.8);
+}
+
+.logo-main{
+    font-family:Arial,sans-serif;
+    font-size:34px;
+    font-weight:900;
+    line-height:1;
+    letter-spacing:5px;
+    background:linear-gradient(135deg,#fff8dc 5%,#f4d98e 35%,#c99a3a 65%,#fff0bd 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    filter:drop-shadow(0 2px 7px rgba(244,200,90,0.3));
+}
+
+.logo-sub{
+    margin-top:5px;
+    color:rgba(238,220,177,0.72);
+    font-size:8px;
+    letter-spacing:2px;
+    white-space:nowrap;
+}
+
+/* 导航胶囊 */
+
+.nav-center{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.nav-a{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    padding:7px;
+    border-radius:50px;
+    background:linear-gradient(135deg,rgba(255,255,255,0.14),rgba(255,255,255,0.045));
+    border:1px solid rgba(255,255,255,0.22);
+    box-shadow:inset 0 1px 2px rgba(255,255,255,0.23),0 8px 30px rgba(0,0,0,0.3);
+    backdrop-filter:blur(25px);
+    -webkit-backdrop-filter:blur(25px);
+}
+
 .nav-a a{
-  color:#f4c85a; text-decoration:none; font-size:18px;
-  font-family:"Arial","Microsoft YaHei",sans-serif; letter-spacing:3px;
-  margin-left:35px; text-shadow:0 0 6px rgba(244,200,90,0.4);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    color:#eee8d6;
+    font-size:13px;
+    padding:12px 17px;
+    border-radius:30px;
+    white-space:nowrap;
+    transition:0.3s;
 }
+
 .nav-a a:hover{
-  color:#fff; text-decoration:none;
-  text-shadow:0 0 8px #f4c85a, 0 0 18px #c99a3a, 0 0 32px #8a6516;
+    color:#fff;
+    background:rgba(244,200,90,0.17);
+    box-shadow:0 0 16px rgba(244,200,90,0.22);
 }
-.nav-a a.active{ color:#fff; text-shadow:0 0 10px #f4c85a; }
 
-/* 主体容器 */
-.wrap{ width:96%; max-width:1300px; margin:30px auto 60px; }
+.nav-a a.active{
+    color:#211707;
+    font-weight:bold;
+    background:linear-gradient(135deg,#fff3c2,#f4c85a,#c99a3a);
+    box-shadow:0 0 15px rgba(244,200,90,0.25);
+}
+
+/* 右侧装饰 */
+
+.nav-right{
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+}
+
+.nav-right span{
+    color:rgba(238,220,177,0.55);
+    font-size:10px;
+    letter-spacing:2px;
+}
+
+.menu-check{display:none;}
+
+.menu-button{
+    display:none;
+    width:43px;
+    height:43px;
+    border:1px solid rgba(255,255,255,0.25);
+    border-radius:50%;
+    cursor:pointer;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:5px;
+    background:rgba(255,255,255,0.1);
+}
+
+.menu-button span{
+    width:18px;
+    height:2px;
+    background:#f4c85a;
+}
+
+/* ================= 主体通用区域 ================= */
+
+:root{
+    --gold:#f4c85a;
+    --gold2:#c99a3a;
+}
+
+.wrap{
+    width:94%;
+    max-width:1320px;
+    margin:0 auto;
+    padding-top:45px;
+    padding-bottom:60px;
+}
+
 .sec-title{
-  text-align:center; color:#f4c85a; font-size:34px;
-  text-shadow:0 0 8px #c99a3a; margin:24px 0 18px;
+    text-align:center;
+    color:#f4d98e;
+    font-size:36px;
+    font-weight:700;
+    letter-spacing:7px;
+    margin:45px 0 0;
+    line-height:1.5;
+    text-shadow:0 0 18px rgba(201,154,58,0.6);
 }
 
-/* 第一个框：联赛简介 */
+.sec-subtitle{
+    text-align:center;
+    color:#aaa18e;
+    font-size:13px;
+    letter-spacing:4px;
+    margin-top:5px;
+    margin-bottom:0;
+    line-height:1.8;
+}
+
+.gold-line{
+    width:90px;
+    height:3px;
+    margin:14px auto 30px;
+    background:linear-gradient(90deg,transparent,#fff0b0,#c99a3a,transparent);
+    box-shadow:0 0 12px rgba(244,200,90,0.35);
+}
+
+/* ================= 液态玻璃卡片 ================= */
+
+.glass{
+    position:relative;
+    border:1px solid rgba(255,255,255,0.23);
+    border-radius:25px;
+    background:linear-gradient(135deg,rgba(255,255,255,0.13),rgba(255,255,255,0.045) 48%,rgba(201,154,58,0.08));
+    backdrop-filter:blur(25px);
+    -webkit-backdrop-filter:blur(25px);
+    box-shadow:inset 0 1px 2px rgba(255,255,255,0.25),0 18px 50px rgba(0,0,0,0.38),0 0 30px rgba(201,154,58,0.08);
+    overflow:hidden;
+}
+
+.glass:before{
+    content:"";
+    position:absolute;
+    left:8%;
+    top:0;
+    width:84%;
+    height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,0.65),transparent);
+    pointer-events:none;
+}
+
+/* ================= PEL简介 ================= */
+
 .intro-box{
-  border:3px solid transparent;
-  background:
-    linear-gradient(rgba(18,13,4,0.88),rgba(18,13,4,0.88)) padding-box,
-    linear-gradient(135deg,#5a3d0e,#c99a3a,#fff6d8,#f4c85a,#8a6516,#c99a3a,#fff6d8,#5a3d0e) border-box;
-  background-size:100% 100%, 250% 100%;
-  animation:metalFlow 5s linear infinite;
-  box-shadow:0 0 16px rgba(201,154,58,0.7);
-  padding:26px 28px;
-  clip-path: polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));
+    padding:40px 45px;
 }
-.intro-box p{ font-size:19px; line-height:1.9; color:#eee8d6; }
 
-/* 第二个框：俱乐部面板（左右分栏） */
+.intro-label{
+    color:var(--gold);
+    font-size:12px;
+    letter-spacing:4px;
+    margin-bottom:20px;
+}
+
+.intro-box p{
+    color:#eee5d2;
+    font-size:16px;
+    line-height:2.2;
+    text-align:justify;
+}
+
+.intro-highlight{
+    color:var(--gold);
+    font-weight:bold;
+}
+
+/* ================= 国内外赛事 ================= */
+
+.event-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+}
+
+.event-card{
+    padding:32px;
+    min-height:320px;
+    transition:transform 0.3s,border-color 0.3s;
+}
+
+.event-card:hover{
+    transform:translateY(-5px);
+    border-color:rgba(244,200,90,0.5);
+}
+
+.event-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:25px;
+}
+
+.event-number{
+    color:rgba(244,200,90,0.4);
+    font-size:42px;
+    font-weight:900;
+}
+
+.event-tag{
+    color:var(--gold);
+    border:1px solid rgba(244,200,90,0.4);
+    border-radius:30px;
+    padding:7px 15px;
+    font-size:12px;
+    letter-spacing:2px;
+}
+
+.event-card h3{
+    color:#fff3c9;
+    font-size:25px;
+    letter-spacing:2px;
+    margin-bottom:17px;
+}
+
+.event-card p{
+    color:rgba(255,255,255,0.82);
+    font-size:15px;
+    line-height:1.9;
+}
+
+.event-list{
+    list-style:none;
+    margin-top:20px;
+}
+
+.event-list li{
+    position:relative;
+    padding:10px 0 10px 19px;
+    border-top:1px solid rgba(255,255,255,0.1);
+    color:rgba(255,255,255,0.85);
+    font-size:14px;
+}
+
+.event-list li:before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:18px;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 8px var(--gold);
+}
+
+.event-note{
+    margin-top:20px;
+    color:rgba(255,255,255,0.48);
+    font-size:12px;
+    line-height:1.7;
+}
+
+/* ================= 俱乐部区域 ================= */
+
 .club-panel{
-  margin-top:30px;
-  border:3px solid transparent;
-  background:
-    linear-gradient(rgba(18,13,4,0.88),rgba(18,13,4,0.88)) padding-box,
-    linear-gradient(135deg,#5a3d0e,#c99a3a,#fff6d8,#f4c85a,#8a6516,#c99a3a,#fff6d8,#5a3d0e) border-box;
-  background-size:100% 100%, 250% 100%;
-  animation:metalFlow 5s linear infinite;
-  box-shadow:0 0 16px rgba(201,154,58,0.7);
-  overflow:hidden;
-  clip-path: polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));
+    display:grid;
+    grid-template-columns:270px minmax(0,1fr);
+    min-height:620px;
 }
-/* 左侧俱乐部列表 */
+
 .club-list{
-  float:left; width:280px; height:100%;
-  max-height:620px; overflow-y:auto;
-  padding:18px 14px;
-  border-right:2px solid rgba(201,154,58,0.5);
+    padding:20px 15px;
+    border-right:1px solid rgba(255,255,255,0.12);
+    max-height:720px;
+    overflow-y:auto;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(201,154,58,0.6) transparent;
 }
+
+.list-heading{
+    color:rgba(255,255,255,0.5);
+    font-size:11px;
+    letter-spacing:3px;
+    padding:4px 10px 18px;
+}
+
 .team-item{
-  display:flex; align-items:center; gap:12px;
-  padding:12px 14px; margin-bottom:10px;
-  border:2px solid rgba(201,154,58,0.5);
-  background:rgba(20,15,5,0.8);
-  cursor:pointer; color:#f4c85a;
-  font-size:18px; font-weight:bold; letter-spacing:1px;
-  transition:all .15s;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    width:100%;
+    padding:11px 12px;
+    margin-bottom:8px;
+    border:1px solid rgba(255,255,255,0.09);
+    border-radius:13px;
+    background:rgba(255,255,255,0.045);
+    color:rgba(255,255,255,0.85);
+    cursor:pointer;
+    font-size:15px;
+    font-weight:bold;
+    text-align:left;
+    transition:0.25s;
 }
-.team-item:hover{ border-color:#f4c85a; color:#fff; }
+
+.team-item:hover{
+    border-color:rgba(244,200,90,0.4);
+    background:rgba(244,200,90,0.08);
+    color:#fff;
+    transform:translateX(3px);
+}
+
 .team-item.active{
-  background:#c99a3a; color:#000; border-color:#fff6d8;
+    color:#fff3c9;
+    border-color:rgba(244,200,90,0.65);
+    background:linear-gradient(110deg,rgba(201,154,58,0.24),rgba(255,255,255,0.05));
+    box-shadow:inset 3px 0 var(--gold),0 0 18px rgba(201,154,58,0.1);
 }
+
 .tlogo{
-  width:44px; height:44px; flex:none;
-  border:1px solid rgba(201,154,58,0.6); border-radius:6px;
-  background:#0a0803; object-fit:cover;
+    width:42px;
+    height:42px;
+    flex:none;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.17);
+    background:rgba(0,0,0,0.35);
+    object-fit:cover;
 }
-/* 右侧详情 */
-.club-detail{ float:right; width:calc(100% - 280px); padding:26px 28px; }
+
+.team-fallback{
+    width:42px;
+    height:42px;
+    flex:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:10px;
+    background:rgba(201,154,58,0.14);
+    border:1px solid rgba(201,154,58,0.3);
+    color:var(--gold);
+    font-size:12px;
+    font-weight:bold;
+}
+
+.club-detail{
+    min-width:0;
+    padding:35px;
+}
+
+.detail-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-bottom:15px;
+}
+
 .club-detail h3{
-  font-size:28px; color:#f4c85a; margin-bottom:12px;
-  text-shadow:0 0 10px #c99a3a;
+    color:var(--gold);
+    font-size:27px;
+    letter-spacing:2px;
 }
-.cintro{ font-size:18px; line-height:1.8; color:#eee8d6; margin-bottom:20px; }
-table.players{ width:100%; border-collapse:collapse; }
-table.players th, table.players td{
-  border:1px solid rgba(201,154,58,0.55);
-  padding:11px 14px; font-size:17px; text-align:left;
-  color:#eee8d6;
+
+.club-city{
+    color:rgba(255,255,255,0.6);
+    font-size:12px;
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:30px;
+    padding:7px 13px;
+    white-space:nowrap;
 }
-table.players th{ color:#f4c85a; background:rgba(46,32,10,0.6); letter-spacing:1px; }
-table.players td b{ color:#fff6d8; }
+
+.cintro{
+    color:rgba(255,255,255,0.78);
+    font-size:15px;
+    line-height:1.9;
+    margin-bottom:25px;
+}
+
+.roster-heading{
+    color:var(--gold);
+    font-size:13px;
+    letter-spacing:3px;
+    margin-bottom:13px;
+}
+
+.table-wrap{
+    width:100%;
+    overflow-x:auto;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.12);
+}
+
+table.players{
+    width:100%;
+    min-width:590px;
+    border-collapse:collapse;
+}
+
+table.players th,
+table.players td{
+    padding:15px 14px;
+    border-bottom:1px solid rgba(255,255,255,0.09);
+    text-align:left;
+    font-size:14px;
+    color:rgba(255,255,255,0.85);
+    white-space:nowrap;
+}
+
+table.players th{
+    color:var(--gold);
+    background:rgba(201,154,58,0.12);
+    font-size:13px;
+    letter-spacing:1px;
+}
+
+table.players tr:last-child td{border-bottom:none;}
+
+table.players tbody tr{transition:background 0.2s;}
+
+table.players tbody tr:hover{background:rgba(244,200,90,0.07);}
+
+table.players td b{color:#fff3c9;}
+
+.roster-tip{
+    margin-top:18px;
+    color:rgba(255,255,255,0.45);
+    font-size:12px;
+    line-height:1.7;
+}
+
+/* ================= 首页原版 Footer：保持不变 ================= */
+
+.footer{
+    margin-top:90px;
+    padding:45px 5% 25px;
+    background:linear-gradient(135deg,rgba(10,9,7,0.88),rgba(15,12,8,0.76));
+    border-top:1px solid rgba(255,255,255,0.18);
+    text-align:center;
+    backdrop-filter:blur(25px);
+    -webkit-backdrop-filter:blur(25px);
+}
+
+.footer h2{
+    color:#f4d98e;
+    letter-spacing:5px;
+    font-size:25px;
+    text-shadow:0 0 15px rgba(201,154,58,0.35);
+}
+
+.footer p{
+    color:#b0a58e;
+    margin-top:13px;
+    font-size:13px;
+    line-height:1.8;
+}
+
+.footer-links{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin:28px auto;
+}
+
+.footer-links a{
+    color:#e8d5a5;
+    padding:11px 22px;
+    border:1px solid rgba(255,255,255,0.22);
+    border-radius:25px;
+    background:rgba(255,255,255,0.07);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    transition:0.3s;
+}
+
+.footer-links a:hover{
+    color:#241a08;
+    background:linear-gradient(135deg,#fff1bf,#d5a744);
+    box-shadow:0 0 18px rgba(244,200,90,0.3);
+}
+
+.copyright{
+    border-top:1px solid rgba(255,255,255,0.12);
+    padding-top:20px;
+    margin-top:25px;
+    color:#827966;
+    font-size:12px;
+}
+
+/* ================= 平板适配 ================= */
+
+@media(max-width:1150px){
+    .nav-layout{grid-template-columns:125px 1fr 0;}
+    .nav-right{display:none;}
+    .nav-a{gap:2px;}
+    .nav-a a{padding:11px 10px;font-size:12px;}
+    .club-panel{grid-template-columns:230px minmax(0,1fr);}
+}
+
+/* ================= 手机适配 ================= */
+
+@media(max-width:760px){
+    .daohang{
+        height:75px;
+        padding:0 5%;
+    }
+
+    .nav-layout{
+        width:100%;
+        display:flex;
+        justify-content:space-between;
+    }
+
+    .logo{padding:5px 10px;}
+    .logo-main{font-size:29px;}
+    .logo-sub{font-size:7px;}
+
+    .menu-button{display:flex;}
+
+    .nav-center{display:block;}
+
+    .nav-a{
+        display:none;
+        position:absolute;
+        top:68px;
+        right:5%;
+        width:260px;
+        flex-direction:column;
+        align-items:stretch;
+        border-radius:20px;
+        background:rgba(15,13,9,0.96);
+        border:1px solid rgba(255,255,255,0.22);
+        padding:10px;
+    }
+
+    .nav-a a{
+        text-align:center;
+        font-size:14px;
+        padding:13px;
+    }
+
+    .menu-check:checked ~ .nav-center .nav-a{display:flex;}
+
+    .wrap{
+        padding-top:30px;
+        width:92%;
+    }
+
+    .sec-title{
+        font-size:26px;
+        letter-spacing:5px;
+        margin:35px 0 20px;
+    }
+
+    .sec-subtitle{font-size:11px;}
+
+    .intro-box{padding:25px 22px;}
+    .intro-box p{font-size:14px;line-height:2;}
+
+    .event-grid{grid-template-columns:1fr;gap:15px;}
+    .event-card{padding:24px;min-height:auto;}
+
+    .club-panel{grid-template-columns:1fr;}
+
+    .club-list{
+        display:flex;
+        flex-wrap:nowrap;
+        gap:9px;
+        max-height:none;
+        overflow-x:auto;
+        overflow-y:hidden;
+        padding:15px;
+        border-right:none;
+        border-bottom:1px solid rgba(255,255,255,0.12);
+    }
+
+    .list-heading{display:none;}
+
+    .team-item{
+        width:auto;
+        min-width:max-content;
+        margin:0;
+        padding:9px 12px;
+    }
+
+    .team-item:hover{transform:none;}
+
+    .team-item.active{box-shadow:inset 0 -3px var(--gold);}
+
+    .tlogo,.team-fallback{width:34px;height:34px;}
+
+    .club-detail{padding:23px 17px;}
+    .club-detail h3{font-size:21px;}
+    .detail-top{align-items:flex-start;}
+    .cintro{font-size:14px;}
+
+    .footer{
+        margin-top:65px;
+        padding:35px 5% 22px;
+    }
+
+    .footer h2{
+        font-size:20px;
+        letter-spacing:3px;
+    }
+
+    .footer-links{gap:10px;}
+
+    .footer-links a{
+        padding:9px 15px;
+        font-size:12px;
+    }
+}
+
+@media(max-width:420px){
+    .sec-title{font-size:22px;}
+    .event-card h3{font-size:21px;}
+    .event-number{font-size:32px;}
+    .club-city{font-size:11px;padding:6px 9px;}
+}
 </style>
 </head>
+
 <body>
 
-  <div class="daohang">
-    <div class="box">
-      <div class="logo"><img src="tupian/pel.jpg" width="125" height="140" border="2" alt="PEL logo"></div>
-      <div class="nav-a">
-        <a href="index.html">首页</a>
-        <a href="intro.html">赛事介绍</a>
-		<a href="players.html">在役选手</a>
-        <a href="knowledge.html">赛事知识</a>
-        <a href="photos.html">比赛照片</a>
-      </div>
+<!-- ================= 首页原版导航栏 ================= -->
+
+<div class="daohang" id="navbar">
+    <div class="nav-layout">
+
+        <div class="logo">
+            <div class="logo-main">PEL</div>
+            <div class="logo-sub">PEACE ELITE LEAGUE</div>
+        </div>
+
+        <input type="checkbox" id="menu-check" class="menu-check">
+
+        <label for="menu-check" class="menu-button">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <div class="nav-center">
+            <nav class="nav-a">
+                <a href="home.html">首页</a>
+                <a href="intro.html" class="active">赛事介绍</a>
+                <a href="players.html">在役选手</a>
+                <a href="knowledge.html">赛事知识</a>
+                <a href="photos.html">比赛照片</a>
+                <a href="team.html">主队关系</a>
+                <a href="transfer.html">转会挂牌</a>
+            </nav>
+        </div>
+
+        <div class="nav-right">
+            <span>LOVE AND PEACE</span>
+        </div>
+
     </div>
-  </div>
+</div>
 
-  <div class="wrap">
+<!-- ================= 页面主体 ================= -->
 
-    <!-- 第一个框：PEL 联赛简介 -->
-    <h2 class="sec-title">PEL 联赛简介</h2>
-    <div class="intro-box">
-      <p>PEL（和平精英职业联赛）是国内顶级的和平精英官方职业赛事，汇聚全国顶尖俱乐部与选手同台竞技。赛事分为常规赛、季后赛、总决赛三个阶段，采用淘汰分与排名分结合的积分规则，围绕 Roll 点交火、运营进圈、架枪拉枪线等战术展开对决。下方列出 22 家参赛俱乐部及其在册选手，点击左侧俱乐部名称，右侧即可查看对应俱乐部简介与选手阵容。</p>
+<main class="wrap">
+
+    <!-- PEL 联赛简介 -->
+
+    <section id="league">
+        <h2 class="sec-title">PEL 联赛简介</h2>
+        <div class="gold-line"></div>
+        <p class="sec-subtitle">PEACE ELITE LEAGUE</p>
+
+        <div class="glass intro-box">
+            <div class="intro-label">ABOUT PEL / 关于职业联赛</div>
+
+            <p>
+                <span class="intro-highlight">PEL（和平精英职业联赛）</span>
+                是《和平精英》官方职业电竞赛事体系的重要组成部分，汇聚国内优秀职业俱乐部与顶尖选手。
+                赛事以团队竞技为核心，结合战术运营、团队协作、枪法对抗与临场决策，为观众带来高水平的电竞比赛。
+                <br><br>
+                PEL 职业赛事通常围绕常规赛、季后赛及总决赛等阶段展开，选手需要在比赛中兼顾排名分与淘汰分，
+                通过跳点选择、资源运营、进圈转移、架枪协同和正面交火等战术争夺胜利。
+                <br><br>
+                本页面整理了职业俱乐部及选手资料。点击下方俱乐部名称，即可查看对应俱乐部简介和选手阵容。
+            </p>
+        </div>
+    </section>
+
+    <!-- 国内与国际赛事 -->
+
+    <section id="events">
+        <h2 class="sec-title">国内 · 国际赛事</h2>
+        <div class="gold-line"></div>
+        <p class="sec-subtitle">DOMESTIC & INTERNATIONAL EVENTS</p>
+
+        <div class="event-grid">
+
+            <article class="glass event-card">
+                <div class="event-top">
+                    <span class="event-number">01</span>
+                    <span class="event-tag">DOMESTIC</span>
+                </div>
+
+                <h3>国内赛事</h3>
+
+                <p>
+                    国内赛事是 PEL 职业竞技体系的核心舞台，各支职业俱乐部通过联赛及相关赛事争夺荣誉，
+                    展现队伍的战术体系、团队配合与竞技实力。
+                </p>
+
+                <ul class="event-list">
+                    <li>PEL 职业联赛常规赛</li>
+                    <li>PEL 职业联赛季后赛</li>
+                    <li>PEL 职业联赛总决赛</li>
+                    <li>国内相关杯赛及资格赛</li>
+                </ul>
+
+                <div class="event-note">
+                    具体赛事名称、举办时间、参赛队伍及赛制，以当年度官方公告为准。
+                </div>
+            </article>
+
+            <article class="glass event-card">
+                <div class="event-top">
+                    <span class="event-number">02</span>
+                    <span class="event-tag">INTERNATIONAL</span>
+                </div>
+
+                <h3>国际赛事</h3>
+
+                <p>
+                    国际赛事为不同赛区的优秀战队提供同场竞技的机会。
+                    各支队伍在国际舞台上代表所属赛区展开较量，争夺跨赛区赛事荣誉。
+                </p>
+
+                <ul class="event-list">
+                    <li>和平精英国际邀请赛事</li>
+                    <li>跨赛区职业战队对抗</li>
+                    <li>全球性电竞交流赛事</li>
+                    <li>官方公布的国际赛事及资格赛</li>
+                </ul>
+
+                <div class="event-note">
+                    国际赛事的具体名称、参赛名额、举办地点及时间，以官方当季公布的信息为准。
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- 俱乐部及选手 -->
+
+    <section id="clubs">
+        <h2 class="sec-title">PEL 职业俱乐部</h2>
+        <div class="gold-line"></div>
+        <p class="sec-subtitle">PROFESSIONAL CLUBS & PLAYERS</p>
+
+        <div class="glass club-panel">
+
+            <div class="club-list" id="clubList">
+                <div class="list-heading">CLUB DIRECTORY / 俱乐部列表</div>
+            </div>
+
+            <div class="club-detail" id="clubDetail"></div>
+
+        </div>
+    </section>
+
+</main>
+
+<!-- ================= 首页原版 Footer ================= -->
+
+<footer class="footer">
+
+    <h2>PEL LOVE AND PEACE</h2>
+
+    <p>记录每一份热爱，记录每一个冠军瞬间。</p>
+
+    <div class="footer-links">
+
+        <a href="https://www.baidu.com/s?wd=PEL和平精英职业联赛" target="_blank">
+            PEL赛事资讯
+        </a>
+
+        <a href="https://weibo.com/" target="_blank">
+            微博
+        </a>
+
+        <a href="https://gp.qq.com/" target="_blank">
+            和平精英官网
+        </a>
+
+        <a href="https://www.bilibili.com/" target="_blank">
+            赛事视频
+        </a>
+
     </div>
 
-    <!-- 第二个框：左侧俱乐部列表 + 右侧详情 -->
-    <h2 class="sec-title">俱乐部与在役选手</h2>
-    <div class="club-panel">
-      <div class="club-list" id="clubList"></div>
-      <div class="club-detail" id="clubDetail"></div>
+    <div class="copyright">
+        <p>本网站为个人交流学习记录网站，非PEL官方站点。</p>
+        <p>图片版权归原作者及相关赛事主办方所有。</p>
+        <p>© 2026 PEL记录 · Love and Peace</p>
     </div>
 
-  </div>
+</footer>
 
 <script>
+
+/* ================= 俱乐部及选手原始资料 ================= */
+
 var teams = {
  "4am": {
   "city": "深圳",
   "full": "深圳4am战队",
   "intro": "深圳4am战队，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。",
   "players": [
-   {
-    "name": "小锁",
-    "id": "4AM·littleS",
-    "home": "内蒙古呼和浩特市",
-    "role": "突击位"
-   },
-   {
-    "name": "神森森",
-    "id": "4AM·SSS",
-    "home": "湖南省邵阳市",
-    "role": "指挥位"
-   },
-   {
-    "name": "任",
-    "id": "4AM·Ren",
-    "home": "湖北省武汉市",
-    "role": "突击位"
-   },
-   {
-    "name": "野桃",
-    "id": "4AM·xxTao",
-    "home": "广西南宁市",
-    "role": "自由位"
-   },
-   {
-    "name": "mingskr",
-    "id": "4AM·mingskr",
-    "home": "北京市",
-    "role": "架枪位"
-   }
+   {"name":"小锁","id":"4AM·littleS","home":"内蒙古呼和浩特市","role":"突击位"},
+   {"name":"神森森","id":"4AM·SSS","home":"湖南省邵阳市","role":"指挥位"},
+   {"name":"任","id":"4AM·Ren","home":"湖北省武汉市","role":"突击位"},
+   {"name":"野桃","id":"4AM·xxTao","home":"广西南宁市","role":"自由位"},
+   {"name":"mingskr","id":"4AM·mingskr","home":"北京市","role":"架枪位"}
   ]
  },
  "act": {
@@ -196,36 +915,11 @@ var teams = {
   "full": "广东act电竞俱乐部",
   "intro": "广东act电竞俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。",
   "players": [
-   {
-    "name": "殇璃",
-    "id": "ACT·Sad",
-    "home": "中国香港",
-    "role": "突击位"
-   },
-   {
-    "name": "星尘",
-    "id": "ACT·Xingc",
-    "home": "浙江省丽水市",
-    "role": "指挥位"
-   },
-   {
-    "name": "心意",
-    "id": "ACT·XINYI",
-    "home": "四川省巴中市",
-    "role": "突击位"
-   },
-   {
-    "name": "DGZ",
-    "id": "ACT·DGZ",
-    "home": "辽宁省大连市",
-    "role": "架枪位"
-   },
-   {
-    "name": "叶柒",
-    "id": "ACT·leaf",
-    "home": "黑龙江省齐齐哈尔市",
-    "role": "架枪位"
-   }
+   {"name":"殇璃","id":"ACT·Sad","home":"中国香港","role":"突击位"},
+   {"name":"星尘","id":"ACT·Xingc","home":"浙江省丽水市","role":"指挥位"},
+   {"name":"心意","id":"ACT·XINYI","home":"四川省巴中市","role":"突击位"},
+   {"name":"DGZ","id":"ACT·DGZ","home":"辽宁省大连市","role":"架枪位"},
+   {"name":"叶柒","id":"ACT·leaf","home":"黑龙江省齐齐哈尔市","role":"架枪位"}
   ]
  },
  "ag": {
@@ -233,60 +927,15 @@ var teams = {
   "full": "成都ag和平精英",
   "intro": "成都ag和平精英，PEL 和平精英职业联赛参赛俱乐部，现有 9 名在册选手，阵容与位置以官方公示为准。",
   "players": [
-   {
-    "name": "子枫",
-    "id": "AG·Maple",
-    "home": "四川省绵竹市",
-    "role": "突击位"
-   },
-   {
-    "name": "WuGod",
-    "id": "AG·WuGod",
-    "home": "四川省德阳市",
-    "role": "架枪位"
-   },
-   {
-    "name": "仙崽",
-    "id": "AG·XZZ",
-    "home": "山西省临汾市",
-    "role": "架枪位"
-   },
-   {
-    "name": "晚吟",
-    "id": "AG·wy",
-    "home": "吉林省长春市",
-    "role": "突击位"
-   },
-   {
-    "name": "司马光",
-    "id": "AG·AGuang",
-    "home": "河北省廊坊市",
-    "role": "突击位"
-   },
-   {
-    "name": "空袭",
-    "id": "AG·kxi",
-    "home": "贵州省六盘水市",
-    "role": "突击位"
-   },
-   {
-    "name": "三七",
-    "id": "AG·sq",
-    "home": "广西贺州市",
-    "role": "突击位"
-   },
-   {
-    "name": "领域",
-    "id": "AG·Lyu",
-    "home": "广东省信宜市",
-    "role": "指挥位"
-   },
-   {
-    "name": "花花",
-    "id": "AG·FlowerH",
-    "home": "重庆市",
-    "role": "自由位"
-   }
+   {"name":"子枫","id":"AG·Maple","home":"四川省绵竹市","role":"突击位"},
+   {"name":"WuGod","id":"AG·WuGod","home":"四川省德阳市","role":"架枪位"},
+   {"name":"仙崽","id":"AG·XZZ","home":"山西省临汾市","role":"架枪位"},
+   {"name":"晚吟","id":"AG·wy","home":"吉林省长春市","role":"突击位"},
+   {"name":"司马光","id":"AG·AGuang","home":"河北省廊坊市","role":"突击位"},
+   {"name":"空袭","id":"AG·kxi","home":"贵州省六盘水市","role":"突击位"},
+   {"name":"三七","id":"AG·sq","home":"广西贺州市","role":"突击位"},
+   {"name":"领域","id":"AG·Lyu","home":"广东省信宜市","role":"指挥位"},
+   {"name":"花花","id":"AG·FlowerH","home":"重庆市","role":"自由位"}
   ]
  },
  "crab": {
@@ -294,36 +943,11 @@ var teams = {
   "full": "crab电子竞技俱乐部",
   "intro": "crab电子竞技俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。",
   "players": [
-   {
-    "name": "princess",
-    "id": "Crab·princess",
-    "home": "辽宁省辽阳市",
-    "role": "突击位"
-   },
-   {
-    "name": "676",
-    "id": "Crab·676",
-    "home": "江西省九江市",
-    "role": "突击位"
-   },
-   {
-    "name": "北斋",
-    "id": "Crab·BBZ",
-    "home": "湖南省邵阳市",
-    "role": "自由位"
-   },
-   {
-    "name": "98k",
-    "id": "Crab·Kchuan",
-    "home": "河南省永城市",
-    "role": "指挥位"
-   },
-   {
-    "name": "神辞",
-    "id": "Crab·SC",
-    "home": "河南省信阳市",
-    "role": "突击位"
-   }
+   {"name":"princess","id":"Crab·princess","home":"辽宁省辽阳市","role":"突击位"},
+   {"name":"676","id":"Crab·676","home":"江西省九江市","role":"突击位"},
+   {"name":"北斋","id":"Crab·BBZ","home":"湖南省邵阳市","role":"自由位"},
+   {"name":"98k","id":"Crab·Kchuan","home":"河南省永城市","role":"指挥位"},
+   {"name":"神辞","id":"Crab·SC","home":"河南省信阳市","role":"突击位"}
   ]
  },
  "etk": {
@@ -331,36 +955,11 @@ var teams = {
   "full": "etk电竞俱乐部",
   "intro": "etk电竞俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。",
   "players": [
-   {
-    "name": "李星云",
-    "id": "ETK·lixinyun",
-    "home": "四川省眉山市",
-    "role": "突击位"
-   },
-   {
-    "name": "与扬",
-    "id": "ETK·Yang1",
-    "home": "山东省日照市",
-    "role": "自由位"
-   },
-   {
-    "name": "小C",
-    "id": "ETK·C",
-    "home": "湖南省邵阳市",
-    "role": "突击位"
-   },
-   {
-    "name": "Justin",
-    "id": "ETK·Justin",
-    "home": "湖北省松滋市",
-    "role": "架枪位"
-   },
-   {
-    "name": "心欣",
-    "id": "ETK·FeiYaF",
-    "home": "安徽省亳州市",
-    "role": "指挥位"
-   }
+   {"name":"李星云","id":"ETK·lixinyun","home":"四川省眉山市","role":"突击位"},
+   {"name":"与扬","id":"ETK·Yang1","home":"山东省日照市","role":"自由位"},
+   {"name":"小C","id":"ETK·C","home":"湖南省邵阳市","role":"突击位"},
+   {"name":"Justin","id":"ETK·Justin","home":"湖北省松滋市","role":"架枪位"},
+   {"name":"心欣","id":"ETK·FeiYaF","home":"安徽省亳州市","role":"指挥位"}
   ]
  },
  "hhg": {
@@ -368,36 +967,11 @@ var teams = {
   "full": "青岛好汉电子竞技俱乐部",
   "intro": "青岛好汉电子竞技俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。",
   "players": [
-   {
-    "name": "诚c",
-    "id": "HHG·cc",
-    "home": "浙江省嘉兴市",
-    "role": "突击位"
-   },
-   {
-    "name": "狼影",
-    "id": "HHG·shadow",
-    "home": "陕西省安康市",
-    "role": "突击位"
-   },
-   {
-    "name": "格子",
-    "id": "HHG·Gz",
-    "home": "山东省聊城市",
-    "role": "自由位"
-   },
-   {
-    "name": "微笑",
-    "id": "HHG·Smile",
-    "home": "湖北省咸宁市",
-    "role": "指挥位"
-   },
-   {
-    "name": "小雾",
-    "id": "HHG·XW",
-    "home": "河北省张家口市",
-    "role": "突击位"
-   }
+   {"name":"诚c","id":"HHG·cc","home":"浙江省嘉兴市","role":"突击位"},
+   {"name":"狼影","id":"HHG·shadow","home":"陕西省安康市","role":"突击位"},
+   {"name":"格子","id":"HHG·Gz","home":"山东省聊城市","role":"自由位"},
+   {"name":"微笑","id":"HHG·Smile","home":"湖北省咸宁市","role":"指挥位"},
+   {"name":"小雾","id":"HHG·XW","home":"河北省张家口市","role":"突击位"}
   ]
  },
  "jdg": {
@@ -405,36 +979,11 @@ var teams = {
   "full": "北京jdg和平精英分部",
   "intro": "北京jdg和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。",
   "players": [
-   {
-    "name": "导师",
-    "id": "JDG·Daoshi",
-    "home": "山东省潍坊市",
-    "role": "突击位"
-   },
-   {
-    "name": "Paraboy",
-    "id": "JDG·Paraboy",
-    "home": "辽宁省鞍山市",
-    "role": "架枪位"
-   },
-   {
-    "name": "梦杨",
-    "id": "JDG·DreamY",
-    "home": "湖南省岳阳市",
-    "role": "自由位"
-   },
-   {
-    "name": "江肖忍",
-    "id": "JDG·Jiang",
-    "home": "黑龙江省鸡西市",
-    "role": "突击位"
-   },
-   {
-    "name": "龙崽",
-    "id": "JDG·Loongz",
-    "home": "广东省阳春市",
-    "role": "指挥位"
-   }
+   {"name":"导师","id":"JDG·Daoshi","home":"山东省潍坊市","role":"突击位"},
+   {"name":"Paraboy","id":"JDG·Paraboy","home":"辽宁省鞍山市","role":"架枪位"},
+   {"name":"梦杨","id":"JDG·DreamY","home":"湖南省岳阳市","role":"自由位"},
+   {"name":"江肖忍","id":"JDG·Jiang","home":"黑龙江省鸡西市","role":"突击位"},
+   {"name":"龙崽","id":"JDG·Loongz","home":"广东省阳春市","role":"指挥位"}
   ]
  },
  "kone": {
@@ -442,48 +991,13 @@ var teams = {
   "full": "无锡kone电子竞技俱乐部",
   "intro": "无锡kone电子竞技俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 7 名在册选手，阵容与位置以官方公示为准。",
   "players": [
-   {
-    "name": "passion",
-    "id": "KONE·passion",
-    "home": "山东省济南市",
-    "role": "突击位"
-   },
-   {
-    "name": "luck",
-    "id": "KONE·luck",
-    "home": "辽宁省大连市",
-    "role": "突击位"
-   },
-   {
-    "name": "哲z",
-    "id": "KONE·zhez",
-    "home": "湖北省襄阳市",
-    "role": "突击位"
-   },
-   {
-    "name": "苏楠",
-    "id": "KONE·SuNan",
-    "home": "河北省石家庄市",
-    "role": "指挥位"
-   },
-   {
-    "name": "小志Xz1",
-    "id": "KONE·Xz1",
-    "home": "广东省肇庆市",
-    "role": "架枪位"
-   },
-   {
-    "name": "Xin6",
-    "id": "KONE·Xin6",
-    "home": "福建省福州市",
-    "role": "突击位"
-   },
-   {
-    "name": "欣阳",
-    "id": "KONE·Xyang",
-    "home": "重庆市",
-    "role": "突击位"
-   }
+   {"name":"passion","id":"KONE·passion","home":"山东省济南市","role":"突击位"},
+   {"name":"luck","id":"KONE·luck","home":"辽宁省大连市","role":"突击位"},
+   {"name":"哲z","id":"KONE·zhez","home":"湖北省襄阳市","role":"突击位"},
+   {"name":"苏楠","id":"KONE·SuNan","home":"河北省石家庄市","role":"指挥位"},
+   {"name":"小志Xz1","id":"KONE·Xz1","home":"广东省肇庆市","role":"架枪位"},
+   {"name":"Xin6","id":"KONE·Xin6","home":"福建省福州市","role":"突击位"},
+   {"name":"欣阳","id":"KONE·Xyang","home":"重庆市","role":"突击位"}
   ]
  },
  "ksg": {
@@ -491,42 +1005,12 @@ var teams = {
   "full": "杭州ksg和平精英分部",
   "intro": "杭州ksg和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 6 名在册选手，阵容与位置以官方公示为准。",
   "players": [
-   {
-    "name": "天宇",
-    "id": "KSG·TianYu",
-    "home": "山东省曲阜市",
-    "role": "突击位"
-   },
-   {
-    "name": "吒宝",
-    "id": "KSG·ZBoy",
-    "home": "山东省临沂市",
-    "role": "自由位"
-   },
-   {
-    "name": "北鸢",
-    "id": "KSG·BeiYuan",
-    "home": "河南省驻马店市",
-    "role": "突击位"
-   },
-   {
-    "name": "踢馆",
-    "id": "KSG·TiGuan",
-    "home": "贵州省遵义市",
-    "role": "自由位"
-   },
-   {
-    "name": "枪神",
-    "id": "KSG·crackshot",
-    "home": "广东省湛江市",
-    "role": "突击位"
-   },
-   {
-    "name": "沫竹",
-    "id": "KSG·Bamboo",
-    "home": "重庆市",
-    "role": "指挥位"
-   }
+   {"name":"天宇","id":"KSG·TianYu","home":"山东省曲阜市","role":"突击位"},
+   {"name":"吒宝","id":"KSG·ZBoy","home":"山东省临沂市","role":"自由位"},
+   {"name":"北鸢","id":"KSG·BeiYuan","home":"河南省驻马店市","role":"突击位"},
+   {"name":"踢馆","id":"KSG·TiGuan","home":"贵州省遵义市","role":"自由位"},
+   {"name":"枪神","id":"KSG·crackshot","home":"广东省湛江市","role":"突击位"},
+   {"name":"沫竹","id":"KSG·Bamboo","home":"重庆市","role":"指挥位"}
   ]
  },
  "lgd": {
@@ -534,54 +1018,14 @@ var teams = {
   "full": "杭州lgd和平精英",
   "intro": "杭州lgd和平精英，PEL 和平精英职业联赛参赛俱乐部，现有 8 名在册选手，阵容与位置以官方公示为准。",
   "players": [
-   {
-    "name": "天",
-    "id": "LGD·Tian",
-    "home": "浙江省台州市",
-    "role": "突击位"
-   },
-   {
-    "name": "仔仔",
-    "id": "LGD·zz",
-    "home": "四川省达州市",
-    "role": "指挥位"
-   },
-   {
-    "name": "龙碧霞",
-    "id": "LGD·RuruTia",
-    "home": "江苏省南通市",
-    "role": "自由位"
-   },
-   {
-    "name": "花傲天",
-    "id": "LGD·Flora",
-    "home": "湖北省十堰市",
-    "role": "突击位"
-   },
-   {
-    "name": "为歌",
-    "id": "LGD·WeiGe",
-    "home": "河南省信阳市",
-    "role": "突击位"
-   },
-   {
-    "name": "猫猫",
-    "id": "LGD·MvM",
-    "home": "贵州黔东南",
-    "role": "指挥位"
-   },
-   {
-    "name": "阿福",
-    "id": "LGD·Afu",
-    "home": "广西百色市",
-    "role": "架枪位"
-   },
-   {
-    "name": "凌杀",
-    "id": "LGD·LingS",
-    "home": "广东省茂名市",
-    "role": "自由位"
-   }
+   {"name":"天","id":"LGD·Tian","home":"浙江省台州市","role":"突击位"},
+   {"name":"仔仔","id":"LGD·zz","home":"四川省达州市","role":"指挥位"},
+   {"name":"龙碧霞","id":"LGD·RuruTia","home":"江苏省南通市","role":"自由位"},
+   {"name":"花傲天","id":"LGD·Flora","home":"湖北省十堰市","role":"突击位"},
+   {"name":"为歌","id":"LGD·WeiGe","home":"河南省信阳市","role":"突击位"},
+   {"name":"猫猫","id":"LGD·MvM","home":"贵州黔东南","role":"指挥位"},
+   {"name":"阿福","id":"LGD·Afu","home":"广西百色市","role":"架枪位"},
+   {"name":"凌杀","id":"LGD·LingS","home":"广东省茂名市","role":"自由位"}
   ]
  },
  "ltg": {
@@ -589,36 +1033,11 @@ var teams = {
   "full": "南京ltg和平精英分部",
   "intro": "南京ltg和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。",
   "players": [
-   {
-    "name": "凌儿",
-    "id": "LTG·Ling2",
-    "home": "山东省淄博市",
-    "role": "突击位"
-   },
-   {
-    "name": "Remember",
-    "id": "LTG·Remember",
-    "home": "湖南省常德市",
-    "role": "自由位"
-   },
-   {
-    "name": "魏无羡",
-    "id": "LTG·Wwx",
-    "home": "湖北省黄冈市",
-    "role": "自由位"
-   },
-   {
-    "name": "安颜",
-    "id": "LTG·Anyan",
-    "home": "福建省泉州市",
-    "role": "自由位"
-   },
-   {
-    "name": "磊仔",
-    "id": "LTG·Rock",
-    "home": "福建省福州市",
-    "role": "指挥位"
-   }
+   {"name":"凌儿","id":"LTG·Ling2","home":"山东省淄博市","role":"突击位"},
+   {"name":"Remember","id":"LTG·Remember","home":"湖南省常德市","role":"自由位"},
+   {"name":"魏无羡","id":"LTG·Wwx","home":"湖北省黄冈市","role":"自由位"},
+   {"name":"安颜","id":"LTG·Anyan","home":"福建省泉州市","role":"自由位"},
+   {"name":"磊仔","id":"LTG·Rock","home":"福建省福州市","role":"指挥位"}
   ]
  },
  "nv": {
@@ -626,36 +1045,11 @@ var teams = {
   "full": "福州NOVA和平精英",
   "intro": "福州NOVA和平精英，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。",
   "players": [
-   {
-    "name": "77H",
-    "id": "NV·77H",
-    "home": "四川省什邡市",
-    "role": "自由位"
-   },
-   {
-    "name": "盒酱",
-    "id": "NV·Sauce",
-    "home": "湖南省株洲市",
-    "role": "指挥位"
-   },
-   {
-    "name": "Ruoxu",
-    "id": "NV·Ruoxu",
-    "home": "河北省石家庄市",
-    "role": "架枪位"
-   },
-   {
-    "name": "Ydd",
-    "id": "NV·Ydd",
-    "home": "广西玉林市",
-    "role": "架枪位"
-   },
-   {
-    "name": "夏",
-    "id": "NV·Summer",
-    "home": "广东省潮汕地区",
-    "role": "突击位"
-   }
+   {"name":"77H","id":"NV·77H","home":"四川省什邡市","role":"自由位"},
+   {"name":"盒酱","id":"NV·Sauce","home":"湖南省株洲市","role":"指挥位"},
+   {"name":"Ruoxu","id":"NV·Ruoxu","home":"河北省石家庄市","role":"架枪位"},
+   {"name":"Ydd","id":"NV·Ydd","home":"广西玉林市","role":"架枪位"},
+   {"name":"夏","id":"NV·Summer","home":"广东省潮汕地区","role":"突击位"}
   ]
  },
  "rsg": {
@@ -663,42 +1057,12 @@ var teams = {
   "full": "浙江rsg和平精英分部",
   "intro": "浙江rsg和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 6 名在册选手，阵容与位置以官方公示为准。",
   "players": [
-   {
-    "name": "染尘",
-    "id": "RSG·RanChen",
-    "home": "江苏省盐城市",
-    "role": "突击位"
-   },
-   {
-    "name": "无痕",
-    "id": "RSG·Trace",
-    "home": "江苏省连云港市",
-    "role": "自由位"
-   },
-   {
-    "name": "闪电",
-    "id": "RSG·Lightning",
-    "home": "湖南省长沙市",
-    "role": "指挥位"
-   },
-   {
-    "name": "Order",
-    "id": "RSG·Order",
-    "home": "湖南省涟源市",
-    "role": "自由位"
-   },
-   {
-    "name": "瑞rr",
-    "id": "RSG·Rrrr",
-    "home": "湖南省衡阳市",
-    "role": "突击位"
-   },
-   {
-    "name": "挽风",
-    "id": "RSG·WanF",
-    "home": "河南省平顶山市",
-    "role": "突击位"
-   }
+   {"name":"染尘","id":"RSG·RanChen","home":"江苏省盐城市","role":"突击位"},
+   {"name":"无痕","id":"RSG·Trace","home":"江苏省连云港市","role":"自由位"},
+   {"name":"闪电","id":"RSG·Lightning","home":"湖南省长沙市","role":"指挥位"},
+   {"name":"Order","id":"RSG·Order","home":"湖南省涟源市","role":"自由位"},
+   {"name":"瑞rr","id":"RSG·Rrrr","home":"湖南省衡阳市","role":"突击位"},
+   {"name":"挽风","id":"RSG·WanF","home":"河南省平顶山市","role":"突击位"}
   ]
  },
  "rw": {
@@ -706,36 +1070,11 @@ var teams = {
   "full": "rw-和平精英",
   "intro": "rw-和平精英，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。",
   "players": [
-   {
-    "name": "梓熙",
-    "id": "RW·zx1",
-    "home": "四川省绵阳市",
-    "role": "突击位"
-   },
-   {
-    "name": "黑马",
-    "id": "RW·J1nx",
-    "home": "山东省济宁市",
-    "role": "突击位"
-   },
-   {
-    "name": "混沌",
-    "id": "RW·HD",
-    "home": "黑龙江省大庆市",
-    "role": "突击位"
-   },
-   {
-    "name": "旧爱",
-    "id": "RW·Oldlove",
-    "home": "广东省广州市",
-    "role": "指挥位"
-   },
-   {
-    "name": "玖宝",
-    "id": "RW·Jiubao",
-    "home": "广东省江门市",
-    "role": "突击位"
-   }
+   {"name":"梓熙","id":"RW·zx1","home":"四川省绵阳市","role":"突击位"},
+   {"name":"黑马","id":"RW·J1nx","home":"山东省济宁市","role":"突击位"},
+   {"name":"混沌","id":"RW·HD","home":"黑龙江省大庆市","role":"突击位"},
+   {"name":"旧爱","id":"RW·Oldlove","home":"广东省广州市","role":"指挥位"},
+   {"name":"玖宝","id":"RW·Jiubao","home":"广东省江门市","role":"突击位"}
   ]
  },
  "ste": {
@@ -743,42 +1082,12 @@ var teams = {
   "full": "深圳ste电子竞技俱乐部",
   "intro": "深圳ste电子竞技俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 6 名在册选手，阵容与位置以官方公示为准。",
   "players": [
-   {
-    "name": "芷田",
-    "id": "STE·zhitian",
-    "home": "浙江省台州市",
-    "role": "自由位"
-   },
-   {
-    "name": "枫栩",
-    "id": "STE·Fengxu",
-    "home": "中国香港",
-    "role": "突击位"
-   },
-   {
-    "name": "半兮",
-    "id": "STE·BANXI",
-    "home": "四川省成都市",
-    "role": "突击位"
-   },
-   {
-    "name": "86",
-    "id": "STE·SBaliu",
-    "home": "江西省南昌市",
-    "role": "突击位"
-   },
-   {
-    "name": "自然灿",
-    "id": "STE·Acan",
-    "home": "湖南省衡阳市",
-    "role": "指挥位"
-   },
-   {
-    "name": "野猫",
-    "id": "STE·wildcat",
-    "home": "湖北省荆州市",
-    "role": "架枪位"
-   }
+   {"name":"芷田","id":"STE·zhitian","home":"浙江省台州市","role":"自由位"},
+   {"name":"枫栩","id":"STE·Fengxu","home":"中国香港","role":"突击位"},
+   {"name":"半兮","id":"STE·BANXI","home":"四川省成都市","role":"突击位"},
+   {"name":"86","id":"STE·SBaliu","home":"江西省南昌市","role":"突击位"},
+   {"name":"自然灿","id":"STE·Acan","home":"湖南省衡阳市","role":"指挥位"},
+   {"name":"野猫","id":"STE·wildcat","home":"湖北省荆州市","role":"架枪位"}
   ]
  },
  "tjb": {
@@ -786,36 +1095,11 @@ var teams = {
   "full": "宜春童家堡电子竞技俱乐部",
   "intro": "宜春童家堡电子竞技俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。",
   "players": [
-   {
-    "name": "锦鲤",
-    "id": "TJB·Koi",
-    "home": "浙江省温州市",
-    "role": "突击位"
-   },
-   {
-    "name": "白小纯",
-    "id": "TJB·Long",
-    "home": "浙江省东阳市",
-    "role": "突击位"
-   },
-   {
-    "name": "星y",
-    "id": "TJB·xy",
-    "home": "江西省上饶市",
-    "role": "突击位"
-   },
-   {
-    "name": "OnlyS",
-    "id": "TJB·OnlyS",
-    "home": "江西省景德镇市",
-    "role": "指挥位"
-   },
-   {
-    "name": "利威尔",
-    "id": "TJB·LWE",
-    "home": "广西玉林市",
-    "role": "突击位"
-   }
+   {"name":"锦鲤","id":"TJB·Koi","home":"浙江省温州市","role":"突击位"},
+   {"name":"白小纯","id":"TJB·Long","home":"浙江省东阳市","role":"突击位"},
+   {"name":"星y","id":"TJB·xy","home":"江西省上饶市","role":"突击位"},
+   {"name":"OnlyS","id":"TJB·OnlyS","home":"江西省景德镇市","role":"指挥位"},
+   {"name":"利威尔","id":"TJB·LWE","home":"广西玉林市","role":"突击位"}
   ]
  },
  "tc": {
@@ -823,36 +1107,11 @@ var teams = {
   "full": "广州tc电竞和平精英分部",
   "intro": "广州tc电竞和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。",
   "players": [
-   {
-    "name": "wyy",
-    "id": "TC·wyy",
-    "home": "云南省景洪市",
-    "role": "自由位"
-   },
-   {
-    "name": "幕阳",
-    "id": "TC·幕阳",
-    "home": "山西省临汾市",
-    "role": "自由位"
-   },
-   {
-    "name": "ZXiaoWen",
-    "id": "TC·ZXiaoWen",
-    "home": "山东省临沂市",
-    "role": "突击位"
-   },
-   {
-    "name": "Alan",
-    "id": "TC·Alan",
-    "home": "黑龙江省绥化市",
-    "role": "自由位"
-   },
-   {
-    "name": "Tian",
-    "id": "TC·Tianskr",
-    "home": "广东省佛山市",
-    "role": "指挥位"
-   }
+   {"name":"wyy","id":"TC·wyy","home":"云南省景洪市","role":"自由位"},
+   {"name":"幕阳","id":"TC·幕阳","home":"山西省临汾市","role":"自由位"},
+   {"name":"ZXiaoWen","id":"TC·ZXiaoWen","home":"山东省临沂市","role":"突击位"},
+   {"name":"Alan","id":"TC·Alan","home":"黑龙江省绥化市","role":"自由位"},
+   {"name":"Tian","id":"TC·Tianskr","home":"广东省佛山市","role":"指挥位"}
   ]
  },
  "tec": {
@@ -860,42 +1119,12 @@ var teams = {
   "full": "湖南tec和平精英分部",
   "intro": "湖南tec和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 6 名在册选手，阵容与位置以官方公示为准。",
   "players": [
-   {
-    "name": "King",
-    "id": "TEC·King",
-    "home": "中国台湾",
-    "role": "指挥位"
-   },
-   {
-    "name": "咚咚",
-    "id": "TEC·dong",
-    "home": "四川省广安市",
-    "role": "突击位"
-   },
-   {
-    "name": "易枫",
-    "id": "TEC·YiFeng",
-    "home": "四川省崇州市",
-    "role": "突击位"
-   },
-   {
-    "name": "qc",
-    "id": "TEC·QC",
-    "home": "江苏省宜兴市",
-    "role": "自由位"
-   },
-   {
-    "name": "路飞",
-    "id": "TEC·Luffy",
-    "home": "湖南省长沙市",
-    "role": "突击位"
-   },
-   {
-    "name": "33Svan",
-    "id": "TEC·33Svan",
-    "home": "广东省广州市",
-    "role": "架枪位"
-   }
+   {"name":"King","id":"TEC·King","home":"中国台湾","role":"指挥位"},
+   {"name":"咚咚","id":"TEC·dong","home":"四川省广安市","role":"突击位"},
+   {"name":"易枫","id":"TEC·YiFeng","home":"四川省崇州市","role":"突击位"},
+   {"name":"qc","id":"TEC·QC","home":"江苏省宜兴市","role":"自由位"},
+   {"name":"路飞","id":"TEC·Luffy","home":"湖南省长沙市","role":"突击位"},
+   {"name":"33Svan","id":"TEC·33Svan","home":"广东省广州市","role":"架枪位"}
   ]
  },
  "tt": {
@@ -903,48 +1132,13 @@ var teams = {
   "full": "广州tt和平精英分部",
   "intro": "广州tt和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 7 名在册选手，阵容与位置以官方公示为准。",
   "players": [
-   {
-    "name": "Jimmy",
-    "id": "TT·Jimmy",
-    "home": "中国台湾",
-    "role": "指挥位"
-   },
-   {
-    "name": "阿杰",
-    "id": "TT·AJay",
-    "home": "四川省绵阳市",
-    "role": "指挥位"
-   },
-   {
-    "name": "北陌",
-    "id": "TT·BeiMo",
-    "home": "山东省烟台市",
-    "role": "自由位"
-   },
-   {
-    "name": "派大兴",
-    "id": "TT·Xing",
-    "home": "山东省滕州市",
-    "role": "架枪位"
-   },
-   {
-    "name": "清醒",
-    "id": "TT·awake",
-    "home": "河南省周口市",
-    "role": "突击位"
-   },
-   {
-    "name": "秋水",
-    "id": "TT·water",
-    "home": "河北省邯郸市",
-    "role": "突击位"
-   },
-   {
-    "name": "思婷",
-    "id": "TT·SiTing",
-    "home": "海南省文昌市",
-    "role": "突击位"
-   }
+   {"name":"Jimmy","id":"TT·Jimmy","home":"中国台湾","role":"指挥位"},
+   {"name":"阿杰","id":"TT·AJay","home":"四川省绵阳市","role":"指挥位"},
+   {"name":"北陌","id":"TT·BeiMo","home":"山东省烟台市","role":"自由位"},
+   {"name":"派大兴","id":"TT·Xing","home":"山东省滕州市","role":"架枪位"},
+   {"name":"清醒","id":"TT·awake","home":"河南省周口市","role":"突击位"},
+   {"name":"秋水","id":"TT·water","home":"河北省邯郸市","role":"突击位"},
+   {"name":"思婷","id":"TT·SiTing","home":"海南省文昌市","role":"突击位"}
   ]
  },
  "tianba": {
@@ -952,36 +1146,11 @@ var teams = {
   "full": "天霸电子竞技俱乐部",
   "intro": "天霸电子竞技俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。",
   "players": [
-   {
-    "name": "麋鹿",
-    "id": "Tianba·MiLu",
-    "home": "山东省菏泽市",
-    "role": "突击位"
-   },
-   {
-    "name": "青稚",
-    "id": "Tianba·Qzz",
-    "home": "山东省济宁市",
-    "role": "自由位"
-   },
-   {
-    "name": "浅唱",
-    "id": "Tianba·shallow",
-    "home": "江苏省无锡市",
-    "role": "突击位"
-   },
-   {
-    "name": "Aching",
-    "id": "Tianba·Aching",
-    "home": "海南省海口市",
-    "role": "突击位"
-   },
-   {
-    "name": "雕稳健",
-    "id": "Tianba·Eagle",
-    "home": "安徽省亳州市",
-    "role": "指挥位"
-   }
+   {"name":"麋鹿","id":"Tianba·MiLu","home":"山东省菏泽市","role":"突击位"},
+   {"name":"青稚","id":"Tianba·Qzz","home":"山东省济宁市","role":"自由位"},
+   {"name":"浅唱","id":"Tianba·shallow","home":"江苏省无锡市","role":"突击位"},
+   {"name":"Aching","id":"Tianba·Aching","home":"海南省海口市","role":"突击位"},
+   {"name":"雕稳健","id":"Tianba·Eagle","home":"安徽省亳州市","role":"指挥位"}
   ]
  },
  "vs": {
@@ -989,36 +1158,11 @@ var teams = {
   "full": "江苏vs电竞俱乐部",
   "intro": "江苏vs电竞俱乐部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。",
   "players": [
-   {
-    "name": "昊昊",
-    "id": "VS·haohao",
-    "home": "陕西省西安市",
-    "role": "突击位"
-   },
-   {
-    "name": "LoongSkr",
-    "id": "VS·LoongSkr",
-    "home": "马来西亚",
-    "role": "指挥位"
-   },
-   {
-    "name": "阿清",
-    "id": "VS·lean",
-    "home": "江西省吉安市",
-    "role": "自由位"
-   },
-   {
-    "name": "星酱",
-    "id": "VS·Luv",
-    "home": "湖北省麻城市",
-    "role": "突击位"
-   },
-   {
-    "name": "木艮",
-    "id": "VS·Mugen",
-    "home": "重庆市",
-    "role": "架枪位"
-   }
+   {"name":"昊昊","id":"VS·haohao","home":"陕西省西安市","role":"突击位"},
+   {"name":"LoongSkr","id":"VS·LoongSkr","home":"马来西亚","role":"指挥位"},
+   {"name":"阿清","id":"VS·lean","home":"江西省吉安市","role":"自由位"},
+   {"name":"星酱","id":"VS·Luv","home":"湖北省麻城市","role":"突击位"},
+   {"name":"木艮","id":"VS·Mugen","home":"重庆市","role":"架枪位"}
   ]
  },
  "wbg": {
@@ -1026,82 +1170,193 @@ var teams = {
   "full": "北京wbg和平精英分部",
   "intro": "北京wbg和平精英分部，PEL 和平精英职业联赛参赛俱乐部，现有 5 名在册选手，阵容与位置以官方公示为准。",
   "players": [
-   {
-    "name": "SuKi",
-    "id": "WBG·SuKi",
-    "home": "山东省菏泽市",
-    "role": "突击位"
-   },
-   {
-    "name": "欣楠",
-    "id": "WBG·XinN",
-    "home": "河北省雄安新区",
-    "role": "突击位"
-   },
-   {
-    "name": "BAY",
-    "id": "WBG·BAY",
-    "home": "河北省石家庄市",
-    "role": "突击位"
-   },
-   {
-    "name": "Suk",
-    "id": "WBG·Suk",
-    "home": "贵州省铜仁市",
-    "role": "指挥位"
-   },
-   {
-    "name": "珊志",
-    "id": "WBG·33z",
-    "home": "福建省福清市",
-    "role": "自由位"
-   }
+   {"name":"SuKi","id":"WBG·SuKi","home":"山东省菏泽市","role":"突击位"},
+   {"name":"欣楠","id":"WBG·XinN","home":"河北省雄安新区","role":"突击位"},
+   {"name":"BAY","id":"WBG·BAY","home":"河北省石家庄市","role":"突击位"},
+   {"name":"Suk","id":"WBG·Suk","home":"贵州省铜仁市","role":"指挥位"},
+   {"name":"珊志","id":"WBG·33z","home":"福建省福清市","role":"自由位"}
   ]
  }
+};
+
+/* ================= 页面交互 ================= */
+
+function createText(tag,className,value){
+    var el=document.createElement(tag);
+    if(className) el.className=className;
+    el.textContent=value;
+    return el;
 }
 
 function renderList(){
-  var box = document.getElementById('clubList');
-  box.innerHTML = '';
-  for(var id in teams){
-    if(!teams.hasOwnProperty(id)) continue;
-    (function(id){
-      var d = document.createElement('div');
-      d.className = 'team-item';
-      d.id = 'li-' + id;
-      d.onclick = function(){ selectTeam(id); };
-      d.innerHTML = '<img class="tlogo" src="tupian/logo_' + id + '.jpg" alt=""><span>' + id + '</span>';
-      box.appendChild(d);
-    })(id);
-  }
+    var box=document.getElementById("clubList");
+
+    for(var id in teams){
+        if(!teams.hasOwnProperty(id)) continue;
+
+        (function(teamId){
+            var team=teams[teamId];
+
+            var button=document.createElement("button");
+            button.type="button";
+            button.className="team-item";
+            button.id="li-"+teamId;
+            button.setAttribute("aria-label","查看"+team.full);
+            button.setAttribute("aria-pressed","false");
+
+            var img=document.createElement("img");
+            img.className="tlogo";
+            img.src="tupian/logo_"+teamId+".jpg";
+            img.alt=team.full;
+
+            img.onerror=function(){
+                var fallback=document.createElement("div");
+                fallback.className="team-fallback";
+                fallback.textContent=teamId.toUpperCase();
+
+                if(img.parentNode){
+                    img.parentNode.replaceChild(fallback,img);
+                }
+            };
+
+            var name=document.createElement("span");
+            name.textContent=teamId.toUpperCase();
+
+            button.appendChild(img);
+            button.appendChild(name);
+
+            button.onclick=function(){
+                selectTeam(teamId);
+            };
+
+            box.appendChild(button);
+
+        })(id);
+    }
 }
 
 function selectTeam(id){
-  var t = teams[id];
-  var items = document.querySelectorAll('.team-item');
-  for(var i=0;i<items.length;i++){ items[i].className = 'team-item'; }
-  var cur = document.getElementById('li-' + id);
-  if(cur){ cur.className = 'team-item active'; }
+    var team=teams[id];
+    if(!team) return;
 
-  var rows = '';
-  for(var j=0;j<t.players.length;j++){
-    var p = t.players[j];
-    rows += '<tr><td><b>' + p.name + '</b></td><td>' + p.id + '</td><td>' + p.role + '</td><td>' + p.home + '</td></tr>';
-  }
+    var items=document.querySelectorAll(".team-item");
 
-  document.getElementById('clubDetail').innerHTML =
-    '<h3>' + t.full + '</h3>' +
-    '<p class="cintro">' + t.intro + '</p>' +
-    '<table class="players">' +
-      '<thead><tr><th>中文名</th><th>参赛 ID</th><th>位置</th><th>籍贯</th></tr></thead>' +
-      '<tbody>' + rows + '</tbody>' +
-    '</table>';
+    for(var i=0;i<items.length;i++){
+        items[i].classList.remove("active");
+        items[i].setAttribute("aria-pressed","false");
+    }
+
+    var current=document.getElementById("li-"+id);
+
+    if(current){
+        current.classList.add("active");
+        current.setAttribute("aria-pressed","true");
+    }
+
+    var detail=document.getElementById("clubDetail");
+    detail.innerHTML="";
+
+    var top=document.createElement("div");
+    top.className="detail-top";
+
+    var title=createText("h3","",team.full);
+    var city=createText(
+        "span",
+        "club-city",
+        team.city ? "所属地区 · "+team.city : "PEL 职业俱乐部"
+    );
+
+    top.appendChild(title);
+    top.appendChild(city);
+
+    var intro=createText("p","cintro",team.intro);
+    var heading=createText("div","roster-heading","PLAYER ROSTER / 选手阵容");
+
+    var tableWrap=document.createElement("div");
+    tableWrap.className="table-wrap";
+
+    var table=document.createElement("table");
+    table.className="players";
+
+    var thead=document.createElement("thead");
+    var headerRow=document.createElement("tr");
+
+    var headers=["中文名","参赛 ID","位置","籍贯"];
+
+    for(var h=0;h<headers.length;h++){
+        headerRow.appendChild(createText("th","",headers[h]));
+    }
+
+    thead.appendChild(headerRow);
+
+    var tbody=document.createElement("tbody");
+
+    for(var j=0;j<team.players.length;j++){
+        var player=team.players[j];
+        var row=document.createElement("tr");
+
+        var nameCell=document.createElement("td");
+        var nameBold=document.createElement("b");
+        nameBold.textContent=player.name;
+        nameCell.appendChild(nameBold);
+
+        var idCell=createText("td","",player.id);
+        var roleCell=createText("td","",player.role);
+        var homeCell=createText("td","",player.home);
+
+        row.appendChild(nameCell);
+        row.appendChild(idCell);
+        row.appendChild(roleCell);
+        row.appendChild(homeCell);
+
+        tbody.appendChild(row);
+    }
+
+    table.appendChild(thead);
+    table.appendChild(tbody);
+    tableWrap.appendChild(table);
+
+    var tip=createText(
+        "p",
+        "roster-tip",
+        "注：以上选手资料根据页面整理数据展示，实际阵容、选手状态及场上位置请以俱乐部和PEL官方公示为准。"
+    );
+
+    detail.appendChild(top);
+    detail.appendChild(intro);
+    detail.appendChild(heading);
+    detail.appendChild(tableWrap);
+    detail.appendChild(tip);
 }
 
+/* ================= 首页原版导航交互 ================= */
+
+var navbar=document.getElementById("navbar");
+
+window.addEventListener("scroll",function(){
+    if(window.scrollY>30){
+        navbar.classList.add("scrolled");
+    }else{
+        navbar.classList.remove("scrolled");
+    }
+});
+
+/* 手机端点击菜单后收起 */
+
+var menuCheck=document.getElementById("menu-check");
+var navLinks=document.querySelectorAll(".nav-a a");
+
+for(var n=0;n<navLinks.length;n++){
+    navLinks[n].onclick=function(){
+        menuCheck.checked=false;
+    };
+}
+
+/* ================= 初始化 ================= */
+
 renderList();
-var firstId = '';
-for(var k in teams){ if(teams.hasOwnProperty(k)){ firstId = k; break; } }
-selectTeam(firstId);
+selectTeam("4am");
+
 </script>
 
 </body>

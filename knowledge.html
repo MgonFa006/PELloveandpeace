@@ -1,266 +1,1312 @@
+
 <!DOCTYPE html>
-<html lang="en">
- <head>
-  <meta charset="UTF-8">
-  <meta name="Generator" content="EditPlus®">
-  <meta name="Author" content="">
-  <meta name="Keywords" content="">
-  <meta name="Description" content="">
-  <title>赛事知识</title>
-  <style>
-*{ margin:0; padding:0; box-sizing:border-box; }
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="Author" content="麻攻">
+<meta name="Description" content="PEL和平精英职业联赛赛事规则、赛程阶段、战术术语及选手位置知识">
+<title>赛事知识 · PEL LOVE AND PEACE</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:110px;}
+
+:root{
+    --gold:#f4c85a;
+    --gold2:#c99a3a;
+}
+
 body{
-  background-color:#000000;
-  color:#f4c85a;
-  background-image:url("tupian/1.jpg");
-  background-size:cover;
-  background-position:center top;
-  background-attachment:fixed;
-  background-repeat:no-repeat;
+    background:#080705 url("tupian/1.jpg") center top / cover fixed no-repeat;
+    color:#f4e5bd;
+    font-family:"Microsoft YaHei",Arial,sans-serif;
+    overflow-x:hidden;
+    min-height:100vh;
 }
-@keyframes metalFlow{
-  from{ background-position:0 0, 0% 0; }
-  to  { background-position:0 0, 250% 0; }
-}
-/* 导航 */
+
+a{text-decoration:none;}
+
+/* ================= 导航栏 ================= */
+
 .daohang{
-  background-color:#14100a; height:75px; line-height:75px;
-  border-bottom:3px solid;
-  border-image:linear-gradient(135deg,#5a3d0e,#c99a3a,#fff6d8,#f4c85a,#8a6516,#c99a3a,#fff6d8) 1;
+    width:100%;
+    height:86px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(8,7,5,0.35);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    transition:0.3s;
 }
-.box{ width:92%; max-width:1100px; margin:0 auto; }
-.logo{ float:left; height:75px; line-height:75px; }
-.logo img{ height:120px; vertical-align:middle; border:none; }
-.nav-a{ float:right; }
+
+.daohang.scrolled{
+    background:rgba(8,7,5,0.88);
+    border-bottom:1px solid rgba(255,255,255,0.13);
+}
+
+.nav-layout{
+    width:94%;
+    max-width:1500px;
+    height:100%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:180px 1fr 180px;
+    align-items:center;
+}
+
+.logo{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:flex-start;
+    width:fit-content;
+    padding:7px 13px;
+    border-left:2px solid rgba(244,200,90,0.8);
+}
+
+.logo-main{
+    font-family:Arial,sans-serif;
+    font-size:34px;
+    font-weight:900;
+    line-height:1;
+    letter-spacing:5px;
+    background:linear-gradient(135deg,#fff8dc 5%,#f4d98e 35%,#c99a3a 65%,#fff0bd 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    filter:drop-shadow(0 2px 7px rgba(244,200,90,0.3));
+}
+
+.logo-sub{
+    margin-top:5px;
+    color:rgba(238,220,177,0.72);
+    font-size:8px;
+    letter-spacing:2px;
+    white-space:nowrap;
+}
+
+.nav-center{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.nav-a{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    padding:7px;
+    border-radius:50px;
+    background:linear-gradient(135deg,rgba(255,255,255,0.14),rgba(255,255,255,0.045));
+    border:1px solid rgba(255,255,255,0.22);
+    box-shadow:inset 0 1px 2px rgba(255,255,255,0.23),0 8px 30px rgba(0,0,0,0.3);
+    backdrop-filter:blur(25px);
+    -webkit-backdrop-filter:blur(25px);
+}
+
 .nav-a a{
-  color:#f4c85a; text-decoration:none; font-size:18px;
-  font-family:"Arial","Microsoft YaHei",sans-serif; letter-spacing:3px;
-  margin-left:35px; text-shadow:0 0 6px rgba(244,200,90,0.4);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    color:#eee8d6;
+    font-size:13px;
+    padding:12px 17px;
+    border-radius:30px;
+    white-space:nowrap;
+    transition:0.3s;
 }
-.nav-a a:hover{ color:#fff; text-decoration:none; text-shadow:0 0 8px #f4c85a,0 0 18px #c99a3a,0 0 32px #8a6516; }
-.nav-a a.active{ color:#fff; text-shadow:0 0 10px #f4c85a; }
 
-.wrap{ width:96%; max-width:1300px; margin:30px auto 60px; }
-.sec-title{ text-align:center; color:#f4c85a; font-size:34px; text-shadow:0 0 8px #c99a3a; margin:24px 0 18px; }
+.nav-a a:hover{
+    color:#fff;
+    background:rgba(244,200,90,0.17);
+    box-shadow:0 0 16px rgba(244,200,90,0.22);
+}
 
-/* 主体表单表格 */
-table.layout{ width:100%; border-collapse:separate; border-spacing:0; }
-td.side{
-  width:230px; vertical-align:top; padding:18px 14px;
-  border:2px solid rgba(201,154,58,0.5); border-right:none;
-  background:rgba(20,15,5,0.8);
+.nav-a a.active{
+    color:#211707;
+    font-weight:bold;
+    background:linear-gradient(135deg,#fff3c2,#f4c85a,#c99a3a);
+    box-shadow:0 0 15px rgba(244,200,90,0.25);
 }
-td.main{
-  vertical-align:top; padding:24px 26px;
-  border:3px solid transparent;
-  background:
-    linear-gradient(rgba(18,13,4,0.88),rgba(18,13,4,0.88)) padding-box,
-    linear-gradient(135deg,#5a3d0e,#c99a3a,#fff6d8,#f4c85a,#8a6516,#c99a3a,#fff6d8,#5a3d0e) border-box;
-  background-size:100% 100%, 250% 100%;
-  animation:metalFlow 5s linear infinite;
-  box-shadow:0 0 16px rgba(201,154,58,0.7);
-  clip-path: polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));
+
+.nav-right{
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
 }
+
+.nav-right span{
+    color:rgba(238,220,177,0.55);
+    font-size:10px;
+    letter-spacing:2px;
+}
+
+.menu-check{display:none;}
+
+.menu-button{
+    display:none;
+    width:43px;
+    height:43px;
+    border:1px solid rgba(255,255,255,0.25);
+    border-radius:50%;
+    cursor:pointer;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:5px;
+    background:rgba(255,255,255,0.1);
+}
+
+.menu-button span{
+    width:18px;
+    height:2px;
+    background:#f4c85a;
+}
+
+/* ================= 页面主体 ================= */
+
+.wrap{
+    width:94%;
+    max-width:1320px;
+    margin:0 auto;
+    padding-top:45px;
+    padding-bottom:60px;
+}
+
+.sec-title{
+    text-align:center;
+    color:#f4d98e;
+    font-size:36px;
+    font-weight:700;
+    letter-spacing:7px;
+    margin:45px 0 0;
+    line-height:1.5;
+    text-shadow:0 0 18px rgba(201,154,58,0.6);
+}
+
+.sec-subtitle{
+    text-align:center;
+    color:#aaa18e;
+    font-size:13px;
+    letter-spacing:4px;
+    margin-top:5px;
+    margin-bottom:0;
+    line-height:1.8;
+}
+
+.gold-line{
+    width:90px;
+    height:3px;
+    margin:14px auto 30px;
+    background:linear-gradient(90deg,transparent,#fff0b0,#c99a3a,transparent);
+    box-shadow:0 0 12px rgba(244,200,90,0.35);
+}
+
+/* ================= 液态玻璃 ================= */
+
+.glass{
+    position:relative;
+    border:1px solid rgba(255,255,255,0.23);
+    border-radius:25px;
+    background:linear-gradient(135deg,rgba(255,255,255,0.13),rgba(255,255,255,0.045) 48%,rgba(201,154,58,0.08));
+    backdrop-filter:blur(25px);
+    -webkit-backdrop-filter:blur(25px);
+    box-shadow:inset 0 1px 2px rgba(255,255,255,0.25),0 18px 50px rgba(0,0,0,0.38),0 0 30px rgba(201,154,58,0.08);
+    overflow:hidden;
+}
+
+.glass:before{
+    content:"";
+    position:absolute;
+    left:8%;
+    top:0;
+    width:84%;
+    height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,0.65),transparent);
+    pointer-events:none;
+}
+
+/* ================= 知识页面布局 ================= */
+
+.knowledge-panel{
+    display:grid;
+    grid-template-columns:245px minmax(0,1fr);
+    min-height:600px;
+}
+
 /* 左侧目录 */
-.side-title{ color:#fff6d8; font-size:17px; font-weight:bold; margin:14px 0 8px; letter-spacing:1px; }
-.side-title:first-child{ margin-top:0; }
-a.side-link{
-  display:block; padding:9px 12px; margin-bottom:6px; text-decoration:none;
-  color:#f4c85a; font-size:16px; border:1px solid rgba(201,154,58,0.4);
-}
-a.side-link:hover{ background:rgba(201,154,58,0.18); color:#fff; border-color:#f4c85a; }
 
-/* 右侧知识块 */
-.kb-block{ margin-bottom:30px; }
-.kb-block:last-child{ margin-bottom:0; }
-.kb-block h3{ font-size:24px; color:#f4c85a; margin-bottom:14px; text-shadow:0 0 10px #c99a3a; }
-table.kb{ width:100%; border-collapse:collapse; }
-table.kb th, table.kb td{
-  border:1px solid rgba(201,154,58,0.55); padding:12px 16px;
-  font-size:17px; text-align:left; vertical-align:top;
+.knowledge-side{
+    padding:25px 17px;
+    border-right:1px solid rgba(255,255,255,0.12);
+    max-height:900px;
+    overflow-y:auto;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(201,154,58,0.6) transparent;
 }
-table.kb th{ color:#f4c85a; background:rgba(46,32,10,0.6); letter-spacing:1px; }
-td.kb-name{ color:#fff6d8; font-weight:bold; white-space:nowrap; }
-td.kb-desc{ color:#eee8d6; line-height:1.8; }
+
+.side-heading{
+    color:rgba(255,255,255,0.42);
+    font-size:10px;
+    letter-spacing:3px;
+    padding:3px 10px 20px;
+}
+
+.side-group{
+    margin-bottom:22px;
+}
+
+.side-title{
+    color:var(--gold);
+    font-size:14px;
+    font-weight:bold;
+    letter-spacing:2px;
+    padding:5px 10px 11px;
+}
+
+.side-link{
+    display:block;
+    padding:10px 12px;
+    margin-bottom:6px;
+    border:1px solid rgba(255,255,255,0.09);
+    border-radius:11px;
+    background:rgba(255,255,255,0.045);
+    color:rgba(255,255,255,0.78);
+    font-size:13px;
+    transition:0.25s;
+    cursor:pointer;
+}
+
+.side-link:hover,
+.side-link.selected{
+    color:#fff3c9;
+    border-color:rgba(244,200,90,0.55);
+    background:rgba(244,200,90,0.13);
+    transform:translateX(3px);
+}
+
+/* 右侧原内容 */
+
+.knowledge-main{
+    min-width:0;
+    padding:32px;
+}
+
+.kb-block{
+    margin-bottom:38px;
+    scroll-margin-top:110px;
+}
+
+.kb-block:last-child{
+    margin-bottom:0;
+}
+
+.kb-title{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    margin-bottom:19px;
+}
+
+.kb-number{
+    color:rgba(244,200,90,0.45);
+    font-size:35px;
+    font-weight:900;
+    line-height:1;
+}
+
+.kb-title h3{
+    color:#fff3c9;
+    font-size:22px;
+    letter-spacing:2px;
+}
+
+.kb-title span{
+    color:rgba(255,255,255,0.38);
+    font-size:10px;
+    letter-spacing:2px;
+    margin-left:auto;
+}
+
+.kb-table-wrap{
+    width:100%;
+    overflow-x:auto;
+    border-radius:13px;
+    border:1px solid rgba(255,255,255,0.14);
+}
+
+table.kb{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table.kb th,
+table.kb td{
+    padding:15px 17px;
+    border-bottom:1px solid rgba(255,255,255,0.09);
+    text-align:left;
+    font-size:14px;
+    vertical-align:top;
+}
+
+table.kb th{
+    color:var(--gold);
+    background:rgba(201,154,58,0.13);
+    font-size:13px;
+    letter-spacing:2px;
+}
+
+table.kb th:first-child{
+    width:165px;
+}
+
+table.kb tr:last-child td{
+    border-bottom:none;
+}
+
+table.kb tbody tr{
+    transition:background 0.2s;
+}
+
+table.kb tbody tr:hover{
+    background:rgba(244,200,90,0.07);
+}
+
+.kb-name{
+    color:#fff3c9;
+    font-weight:bold;
+    white-space:nowrap;
+}
+
+.kb-desc{
+    color:rgba(255,255,255,0.82);
+    line-height:1.9;
+}
+
+.kb-desc strong{
+    color:var(--gold);
+    font-weight:bold;
+}
+
+.kb-tip{
+    margin-top:14px;
+    padding:13px 16px;
+    border-left:2px solid var(--gold2);
+    border-radius:0 10px 10px 0;
+    background:rgba(201,154,58,0.08);
+    color:rgba(255,255,255,0.58);
+    font-size:12px;
+    line-height:1.8;
+}
+
+/* ================= 右侧介绍抽屉 ================= */
+
+.drawer-mask{
+    position:fixed;
+    inset:0;
+    z-index:2000;
+    background:rgba(0,0,0,0.65);
+    backdrop-filter:blur(5px);
+    -webkit-backdrop-filter:blur(5px);
+    opacity:0;
+    visibility:hidden;
+    transition:opacity 0.35s,visibility 0.35s;
+}
+
+.drawer-mask.show{
+    opacity:1;
+    visibility:visible;
+}
+
+.knowledge-drawer{
+    position:fixed;
+    top:0;
+    right:0;
+    z-index:2001;
+    width:460px;
+    max-width:90%;
+    height:100vh;
+    padding:35px 30px;
+    overflow-y:auto;
+    background:linear-gradient(145deg,rgba(35,29,18,0.97),rgba(10,9,7,0.97));
+    border-left:1px solid rgba(244,200,90,0.35);
+    box-shadow:-20px 0 70px rgba(0,0,0,0.55),inset 1px 0 rgba(255,255,255,0.08);
+    backdrop-filter:blur(30px);
+    -webkit-backdrop-filter:blur(30px);
+    transform:translateX(105%);
+    transition:transform 0.38s cubic-bezier(0.2,0.8,0.2,1);
+}
+
+.knowledge-drawer.show{
+    transform:translateX(0);
+}
+
+.drawer-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding-bottom:22px;
+    border-bottom:1px solid rgba(255,255,255,0.13);
+}
+
+.drawer-label{
+    color:rgba(244,200,90,0.65);
+    font-size:10px;
+    letter-spacing:4px;
+}
+
+.drawer-close{
+    width:38px;
+    height:38px;
+    border:1px solid rgba(244,200,90,0.35);
+    border-radius:50%;
+    background:rgba(244,200,90,0.08);
+    color:#f4d98e;
+    font-size:23px;
+    cursor:pointer;
+    transition:0.25s;
+}
+
+.drawer-close:hover{
+    background:rgba(244,200,90,0.22);
+    transform:rotate(90deg);
+}
+
+.drawer-category{
+    display:inline-block;
+    margin-top:32px;
+    padding:7px 14px;
+    border:1px solid rgba(244,200,90,0.3);
+    border-radius:30px;
+    color:#e4c477;
+    background:rgba(244,200,90,0.08);
+    font-size:11px;
+    letter-spacing:2px;
+}
+
+.drawer-title{
+    margin-top:22px;
+    color:#fff0c5;
+    font-size:30px;
+    letter-spacing:3px;
+    line-height:1.5;
+    text-shadow:0 0 20px rgba(244,200,90,0.18);
+}
+
+.drawer-line{
+    width:55px;
+    height:3px;
+    margin:20px 0 25px;
+    background:linear-gradient(90deg,#fff0b0,#c99a3a);
+    box-shadow:0 0 12px rgba(244,200,90,0.35);
+}
+
+.drawer-content{
+    color:rgba(255,255,255,0.82);
+    font-size:15px;
+    line-height:2.2;
+    letter-spacing:0.5px;
+    overflow-wrap:anywhere;
+}
+
+.drawer-content strong{
+    color:#f4c85a;
+}
+
+.drawer-hint{
+    margin-top:35px;
+    padding:15px;
+    border-left:2px solid #c99a3a;
+    background:rgba(201,154,58,0.08);
+    color:rgba(255,255,255,0.5);
+    font-size:12px;
+    line-height:1.8;
+}
+
+/* ================= Footer ================= */
+
+.footer{
+    margin-top:90px;
+    padding:45px 5% 25px;
+    background:linear-gradient(135deg,rgba(10,9,7,0.88),rgba(15,12,8,0.76));
+    border-top:1px solid rgba(255,255,255,0.18);
+    text-align:center;
+    backdrop-filter:blur(25px);
+    -webkit-backdrop-filter:blur(25px);
+}
+
+.footer h2{
+    color:#f4d98e;
+    letter-spacing:5px;
+    font-size:25px;
+    text-shadow:0 0 15px rgba(201,154,58,0.35);
+}
+
+.footer p{
+    color:#b0a58e;
+    margin-top:13px;
+    font-size:13px;
+    line-height:1.8;
+}
+
+.footer-links{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin:28px auto;
+}
+
+.footer-links a{
+    color:#e8d5a5;
+    padding:11px 22px;
+    border:1px solid rgba(255,255,255,0.22);
+    border-radius:25px;
+    background:rgba(255,255,255,0.07);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    transition:0.3s;
+}
+
+.footer-links a:hover{
+    color:#241a08;
+    background:linear-gradient(135deg,#fff1bf,#d5a744);
+    box-shadow:0 0 18px rgba(244,200,90,0.3);
+}
+
+.copyright{
+    border-top:1px solid rgba(255,255,255,0.12);
+    padding-top:20px;
+    margin-top:25px;
+    color:#827966;
+    font-size:12px;
+}
+
+/* ================= 平板适配 ================= */
+
+@media(max-width:1150px){
+    .nav-layout{grid-template-columns:125px 1fr 0;}
+    .nav-right{display:none;}
+    .nav-a{gap:2px;}
+    .nav-a a{padding:11px 10px;font-size:12px;}
+    .knowledge-panel{grid-template-columns:220px minmax(0,1fr);}
+    .knowledge-main{padding:25px;}
+}
+
+/* ================= 手机适配 ================= */
+
+@media(max-width:760px){
+    .daohang{
+        height:75px;
+        padding:0 5%;
+    }
+
+    .nav-layout{
+        width:100%;
+        display:flex;
+        justify-content:space-between;
+    }
+
+    .logo{padding:5px 10px;}
+    .logo-main{font-size:29px;}
+    .logo-sub{font-size:7px;}
+
+    .menu-button{display:flex;}
+    .nav-center{display:block;}
+
+    .nav-a{
+        display:none;
+        position:absolute;
+        top:68px;
+        right:5%;
+        width:260px;
+        flex-direction:column;
+        align-items:stretch;
+        border-radius:20px;
+        background:rgba(15,13,9,0.96);
+        border:1px solid rgba(255,255,255,0.22);
+        padding:10px;
+    }
+
+    .nav-a a{
+        text-align:center;
+        font-size:14px;
+        padding:13px;
+    }
+
+    .menu-check:checked ~ .nav-center .nav-a{display:flex;}
+
+    .wrap{
+        padding-top:30px;
+        width:92%;
+    }
+
+    .sec-title{
+        font-size:26px;
+        letter-spacing:5px;
+        margin:35px 0 20px;
+    }
+
+    .sec-subtitle{font-size:11px;}
+
+    .knowledge-panel{
+        grid-template-columns:1fr;
+    }
+
+    .knowledge-side{
+        display:flex;
+        flex-wrap:nowrap;
+        gap:10px;
+        max-height:none;
+        overflow-x:auto;
+        overflow-y:hidden;
+        padding:15px;
+        border-right:none;
+        border-bottom:1px solid rgba(255,255,255,0.12);
+    }
+
+    .side-heading{display:none;}
+
+    .side-group{
+        display:flex;
+        align-items:center;
+        gap:7px;
+        margin:0;
+        flex:none;
+    }
+
+    .side-title{
+        white-space:nowrap;
+        font-size:12px;
+        padding:8px 5px;
+    }
+
+    .side-link{
+        white-space:nowrap;
+        margin:0;
+        padding:9px 12px;
+        font-size:12px;
+    }
+
+    .side-link:hover{transform:none;}
+
+    .knowledge-main{padding:22px 15px;}
+
+    .kb-block{margin-bottom:30px;}
+
+    .kb-title h3{font-size:19px;}
+    .kb-number{font-size:29px;}
+    .kb-title span{font-size:9px;}
+
+    table.kb th,
+    table.kb td{
+        padding:12px 11px;
+        font-size:13px;
+    }
+
+    table.kb th:first-child{width:105px;}
+
+    .kb-desc{line-height:1.8;}
+
+    .knowledge-drawer{
+        width:100%;
+        max-width:100%;
+        height:88vh;
+        top:auto;
+        bottom:0;
+        right:0;
+        padding:25px 22px;
+        border-left:none;
+        border-top:1px solid rgba(244,200,90,0.4);
+        border-radius:24px 24px 0 0;
+        transform:translateY(105%);
+    }
+
+    .knowledge-drawer.show{
+        transform:translateY(0);
+    }
+
+    .drawer-category{margin-top:24px;}
+    .drawer-title{font-size:25px;}
+    .drawer-content{font-size:14px;line-height:2.1;}
+
+    .footer{
+        margin-top:65px;
+        padding:35px 5% 22px;
+    }
+
+    .footer h2{
+        font-size:20px;
+        letter-spacing:3px;
+    }
+
+    .footer-links{gap:10px;}
+
+    .footer-links a{
+        padding:9px 15px;
+        font-size:12px;
+    }
+}
+
+@media(max-width:420px){
+    .sec-title{font-size:22px;}
+    .kb-title h3{font-size:17px;}
+    table.kb th:first-child{width:90px;}
+}
 </style>
 </head>
+
 <body>
 
-  <div class="daohang">
-    <div class="box">
-      <div class="logo"><img src="tupian/pel.jpg" width="125" height="140" border="2" alt="PEL logo"></div>
-      <div class="nav-a">
-        <a href="index.html">首页</a>
-		<a href="intro.html">在役选手</a>
-        <a href="players.html">在役选手</a>
-        <a href="knoeledge.html">赛事知识</a>
-        <a href="photos.html" >比赛照片</a>
-      </div>
-    </div>
-  </div>
+<!-- ================= 导航栏 ================= -->
 
-  <div class="wrap">
-    <h2 class="sec-title">赛事规则与战术知识</h2>
-    <table class="layout">
-      <tr>
-        <td class="side">
-      <div class="side-title">比赛规则</div>
-      <a class="side-link" href="#elim">淘汰分</a>
-      <a class="side-link" href="#rank">排名分</a>
-      <a class="side-link" href="#point">赛点制</a>
-      <a class="side-link" href="#tie">同分判定</a>
-      <div class="side-title">赛程阶段</div>
-      <a class="side-link" href="#regular">常规赛</a>
-      <a class="side-link" href="#playoff">季后赛</a>
-      <a class="side-link" href="#final">总决赛</a>
-      <div class="side-title">交战距离</div>
-      <a class="side-link" href="#close">近战</a>
-      <a class="side-link" href="#mid">中距离</a>
-      <a class="side-link" href="#far">远战</a>
-      <div class="side-title">战术术语</div>
-      <a class="side-link" href="#roll">Roll 点</a>
-      <a class="side-link" href="#move">运营进圈</a>
-      <a class="side-link" href="#dry">干拉</a>
-      <a class="side-link" href="#cover">架枪</a>
-      <a class="side-link" href="#line">拉枪线</a>
-      <a class="side-link" href="#smoke">封烟</a>
-      <a class="side-link" href="#weak">弱侧</a>
-      <a class="side-link" href="#blind">盲扎</a>
-      <a class="side-link" href="#farm">收割</a>
-      <div class="side-title">选手位置</div>
-      <a class="side-link" href="#igl">指挥位</a>
-      <a class="side-link" href="#assault">突击位</a>
-      <a class="side-link" href="#support">架枪位</a>
-      <a class="side-link" href="#flex">自由位</a>
-        </td>
-        <td class="main">
-      <section class="kb-block">
-        <h3>比赛规则</h3>
-        <table class="kb">
-          <tr><th style="width:160px;">术语 / 位置</th><th>解释</th></tr>
-        <tr id="elim">
-          <td class="kb-name">淘汰分</td>
-          <td class="kb-desc">每个最终击杀记 1 分。</td>
-        </tr>
-        <tr id="rank">
-          <td class="kb-name">排名分</td>
-          <td class="kb-desc">第 1 名 10 分，第 2 名 6 分，第 3 名 5 分，第 4 名 4 分，第 5 名 3 分，第 6 名 2 分，第 7—8 名各 1 分。</td>
-        </tr>
-        <tr id="point">
-          <td class="kb-name">赛点制</td>
-          <td class="kb-desc">达到赛点分后，在后续任意一局“吃鸡”即可夺冠。</td>
-        </tr>
-        <tr id="tie">
-          <td class="kb-name">同分判定</td>
-          <td class="kb-desc">依次比较吃鸡数、总淘汰数、单局最高积分、单局最高淘汰数等条件。</td>
-        </tr>
-        </table>
-      </section>
-      <section class="kb-block">
-        <h3>赛程阶段</h3>
-        <table class="kb">
-          <tr><th style="width:160px;">术语 / 位置</th><th>解释</th></tr>
-        <tr id="regular">
-          <td class="kb-name">常规赛</td>
-          <td class="kb-desc">共 7 周，每周 1 天突围赛、3 天周决赛；第 1—2 周为积分制，第 3—7 周使用赛点制。常规赛总积分前 6 名直接晋级总决赛，第 7—22 名进入季后赛。</td>
-        </tr>
-        <tr id="playoff">
-          <td class="kb-name">季后赛</td>
-          <td class="kb-desc">16 支队伍参加，积分前 10 名晋级总决赛。</td>
-        </tr>
-        <tr id="final">
-          <td class="kb-name">总决赛</td>
-          <td class="kb-desc">16 支队伍进行 3 天比赛，决出赛季总冠军。</td>
-        </tr>
-        </table>
-      </section>
-      <section class="kb-block">
-        <h3>交战距离</h3>
-        <table class="kb">
-          <tr><th style="width:160px;">术语 / 位置</th><th>解释</th></tr>
-        <tr id="close">
-          <td class="kb-name">近战</td>
-          <td class="kb-desc">近距离贴脸交火，多由突击位主导，依赖冲锋枪、步枪腰射与投掷物，讲究反应速度和掩体利用。</td>
-        </tr>
-        <tr id="mid">
-          <td class="kb-name">中距离</td>
-          <td class="kb-desc">数十米内的步枪点射与连打，需要团队互相架枪配合，控制身位与开火时机。</td>
-        </tr>
-        <tr id="far">
-          <td class="kb-name">远战</td>
-          <td class="kb-desc">百米以上的远点压制，多用狙击枪或精确射手步枪，负责消耗、压制和信息观察。</td>
-        </tr>
-        </table>
-      </section>
-      <section class="kb-block">
-        <h3>战术术语</h3>
-        <table class="kb">
-          <tr><th style="width:160px;">术语 / 位置</th><th>解释</th></tr>
-        <tr id="roll">
-          <td class="kb-name">Roll 点</td>
-          <td class="kb-desc">两队或多队落在同一个资源点，前期直接争夺资源、载具和淘汰分。</td>
-        </tr>
-        <tr id="move">
-          <td class="kb-name">运营进圈</td>
-          <td class="kb-desc">根据航线、安全区、载具、油量和周围枪线，选择进圈路线、卡点位置和进圈时机。</td>
-        </tr>
-        <tr id="dry">
-          <td class="kb-name">干拉</td>
-          <td class="kb-desc">没有烟雾、掩体或队友火力掩护时，直接从空旷位置移动，风险很高。</td>
-        </tr>
-        <tr id="cover">
-          <td class="kb-name">架枪</td>
-          <td class="kb-desc">用火力限制对手露头、转移或救援，为队友推进和撤退争取时间。</td>
-        </tr>
-        <tr id="line">
-          <td class="kb-name">拉枪线</td>
-          <td class="kb-desc">移动到敌人的侧面或背面，形成多角度交叉火力。</td>
-        </tr>
-        <tr id="smoke">
-          <td class="kb-name">封烟</td>
-          <td class="kb-desc">用烟雾弹挡住对手视野，用于过点、救人、转移或攻楼。</td>
-        </tr>
-        <tr id="weak">
-          <td class="kb-name">弱侧</td>
-          <td class="kb-desc">当前安全区中敌人较少、枪线压力较小的一侧。</td>
-        </tr>
-        <tr id="blind">
-          <td class="kb-name">盲扎</td>
-          <td class="kb-desc">信息不足时直接进入安全区中心或未知点位，高风险但可能避开外圈混战。</td>
-        </tr>
-        <tr id="farm">
-          <td class="kb-name">收割</td>
-          <td class="kb-desc">等其他队伍交战后期状态变差时介入，获取淘汰分和物资。</td>
-        </tr>
-        </table>
-      </section>
-      <section class="kb-block">
-        <h3>选手位置</h3>
-        <table class="kb">
-          <tr><th style="width:160px;">术语 / 位置</th><th>解释</th></tr>
-        <tr id="igl">
-          <td class="kb-name">指挥位</td>
-          <td class="kb-desc">负责路线、节奏、进圈时机和团队决策。</td>
-        </tr>
-        <tr id="assault">
-          <td class="kb-name">突击位</td>
-          <td class="kb-desc">负责近点突破、攻楼和正面交火。</td>
-        </tr>
-        <tr id="support">
-          <td class="kb-name">架枪位</td>
-          <td class="kb-desc">负责远程压制、观察信息和掩护队友。</td>
-        </tr>
-        <tr id="flex">
-          <td class="kb-name">自由位</td>
-          <td class="kb-desc">根据战局灵活补位、绕后、探点或承接其他任务。</td>
-        </tr>
-        </table>
-      </section>
-        </td>
-      </tr>
-    </table>
-  </div>
+<div class="daohang" id="navbar">
+    <div class="nav-layout">
+
+        <div class="logo">
+            <div class="logo-main">PEL</div>
+            <div class="logo-sub">PEACE ELITE LEAGUE</div>
+        </div>
+
+        <input type="checkbox" id="menu-check" class="menu-check">
+
+        <label for="menu-check" class="menu-button">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <div class="nav-center">
+            <nav class="nav-a">
+                <a href="home.html">首页</a>
+                <a href="intro.html">赛事介绍</a>
+                <a href="players.html">在役选手</a>
+                <a href="knowledge.html" class="active">赛事知识</a>
+                <a href="photos.html">比赛照片</a>
+                <a href="team.html">主队关系</a>
+                <a href="transfer.html">转会挂牌</a>
+            </nav>
+        </div>
+
+        <div class="nav-right">
+            <span>LOVE AND PEACE</span>
+        </div>
+
+    </div>
+</div>
+
+<!-- ================= 页面主体 ================= -->
+
+<main class="wrap">
+
+    <section>
+        <h2 class="sec-title">赛事规则与战术知识</h2>
+        <div class="gold-line"></div>
+        <p class="sec-subtitle">PEL RULES & TACTICAL KNOWLEDGE</p>
+    </section>
+
+    <div class="glass knowledge-panel">
+
+        <!-- 左侧目录 -->
+
+        <aside class="knowledge-side">
+
+            <div class="side-heading">KNOWLEDGE DIRECTORY / 知识目录</div>
+
+            <div class="side-group">
+                <div class="side-title">比赛规则</div>
+                <a class="side-link" href="#elim" data-target="elim">淘汰分</a>
+                <a class="side-link" href="#rank" data-target="rank">排名分</a>
+                <a class="side-link" href="#point" data-target="point">赛点制</a>
+                <a class="side-link" href="#tie" data-target="tie">同分判定</a>
+            </div>
+
+            <div class="side-group">
+                <div class="side-title">赛程阶段</div>
+                <a class="side-link" href="#regular" data-target="regular">常规赛</a>
+                <a class="side-link" href="#playoff" data-target="playoff">季后赛</a>
+                <a class="side-link" href="#final" data-target="final">总决赛</a>
+            </div>
+
+            <div class="side-group">
+                <div class="side-title">交战距离</div>
+                <a class="side-link" href="#close" data-target="close">近战</a>
+                <a class="side-link" href="#mid" data-target="mid">中距离</a>
+                <a class="side-link" href="#far" data-target="far">远战</a>
+            </div>
+
+            <div class="side-group">
+                <div class="side-title">战术术语</div>
+                <a class="side-link" href="#roll" data-target="roll">Roll点</a>
+                <a class="side-link" href="#move" data-target="move">运营进圈</a>
+                <a class="side-link" href="#dry" data-target="dry">干拉</a>
+                <a class="side-link" href="#cover" data-target="cover">架枪</a>
+                <a class="side-link" href="#line" data-target="line">拉枪线</a>
+                <a class="side-link" href="#smoke" data-target="smoke">封烟</a>
+                <a class="side-link" href="#weak" data-target="weak">弱侧</a>
+                <a class="side-link" href="#blind" data-target="blind">盲扎</a>
+                <a class="side-link" href="#farm" data-target="farm">收割</a>
+            </div>
+
+            <div class="side-group">
+                <div class="side-title">选手位置</div>
+                <a class="side-link" href="#igl" data-target="igl">指挥位</a>
+                <a class="side-link" href="#assault" data-target="assault">突击位</a>
+                <a class="side-link" href="#support" data-target="support">架枪位</a>
+                <a class="side-link" href="#flex" data-target="flex">自由位</a>
+            </div>
+
+        </aside>
+
+        <!-- 右侧知识内容：保留原来的表格 -->
+
+        <div class="knowledge-main">
+
+            <!-- 比赛规则 -->
+
+            <section class="kb-block">
+                <div class="kb-title">
+                    <span class="kb-number">01</span>
+                    <h3>比赛规则</h3>
+                    <span>GAME RULES</span>
+                </div>
+
+                <div class="kb-table-wrap">
+                    <table class="kb">
+                        <thead>
+                            <tr>
+                                <th>术语 / 位置</th>
+                                <th>解释</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="elim">
+                                <td class="kb-name">淘汰分</td>
+                                <td class="kb-desc">每个最终击杀记 1 分。</td>
+                            </tr>
+                            <tr id="rank">
+                                <td class="kb-name">排名分</td>
+                                <td class="kb-desc">第 1 名 10 分，第 2 名 6 分，第 3 名 5 分，第 4 名 4 分，第 5 名 3 分，第 6 名 2 分，第 7—8 名各 1 分。</td>
+                            </tr>
+                            <tr id="point">
+                                <td class="kb-name">赛点制</td>
+                                <td class="kb-desc">达到赛点分后，在后续任意一局“吃鸡”即可夺冠。</td>
+                            </tr>
+                            <tr id="tie">
+                                <td class="kb-name">同分判定</td>
+                                <td class="kb-desc">依次比较吃鸡数、总淘汰数、单局最高积分、单局最高淘汰数等条件。</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="kb-tip">
+                    注：比赛积分规则可能根据不同赛季、赛事类型及官方竞赛规程调整，具体以当届赛事官方规则为准。
+                </div>
+            </section>
+
+            <!-- 赛程阶段 -->
+
+            <section class="kb-block">
+                <div class="kb-title">
+                    <span class="kb-number">02</span>
+                    <h3>赛程阶段</h3>
+                    <span>TOURNAMENT STAGES</span>
+                </div>
+
+                <div class="kb-table-wrap">
+                    <table class="kb">
+                        <thead>
+                            <tr>
+                                <th>术语 / 位置</th>
+                                <th>解释</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="regular">
+                                <td class="kb-name">常规赛</td>
+                                <td class="kb-desc">共 7 周，每周 1 天突围赛、3 天周决赛；第 1—2 周为积分制，第 3—7 周使用赛点制。常规赛总积分前 6 名直接晋级总决赛，第 7—22 名进入季后赛。</td>
+                            </tr>
+                            <tr id="playoff">
+                                <td class="kb-name">季后赛</td>
+                                <td class="kb-desc">16 支队伍参加，积分前 10 名晋级总决赛。</td>
+                            </tr>
+                            <tr id="final">
+                                <td class="kb-name">总决赛</td>
+                                <td class="kb-desc">16 支队伍进行 3 天比赛，决出赛季总冠军。</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="kb-tip">
+                    注：以上赛程阶段和晋级名额为原页面整理的赛制介绍，不代表所有赛季均采用相同安排。
+                </div>
+            </section>
+
+            <!-- 交战距离 -->
+
+            <section class="kb-block">
+                <div class="kb-title">
+                    <span class="kb-number">03</span>
+                    <h3>交战距离</h3>
+                    <span>COMBAT DISTANCE</span>
+                </div>
+
+                <div class="kb-table-wrap">
+                    <table class="kb">
+                        <thead>
+                            <tr>
+                                <th>术语 / 位置</th>
+                                <th>解释</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="close">
+                                <td class="kb-name">近战</td>
+                                <td class="kb-desc">近距离贴脸交火，多由突击位主导，依赖冲锋枪、步枪腰射与投掷物，讲究反应速度和掩体利用。</td>
+                            </tr>
+                            <tr id="mid">
+                                <td class="kb-name">中距离</td>
+                                <td class="kb-desc">数十米内的步枪点射与连打，需要团队互相架枪配合，控制身位与开火时机。</td>
+                            </tr>
+                            <tr id="far">
+                                <td class="kb-name">远战</td>
+                                <td class="kb-desc">百米以上的远点压制，多用狙击枪或精确射手步枪，负责消耗、压制和信息观察。</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 战术术语 -->
+
+            <section class="kb-block">
+                <div class="kb-title">
+                    <span class="kb-number">04</span>
+                    <h3>战术术语</h3>
+                    <span>TACTICAL TERMS</span>
+                </div>
+
+                <div class="kb-table-wrap">
+                    <table class="kb">
+                        <thead>
+                            <tr>
+                                <th>术语 / 位置</th>
+                                <th>解释</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="roll">
+                                <td class="kb-name">Roll 点</td>
+                                <td class="kb-desc">两队或多队落在同一个资源点，前期直接争夺资源、载具和淘汰分。</td>
+                            </tr>
+                            <tr id="move">
+                                <td class="kb-name">运营进圈</td>
+                                <td class="kb-desc">根据航线、安全区、载具、油量和周围枪线，选择进圈路线、卡点位置和进圈时机。</td>
+                            </tr>
+                            <tr id="dry">
+                                <td class="kb-name">干拉</td>
+                                <td class="kb-desc">没有烟雾、掩体或队友火力掩护时，直接从空旷位置移动，风险很高。</td>
+                            </tr>
+                            <tr id="cover">
+                                <td class="kb-name">架枪</td>
+                                <td class="kb-desc">用火力限制对手露头、转移或救援，为队友推进和撤退争取时间。</td>
+                            </tr>
+                            <tr id="line">
+                                <td class="kb-name">拉枪线</td>
+                                <td class="kb-desc">移动到敌人的侧面或背面，形成多角度交叉火力。</td>
+                            </tr>
+                            <tr id="smoke">
+                                <td class="kb-name">封烟</td>
+                                <td class="kb-desc">用烟雾弹挡住对手视野，用于过点、救人、转移或攻楼。</td>
+                            </tr>
+                            <tr id="weak">
+                                <td class="kb-name">弱侧</td>
+                                <td class="kb-desc">当前安全区中敌人较少、枪线压力较小的一侧。</td>
+                            </tr>
+                            <tr id="blind">
+                                <td class="kb-name">盲扎</td>
+                                <td class="kb-desc">信息不足时直接进入安全区中心或未知点位，高风险但可能避开外圈混战。</td>
+                            </tr>
+                            <tr id="farm">
+                                <td class="kb-name">收割</td>
+                                <td class="kb-desc">等其他队伍交战后期状态变差时介入，获取淘汰分和物资。</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 选手位置 -->
+
+            <section class="kb-block">
+                <div class="kb-title">
+                    <span class="kb-number">05</span>
+                    <h3>选手位置</h3>
+                    <span>PLAYER ROLES</span>
+                </div>
+
+                <div class="kb-table-wrap">
+                    <table class="kb">
+                        <thead>
+                            <tr>
+                                <th>术语 / 位置</th>
+                                <th>解释</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="igl">
+                                <td class="kb-name">指挥位</td>
+                                <td class="kb-desc">负责路线、节奏、进圈时机和团队决策。</td>
+                            </tr>
+                            <tr id="assault">
+                                <td class="kb-name">突击位</td>
+                                <td class="kb-desc">负责近点突破、攻楼和正面交火。</td>
+                            </tr>
+                            <tr id="support">
+                                <td class="kb-name">架枪位</td>
+                                <td class="kb-desc">负责远程压制、观察信息和掩护队友。</td>
+                            </tr>
+                            <tr id="flex">
+                                <td class="kb-name">自由位</td>
+                                <td class="kb-desc">根据战局灵活补位、绕后、探点或承接其他任务。</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="kb-tip">
+                    注：选手位置是对团队职责的概括，实际比赛中选手通常需要根据战局变化承担不同任务。
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+</main>
+
+<!-- ================= 介绍侧边栏 ================= -->
+
+<div class="drawer-mask" id="drawerMask"></div>
+
+<aside class="knowledge-drawer" id="knowledgeDrawer" aria-hidden="true">
+
+    <div class="drawer-top">
+        <div class="drawer-label">PEL KNOWLEDGE DETAIL</div>
+        <button type="button" class="drawer-close" id="drawerClose" aria-label="关闭介绍">×</button>
+    </div>
+
+    <div class="drawer-category" id="drawerCategory">赛事知识</div>
+
+    <h2 class="drawer-title" id="drawerTitle">知识介绍</h2>
+
+    <div class="drawer-line"></div>
+
+    <div class="drawer-content" id="drawerContent">
+        点击左侧知识目录中的条目，即可查看详细介绍。
+    </div>
+
+    <div class="drawer-hint">
+        PEL LOVE AND PEACE · 赛事知识记录
+        <br>
+        点击其他知识条目，可以切换查看对应介绍。
+    </div>
+
+</aside>
+
+<!-- ================= Footer ================= -->
+
+<footer class="footer">
+
+    <h2>PEL LOVE AND PEACE</h2>
+
+    <p>记录每一份热爱，记录每一个冠军瞬间。</p>
+
+    <div class="footer-links">
+
+        <a href="https://www.baidu.com/s?wd=PEL和平精英职业联赛" target="_blank">
+            PEL赛事资讯
+        </a>
+
+        <a href="https://weibo.com/" target="_blank">
+            微博
+        </a>
+
+        <a href="https://gp.qq.com/" target="_blank">
+            和平精英官网
+        </a>
+
+        <a href="https://www.bilibili.com/" target="_blank">
+            赛事视频
+        </a>
+
+    </div>
+
+    <div class="copyright">
+        <p>本网站为个人交流学习记录网站，非PEL官方站点。</p>
+        <p>图片版权归原作者及相关赛事主办方所有。</p>
+        <p>© 2026 PEL记录 · Love and Peace</p>
+    </div>
+
+</footer>
+
+<script>
+
+/* ================= 导航栏滚动效果 ================= */
+
+var navbar=document.getElementById("navbar");
+
+window.addEventListener("scroll",function(){
+    if(window.scrollY>30){
+        navbar.classList.add("scrolled");
+    }else{
+        navbar.classList.remove("scrolled");
+    }
+});
+
+/* ================= 手机端菜单交互 ================= */
+
+var menuCheck=document.getElementById("menu-check");
+var navLinks=document.querySelectorAll(".nav-a a");
+
+for(var i=0;i<navLinks.length;i++){
+    navLinks[i].onclick=function(){
+        menuCheck.checked=false;
+    };
+}
+
+/* ================= 知识介绍侧边栏 ================= */
+
+var drawer=document.getElementById("knowledgeDrawer");
+var drawerMask=document.getElementById("drawerMask");
+var drawerClose=document.getElementById("drawerClose");
+
+var drawerCategory=document.getElementById("drawerCategory");
+var drawerTitle=document.getElementById("drawerTitle");
+var drawerContent=document.getElementById("drawerContent");
+
+var sideLinks=document.querySelectorAll(".side-link");
+
+/* 根据条目所在分类确定分类名称 */
+function getKnowledgeCategory(row){
+    var block=row.closest(".kb-block");
+
+    if(!block){
+        return "赛事知识";
+    }
+
+    var title=block.querySelector(".kb-title h3");
+
+    if(title){
+        return title.innerText;
+    }
+
+    return "赛事知识";
+}
+
+/* 打开介绍侧边栏 */
+function openKnowledge(targetId,link){
+
+    var row=document.getElementById(targetId);
+
+    if(!row){
+        return;
+    }
+
+    var nameCell=row.querySelector(".kb-name");
+    var descCell=row.querySelector(".kb-desc");
+
+    if(!nameCell || !descCell){
+        return;
+    }
+
+    var name=nameCell.innerText;
+    var description=descCell.innerHTML;
+    var category=getKnowledgeCategory(row);
+
+    drawerCategory.innerText=category;
+    drawerTitle.innerText=name;
+    drawerContent.innerHTML=description;
+
+    /* 更新左侧选中状态 */
+    for(var i=0;i<sideLinks.length;i++){
+        sideLinks[i].classList.remove("selected");
+    }
+
+    if(link){
+        link.classList.add("selected");
+    }
+
+    drawer.classList.add("show");
+    drawerMask.classList.add("show");
+    drawer.setAttribute("aria-hidden","false");
+
+    document.body.style.overflow="hidden";
+}
+
+/* 关闭介绍侧边栏 */
+function closeKnowledge(){
+
+    drawer.classList.remove("show");
+    drawerMask.classList.remove("show");
+    drawer.setAttribute("aria-hidden","true");
+
+    document.body.style.overflow="";
+
+    for(var i=0;i<sideLinks.length;i++){
+        sideLinks[i].classList.remove("selected");
+    }
+}
+
+/* 左侧目录点击事件 */
+for(var i=0;i<sideLinks.length;i++){
+
+    sideLinks[i].onclick=function(event){
+
+        if(event){
+            event.preventDefault();
+        }
+
+        var targetId=this.getAttribute("data-target");
+
+        openKnowledge(targetId,this);
+    };
+}
+
+/* 点击关闭按钮 */
+drawerClose.onclick=function(){
+    closeKnowledge();
+};
+
+/* 点击遮罩关闭 */
+drawerMask.onclick=function(){
+    closeKnowledge();
+};
+
+/* 按 ESC 关闭 */
+document.addEventListener("keydown",function(event){
+
+    event=event || window.event;
+
+    if(event.key==="Escape" || event.keyCode===27){
+        closeKnowledge();
+    }
+
+});
+
+/* 防止侧边栏内部点击传递到遮罩 */
+drawer.onclick=function(event){
+    if(event){
+        event.stopPropagation();
+    }
+};
+
+</script>
 
 </body>
 </html>
-

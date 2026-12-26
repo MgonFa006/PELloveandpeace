@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>欢迎来到 PEL</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: "Microsoft YaHei", Arial, sans-serif;
+    background:
+        linear-gradient(rgba(5, 8, 15, 0.55), rgba(5, 8, 15, 0.82)),
+        url("tupian/1.jpg") center/cover no-repeat fixed;
+    color: #fff;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 50% 45%,
+        rgba(218, 174, 87, 0.17),
+        transparent 48%);
+    pointer-events: none;
+}
+
+.welcome {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    position: relative;
+}
+
+.content {
+    width: min(900px, 100%);
+    padding: 65px 30px;
+    border: 1px solid rgba(255, 220, 150, 0.3);
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.075);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow:
+        0 20px 80px rgba(0, 0, 0, 0.4),
+        inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    animation: appear 1.2s ease both;
+}
+
+.english {
+    color: #d9b66d;
+    font-size: 13px;
+    letter-spacing: 8px;
+    margin-bottom: 24px;
+}
+
+h1 {
+    font-size: clamp(42px, 8vw, 82px);
+    font-weight: 900;
+    letter-spacing: 8px;
+    background: linear-gradient(
+        120deg,
+        #fff4d5,
+        #dcb96e,
+        #fff0c4
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 8px 35px rgba(220, 185, 110, 0.12);
+}
+
+.line {
+    width: 90px;
+    height: 3px;
+    margin: 30px auto;
+    border-radius: 10px;
+    background: linear-gradient(90deg, transparent, #e5c27b, transparent);
+}
+
+.subtitle {
+    color: rgba(255,255,255,0.75);
+    font-size: 15px;
+    letter-spacing: 4px;
+    margin-bottom: 48px;
+}
+
+.enter-btn {
+    display: inline-block;
+    padding: 16px 58px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 231, 183, 0.7);
+    background: linear-gradient(
+        135deg,
+        rgba(224, 187, 111, 0.95),
+        rgba(145, 105, 45, 0.95)
+    );
+    color: #21180b;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    text-decoration: none;
+    box-shadow: 0 8px 30px rgba(205, 158, 75, 0.25);
+    transition: all 0.3s ease;
+}
+
+.enter-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 40px rgba(220, 180, 100, 0.45);
+    background: linear-gradient(135deg, #ffe8b0, #c99a4e);
+}
+
+.footer {
+    position: absolute;
+    bottom: 24px;
+    left: 0;
+    width: 100%;
+    color: rgba(255,255,255,0.4);
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width:600px) {
+    .content {
+        padding: 55px 18px;
+        border-radius: 22px;
+    }
+
+    .english {
+        letter-spacing: 5px;
+    }
+
+    h1 {
+        letter-spacing: 4px;
+    }
+
+    .subtitle {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .enter-btn {
+        padding: 15px 42px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="welcome">
+    <main class="content">
+
+        <div class="english">PEACE ELITE LEAGUE</div>
+
+        <h1>欢迎来到 PEL</h1>
+
+        <div class="line"></div>
+
+        <p class="subtitle">
+            热爱不止 · 竞逐不息
+        </p>
+
+        <a href="home.html" class="enter-btn">
+            点击进入
+        </a>
+
+    </main>
+
+    <div class="footer">
+        PEL · PEACE ELITE LEAGUE
+    </div>
+</div>
+
+</body>
+</html>

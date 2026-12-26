@@ -1,0 +1,1285 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="Author" content="麻攻">
+<meta name="Description" content="PEL记录 - Love and Peace">
+<title>PEL记录 | 荣耀永不落幕</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080705 url("tupian/1.jpg") center top / cover fixed no-repeat;
+    color: #f4e5bd;
+    font-family: "Microsoft YaHei", Arial, sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ================= 导航栏 ================= */
+
+.daohang {
+    width: 100%;
+    height: 86px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8,7,5,0.35);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    transition: 0.3s;
+}
+
+.daohang.scrolled {
+    background: rgba(8,7,5,0.88);
+    border-bottom: 1px solid rgba(255,255,255,0.13);
+}
+
+.nav-layout {
+    width: 94%;
+    max-width: 1500px;
+    height: 100%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 180px 1fr 180px;
+    align-items: center;
+}
+
+/* 文字版PEL Logo */
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    width: fit-content;
+    padding: 7px 13px;
+    border-left: 2px solid rgba(244,200,90,0.8);
+}
+
+.logo-main {
+    font-family: Arial, sans-serif;
+    font-size: 34px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 5px;
+    background: linear-gradient(
+        135deg,
+        #fff8dc 5%,
+        #f4d98e 35%,
+        #c99a3a 65%,
+        #fff0bd 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 7px rgba(244,200,90,0.3));
+}
+
+.logo-sub {
+    margin-top: 5px;
+    color: rgba(238,220,177,0.72);
+    font-size: 8px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+/* 导航胶囊 */
+
+.nav-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.nav-a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 7px;
+
+    border-radius: 50px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.14),
+        rgba(255,255,255,0.045)
+    );
+
+    border: 1px solid rgba(255,255,255,0.22);
+
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,0.23),
+        0 8px 30px rgba(0,0,0,0.3);
+
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+}
+
+.nav-a a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #eee8d6;
+    font-size: 13px;
+    padding: 12px 17px;
+    border-radius: 30px;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.nav-a a:hover {
+    color: #fff;
+    background: rgba(244,200,90,0.17);
+    box-shadow: 0 0 16px rgba(244,200,90,0.22);
+}
+
+.nav-a a.active {
+    color: #211707;
+    font-weight: bold;
+    background: linear-gradient(
+        135deg,
+        #fff3c2,
+        #f4c85a,
+        #c99a3a
+    );
+    box-shadow: 0 0 15px rgba(244,200,90,0.25);
+}
+
+/* 右侧装饰 */
+
+.nav-right {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.nav-right span {
+    color: rgba(238,220,177,0.55);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.menu-check {
+    display: none;
+}
+
+.menu-button {
+    display: none;
+    width: 43px;
+    height: 43px;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 50%;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    background: rgba(255,255,255,0.1);
+}
+
+.menu-button span {
+    width: 18px;
+    height: 2px;
+    background: #f4c85a;
+}
+
+/* ================= 通用区域 ================= */
+
+.section {
+    width: 92%;
+    max-width: 1350px;
+    margin: 75px auto;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    color: #f4d98e;
+    font-size: 36px;
+    letter-spacing: 7px;
+    text-shadow: 0 0 18px rgba(201,154,58,0.6);
+}
+
+.section-title p {
+    color: #aaa18e;
+    font-size: 13px;
+    letter-spacing: 4px;
+    margin-top: 12px;
+}
+
+.gold-line {
+    width: 90px;
+    height: 3px;
+    margin: 18px auto 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #fff0b0,
+        #c99a3a,
+        transparent
+    );
+    box-shadow: 0 0 12px rgba(244,200,90,0.35);
+}
+
+/* ================= 3D冠军照片墙 ================= */
+
+.carousel-area {
+    width: 100%;
+    height: 450px;
+    position: relative;
+    perspective: 1200px;
+    overflow: hidden;
+    user-select: none;
+    touch-action: pan-y;
+    cursor: grab;
+}
+
+.carousel-area:active {
+    cursor: grabbing;
+}
+
+.carousel-track {
+    width: 100%;
+    height: 390px;
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+/* 单张液态玻璃照片卡片 */
+
+.champion-card {
+    position: absolute;
+    width: 360px;
+    height: 330px;
+    left: 50%;
+    top: 25px;
+    margin-left: -180px;
+    padding: 7px;
+
+    border-radius: 23px;
+    overflow: hidden;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.2),
+        rgba(255,255,255,0.045) 45%,
+        rgba(201,154,58,0.15)
+    );
+
+    border: 1px solid rgba(255,255,255,0.35);
+
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,0.3),
+        0 18px 45px rgba(0,0,0,0.55),
+        0 0 18px rgba(201,154,58,0.12);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    transition:
+        transform 0.65s ease,
+        opacity 0.65s ease,
+        filter 0.65s ease;
+
+    cursor: pointer;
+}
+
+.champion-card:before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    height: 1px;
+    background: rgba(255,255,255,0.55);
+}
+
+.champion-card img {
+    width: 100%;
+    height: 245px;
+    object-fit: cover;
+    display: block;
+    border-radius: 16px;
+    pointer-events: none;
+}
+
+.champion-info {
+    height: 70px;
+    padding: 10px 5px 5px;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.08),
+        rgba(10,8,5,0.45)
+    );
+    border-radius: 0 0 16px 16px;
+}
+
+.champion-info h3 {
+    color: #ffe8ad;
+    font-size: 18px;
+    text-shadow: 0 0 10px rgba(244,200,90,0.25);
+}
+
+.champion-info p {
+    color: #c7b995;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+/* 轮播控制 */
+
+.carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 5px;
+    position: relative;
+    z-index: 5;
+}
+
+.carousel-controls button {
+    color: #f6e5bb;
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 25px;
+    padding: 10px 23px;
+    cursor: pointer;
+    transition: 0.3s;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.carousel-controls button:hover {
+    color: #241a08;
+    background: linear-gradient(135deg,#fff1bf,#d5a744);
+    box-shadow: 0 0 18px rgba(244,200,90,0.35);
+}
+
+#carousel-count {
+    color: #e8d5a5;
+    font-size: 14px;
+    min-width: 45px;
+    text-align: center;
+}
+
+.carousel-tip {
+    color: #a69b83;
+    text-align: center;
+    font-size: 12px;
+    margin-top: 18px;
+}
+
+/* ================= 图片放大 ================= */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 3000;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.lightbox.show {
+    display: flex;
+}
+
+.lightbox-content {
+    max-width: 90%;
+    max-height: 85vh;
+    padding: 15px;
+    text-align: center;
+    border-radius: 22px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.22);
+    box-shadow: 0 15px 50px rgba(0,0,0,0.5);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.lightbox-content img {
+    max-width: 100%;
+    max-height: 75vh;
+    border-radius: 13px;
+    border: 1px solid rgba(255,255,255,0.35);
+    box-shadow: 0 0 30px rgba(201,154,58,0.3);
+}
+
+.lightbox-content p {
+    color: #f4d98e;
+    margin-top: 15px;
+    font-size: 18px;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 38px;
+    cursor: pointer;
+}
+
+/* ================= 关于PEL液态玻璃区域 ================= */
+
+.about-box {
+    position: relative;
+    padding: 42px 45px;
+    border-radius: 28px;
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.13),
+        rgba(255,255,255,0.045) 48%,
+        rgba(201,154,58,0.08)
+    );
+
+    border: 1px solid rgba(255,255,255,0.23);
+
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,0.25),
+        inset 0 -1px 2px rgba(255,255,255,0.05),
+        0 18px 50px rgba(0,0,0,0.38),
+        0 0 30px rgba(201,154,58,0.08);
+
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+}
+
+.about-box:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 8%;
+    width: 84%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.65),
+        transparent
+    );
+}
+
+.about-box:after {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    right: -100px;
+    bottom: -150px;
+    border-radius: 50%;
+    background: rgba(201,154,58,0.13);
+    filter: blur(65px);
+    pointer-events: none;
+}
+
+.about-box p {
+    position: relative;
+    z-index: 1;
+    color: #eee5d2;
+    font-size: 16px;
+    line-height: 2.2;
+    text-indent: 2em;
+    margin-bottom: 13px;
+}
+
+.about-box p:last-child {
+    margin-bottom: 0;
+}
+
+/* ================= 底部 ================= */
+
+.footer {
+    margin-top: 90px;
+    padding: 45px 5% 25px;
+    background: linear-gradient(
+        135deg,
+        rgba(10,9,7,0.88),
+        rgba(15,12,8,0.76)
+    );
+    border-top: 1px solid rgba(255,255,255,0.18);
+    text-align: center;
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+}
+
+.footer h2 {
+    color: #f4d98e;
+    letter-spacing: 5px;
+    font-size: 25px;
+    text-shadow: 0 0 15px rgba(201,154,58,0.35);
+}
+
+.footer p {
+    color: #b0a58e;
+    margin-top: 13px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 28px auto;
+}
+
+.footer-links a {
+    color: #e8d5a5;
+    padding: 11px 22px;
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 25px;
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #241a08;
+    background: linear-gradient(135deg,#fff1bf,#d5a744);
+    box-shadow: 0 0 18px rgba(244,200,90,0.3);
+}
+
+.copyright {
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 20px;
+    margin-top: 25px;
+    color: #827966;
+    font-size: 12px;
+}
+
+/* ================= 平板适配 ================= */
+
+@media(max-width:1150px) {
+
+    .nav-layout {
+        grid-template-columns: 125px 1fr 0;
+    }
+
+    .nav-right {
+        display: none;
+    }
+
+    .nav-a {
+        gap: 2px;
+    }
+
+    .nav-a a {
+        padding: 11px 10px;
+        font-size: 12px;
+    }
+
+    .champion-card {
+        width: 310px;
+        margin-left: -155px;
+    }
+}
+
+/* ================= 手机适配 ================= */
+
+@media(max-width:760px) {
+
+    .daohang {
+        height: 75px;
+        padding: 0 5%;
+    }
+
+    .nav-layout {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .logo {
+        padding: 5px 10px;
+    }
+
+    .logo-main {
+        font-size: 29px;
+    }
+
+    .logo-sub {
+        font-size: 7px;
+    }
+
+    .menu-button {
+        display: flex;
+    }
+
+    .nav-center {
+        display: block;
+    }
+
+    .nav-a {
+        display: none;
+        position: absolute;
+        top: 68px;
+        right: 5%;
+        width: 260px;
+        flex-direction: column;
+        align-items: stretch;
+        border-radius: 20px;
+        background: rgba(15,13,9,0.96);
+        border: 1px solid rgba(255,255,255,0.22);
+        padding: 10px;
+    }
+
+    .nav-a a {
+        text-align: center;
+        font-size: 14px;
+        padding: 13px;
+    }
+
+    .menu-check:checked ~ .nav-center .nav-a {
+        display: flex;
+    }
+
+    .section {
+        margin: 55px auto;
+    }
+
+    .section-title {
+        margin-bottom: 25px;
+    }
+
+    .section-title h2 {
+        font-size: 26px;
+        letter-spacing: 5px;
+    }
+
+    .section-title p {
+        font-size: 11px;
+    }
+
+    .carousel-area {
+        height: 365px;
+    }
+
+    .carousel-track {
+        height: 315px;
+    }
+
+    .champion-card {
+        width: 260px;
+        height: 285px;
+        margin-left: -130px;
+        top: 20px;
+    }
+
+    .champion-card img {
+        height: 205px;
+    }
+
+    .champion-info {
+        height: 65px;
+    }
+
+    .champion-info h3 {
+        font-size: 16px;
+    }
+
+    .champion-info p {
+        font-size: 11px;
+    }
+
+    .carousel-controls {
+        gap: 7px;
+        flex-wrap: wrap;
+    }
+
+    .carousel-controls button {
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+
+    .carousel-tip {
+        font-size: 11px;
+    }
+
+    .about-box {
+        padding: 25px 22px;
+        border-radius: 22px;
+    }
+
+    .about-box p {
+        font-size: 14px;
+        line-height: 2;
+    }
+
+    .footer {
+        margin-top: 65px;
+        padding: 35px 5% 22px;
+    }
+
+    .footer h2 {
+        font-size: 20px;
+        letter-spacing: 3px;
+    }
+
+    .footer-links {
+        gap: 10px;
+    }
+
+    .footer-links a {
+        padding: 9px 15px;
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= 导航栏 ================= -->
+
+<div class="daohang" id="navbar">
+
+    <div class="nav-layout">
+
+        <div class="logo">
+            <div class="logo-main">PEL</div>
+            <div class="logo-sub">PEACE ELITE LEAGUE</div>
+        </div>
+
+        <input type="checkbox" id="menu-check" class="menu-check">
+
+        <label for="menu-check" class="menu-button">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <div class="nav-center">
+
+            <nav class="nav-a">
+                <a href="index.html" class="active">首页</a>
+                <a href="intro.html">赛事介绍</a>
+                <a href="player.html">在役选手</a>
+                <a href="knowledge.html">赛事知识</a>
+                <a href="photos.html">比赛照片</a>
+                <a href="team.html">主队关系</a>
+                <a href="transfer.html">转会挂牌</a>
+            </nav>
+
+        </div>
+
+        <div class="nav-right">
+            <span>LOVE AND PEACE</span>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= 3D冠军照片墙 ================= -->
+
+<section class="section" id="champions">
+
+    <div class="section-title">
+        <h2>冠军荣耀墙</h2>
+        <div class="gold-line"></div>
+        <p>PEL CHAMPIONS FOREVER</p>
+    </div>
+
+    <div class="carousel-area" id="carousel-area">
+
+        <div class="carousel-track" id="carousel-track">
+
+            <div class="champion-card">
+                <img src="tupian/champions/2019-4am.jpg" alt="2019 PEL 4AM冠军">
+                <div class="champion-info">
+                    <h3>2019 PEL S0 · 4AM</h3>
+                    <p>首届PEL职业联赛冠军</p>
+                </div>
+            </div>
+
+            <div class="champion-card">
+                <img src="tupian/champions/2022-rsg.jpg" alt="2022 PEL春季赛RSG冠军">
+                <div class="champion-info">
+                    <h3>2022 春季赛 · RSG</h3>
+                    <p>武汉RSG · 春季赛总冠军</p>
+                </div>
+            </div>
+
+            <div class="champion-card">
+                <img src="tupian/champions/2022-smg.avif" alt="2022 PEL夏季赛SMG冠军">
+                <div class="champion-info">
+                    <h3>2022 夏季赛 · SMG</h3>
+                    <p>江苏SMG · 夏季赛总冠军</p>
+                </div>
+            </div>
+
+            <div class="champion-card">
+                <img src="tupian/champions/2023-tec.jpeg" alt="2023 PEL夏季赛TEC冠军">
+                <div class="champion-info">
+                    <h3>2023 夏季赛 · TEC</h3>
+                    <p>长沙TEC · 夏季赛总冠军</p>
+                </div>
+            </div>
+
+            <div class="champion-card">
+                <img src="tupian/champions/2024-tianba.webp" alt="2024 PEL春季赛Tianba冠军">
+                <div class="champion-info">
+                    <h3>2024 春季赛 · Tianba</h3>
+                    <p>苏州Tianba · 春季赛总冠军</p>
+                </div>
+            </div>
+
+            <div class="champion-card">
+                <img src="tupian/champions/2024-tjb.jpg" alt="2024 PEL秋季赛TJB冠军">
+                <div class="champion-info">
+                    <h3>2024 秋季赛 · TJB</h3>
+                    <p>江西TJB · 秋季赛总冠军</p>
+                </div>
+            </div>
+
+            <div class="champion-card">
+                <img src="tupian/champions/2025-tt-spring.png" alt="2025 PEL春季赛广州TT冠军">
+                <div class="champion-info">
+                    <h3>2025 春季赛 · 广州TT</h3>
+                    <p>广州TT · 春季赛总冠军</p>
+                </div>
+            </div>
+
+            <div class="champion-card">
+                <img src="tupian/champions/2025-tt-summer.jpeg" alt="2025 PEL夏季赛广州TT冠军">
+                <div class="champion-info">
+                    <h3>2025 夏季赛 · 广州TT</h3>
+                    <p>广州TT · 夏季赛总冠军</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="carousel-controls">
+
+        <button id="prev-btn">上一张</button>
+
+        <span id="carousel-count">1 / 8</span>
+
+        <button id="next-btn">下一张</button>
+
+        <button id="pause-btn">暂停播放</button>
+
+    </div>
+
+    <p class="carousel-tip">
+        鼠标拖动或手机滑动浏览 · 点击照片查看大图
+    </p>
+
+</section>
+
+<!-- ================= 关于PEL ================= -->
+
+<section class="section" id="about">
+
+    <div class="section-title">
+        <h2>关于 PEL</h2>
+        <div class="gold-line"></div>
+        <p>PEACE ELITE LEAGUE</p>
+    </div>
+
+    <div class="about-box">
+
+        <p>
+            和平精英职业联赛（PEL）是《和平精英》的职业电竞赛事。
+            来自各个俱乐部的职业选手在赛场上展开激烈角逐，
+            通过赛季赛事争夺冠军荣誉。
+        </p>
+
+        <p>
+            从早期的职业联赛到更加成熟的赛事体系，
+            一支支战队在这里留下属于自己的故事。
+            每一次决赛圈的较量、每一次关键淘汰、
+            每一场金色的雨，都是PEL电竞记忆的一部分。
+        </p>
+
+        <p>
+            这里记录战队、选手、比赛和冠军，
+            也记录每一位热爱和平精英电竞的观众。
+            不吵架，保持热爱，Love and Peace。
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ================= 页脚 ================= -->
+
+<footer class="footer">
+
+    <h2>PEL LOVE AND PEACE</h2>
+
+    <p>记录每一份热爱，记录每一个冠军瞬间。</p>
+
+    <div class="footer-links">
+
+        <a href="https://www.baidu.com/s?wd=PEL和平精英职业联赛" target="_blank">
+            PEL赛事资讯
+        </a>
+
+        <a href="https://weibo.com/" target="_blank">
+            微博
+        </a>
+
+        <a href="https://gp.qq.com/" target="_blank">
+            和平精英官网
+        </a>
+
+        <a href="https://www.bilibili.com/" target="_blank">
+            赛事视频
+        </a>
+
+    </div>
+
+    <div class="copyright">
+
+        <p>本网站为个人交流学习记录网站，非PEL官方站点。</p>
+        <p>图片版权归原作者及相关赛事主办方所有。</p>
+        <p>© 2026 PEL记录 · Love and Peace</p>
+
+    </div>
+
+</footer>
+
+<!-- ================= 图片放大 ================= -->
+
+<div class="lightbox" id="lightbox">
+
+    <span class="lightbox-close" id="lightbox-close">&times;</span>
+
+    <div class="lightbox-content">
+        <img src="" id="lightbox-img" alt="冠军照片大图">
+        <p id="lightbox-text"></p>
+    </div>
+
+</div>
+
+<script>
+
+/* 导航栏滚动效果 */
+
+var navbar = document.getElementById("navbar");
+
+window.addEventListener("scroll", function() {
+
+    if (window.scrollY > 30) {
+        navbar.classList.add("scrolled");
+    } else {
+        navbar.classList.remove("scrolled");
+    }
+
+});
+
+/* 手机端点击菜单后收起 */
+
+var menuCheck = document.getElementById("menu-check");
+
+var navLinks = document.querySelectorAll(".nav-a a");
+
+for (var n = 0; n < navLinks.length; n++) {
+
+    navLinks[n].onclick = function() {
+        menuCheck.checked = false;
+    };
+
+}
+
+/* 3D照片轮播 */
+
+var cards = document.querySelectorAll(".champion-card");
+
+var count = cards.length;
+
+var current = 0;
+
+var timer = null;
+
+var playing = true;
+
+var countText = document.getElementById("carousel-count");
+
+var pauseBtn = document.getElementById("pause-btn");
+
+function showCards() {
+
+    for (var i = 0; i < count; i++) {
+
+        var offset = i - current;
+
+        if (offset > count / 2) {
+            offset -= count;
+        }
+
+        if (offset < -count / 2) {
+            offset += count;
+        }
+
+        var card = cards[i];
+
+        var distance = Math.abs(offset);
+
+        if (distance > 2) {
+            card.style.opacity = "0";
+            card.style.pointerEvents = "none";
+        } else {
+            card.style.opacity = "1";
+            card.style.pointerEvents = "auto";
+        }
+
+        var x = offset * 230;
+        var z = -distance * 130;
+        var rotate = offset * -22;
+        var scale = 1 - distance * 0.16;
+
+        card.style.transform =
+            "translateX(" + x + "px) " +
+            "translateZ(" + z + "px) " +
+            "rotateY(" + rotate + "deg) " +
+            "scale(" + scale + ")";
+
+        card.style.zIndex = 100 - distance;
+
+        card.style.filter =
+            distance === 0
+            ? "brightness(1)"
+            : "brightness(0.55)";
+
+    }
+
+    countText.innerHTML = (current + 1) + " / " + count;
+
+}
+
+function nextCard() {
+    current = (current + 1) % count;
+    showCards();
+}
+
+function prevCard() {
+    current = (current - 1 + count) % count;
+    showCards();
+}
+
+function startAuto() {
+
+    stopAuto();
+
+    timer = setInterval(nextCard, 3500);
+
+    playing = true;
+
+    pauseBtn.innerHTML = "暂停播放";
+
+}
+
+function stopAuto() {
+
+    if (timer !== null) {
+        clearInterval(timer);
+        timer = null;
+    }
+
+    playing = false;
+
+    pauseBtn.innerHTML = "继续播放";
+
+}
+
+document.getElementById("next-btn").onclick = function() {
+
+    nextCard();
+
+    if (playing) {
+        startAuto();
+    }
+
+};
+
+document.getElementById("prev-btn").onclick = function() {
+
+    prevCard();
+
+    if (playing) {
+        startAuto();
+    }
+
+};
+
+pauseBtn.onclick = function() {
+
+    if (playing) {
+        stopAuto();
+    } else {
+        startAuto();
+    }
+
+};
+
+/* 鼠标拖动和手机滑动 */
+
+var carouselArea = document.getElementById("carousel-area");
+
+var startX = 0;
+
+var dragging = false;
+
+var resumeAfterDrag = false;
+
+carouselArea.addEventListener("pointerdown", function(e) {
+
+    startX = e.clientX;
+
+    dragging = true;
+
+    resumeAfterDrag = playing;
+
+    stopAuto();
+
+    if (carouselArea.setPointerCapture) {
+        carouselArea.setPointerCapture(e.pointerId);
+    }
+
+});
+
+carouselArea.addEventListener("pointerup", function(e) {
+
+    if (!dragging) {
+        return;
+    }
+
+    var distance = e.clientX - startX;
+
+    if (distance > 45) {
+        prevCard();
+    } else if (distance < -45) {
+        nextCard();
+    }
+
+    dragging = false;
+
+    if (resumeAfterDrag) {
+        startAuto();
+    }
+
+});
+
+carouselArea.addEventListener("pointercancel", function() {
+
+    dragging = false;
+
+    if (resumeAfterDrag) {
+        startAuto();
+    }
+
+});
+
+/* 点击照片查看大图 */
+
+var lightbox = document.getElementById("lightbox");
+
+var lightboxImg = document.getElementById("lightbox-img");
+
+var lightboxText = document.getElementById("lightbox-text");
+
+var wasPlaying = true;
+
+for (var j = 0; j < count; j++) {
+
+    cards[j].onclick = function() {
+
+        if (dragging) {
+            return;
+        }
+
+        var img = this.querySelector("img");
+
+        var title = this.querySelector("h3").innerHTML;
+
+        lightboxImg.src = img.src;
+
+        lightboxText.innerHTML = title;
+
+        wasPlaying = playing;
+
+        stopAuto();
+
+        lightbox.classList.add("show");
+
+    };
+
+}
+
+function closeLightbox() {
+
+    lightbox.classList.remove("show");
+
+    if (wasPlaying) {
+        startAuto();
+    }
+
+}
+
+document.getElementById("lightbox-close").onclick = closeLightbox;
+
+lightbox.onclick = function(e) {
+
+    if (e.target === lightbox) {
+        closeLightbox();
+    }
+
+};
+
+document.addEventListener("keydown", function(e) {
+
+    if (e.key === "Escape" && lightbox.classList.contains("show")) {
+        closeLightbox();
+    }
+
+});
+
+/* 初始化 */
+
+showCards();
+
+startAuto();
+
+</script>
+
+</body>
+</html>
+```
